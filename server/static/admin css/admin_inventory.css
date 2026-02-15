@@ -1,0 +1,356 @@
+/* ================= INVENTORY SCANNER - QUICKCOM ADMIN ================= */
+
+.inventory-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: calc(100vh - 80px);
+}
+
+.inventory-container h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ================= SCAN BOX ================= */
+
+.scan-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+.scan-box label {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+#barcodeInput {
+    width: 100%;
+    padding: 14px 14px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    outline: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#barcodeInput:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+
+/* Camera Scan Button */
+.scan-box button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.scan-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(14,165,233,0.3);
+}
+
+/* ================= PRODUCT INFO ================= */
+
+#productInfo {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+}
+
+#productName {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+#productInfo p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #334155;
+}
+
+#productInfo strong {
+    color: #0f172a;
+}
+
+/* ================= STOCK DISPLAY ================= */
+
+#currentStock {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f766e;
+    margin-left: 6px;
+}
+
+/* ================= STOCK ACTIONS ================= */
+
+.stock-actions {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+#qtyInput {
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#qtyInput:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+
+/* Add / Remove Buttons */
+.stock-actions button {
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Add */
+.stock-actions button:nth-child(2) {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.stock-actions button:nth-child(2):hover {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+/* Remove */
+.stock-actions button:nth-child(3) {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.stock-actions button:nth-child(3):hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* ================= STATUS MESSAGE ================= */
+
+#statusMsg {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* ================= NOT FOUND ACTIONS ================= */
+
+#notFoundActions {
+    background: #fff7ed;
+    border: 1px dashed #fdba74;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+#notFoundActions .btn-primary {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#notFoundActions .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(249,115,22,0.4);
+}
+
+/* ================= CAMERA ================= */
+
+#cameraBox {
+    position: relative;
+    margin-top: 16px;
+    background: #020617;
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+
+    /* Fix alignment + size */
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Force proper aspect ratio */
+#camera {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    border-radius: 12px;
+    border: 2px solid #1e293b;
+}
+
+/* Stop button */
+#cameraBox button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #334155;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* Scan guide overlay */
+.scan-guide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 30%;
+    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(56, 189, 248, 0.9);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .scan-box {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-actions {
+        grid-template-columns: 1fr;
+    }
+
+    #barcodeInput {
+        font-size: 16px;
+    }
+
+    #currentStock {
+        font-size: 1.4rem;
+    }
+}
+
+
+/* ================= EDIT SKU / BARCODE ================= */
+
+.edit-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.edit-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+
+.btn-save-id {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-save-id:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99,102,241,0.35);
+}
+
+
+/* ================= IDENTIFIER BUTTONS ================= */
+
+.btn-edit-id {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit-id:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.btn-edit-id:active {
+  transform: scale(0.97);
+}
+
+/* Save button style refinement */
+.btn-save-id {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-save-id:hover {
+  background: #15803d;
+}
+
+.btn-save-id:active {
+  transform: scale(0.97);
+}

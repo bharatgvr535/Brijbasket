@@ -1,0 +1,78 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}Edit Profile | BrijBasket{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block body_class %}profile-page{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/profile.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-edit-page">
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="profile-topbar">
+        <a href="/qcom/account" class="back-btn">←</a>
+        <h2>Edit Profile</h2>
+    </div>
+
+    <!-- ================= PROFILE HEADER ================= -->
+    <div class="profile-edit-hero">
+        <div class="edit-avatar">
+            {% if user[1] %}
+                {{ user[1].split()[0][0] }}{% if user[1].split()|length > 1 %}{{ user[1].split()[1][0] }}{% endif %}
+            {% else %}
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+                </svg>
+            {% endif %}
+        </div>
+
+        <p class="edit-sub">
+            Update your personal details
+        </p>
+    </div>
+
+    <!-- ================= FORM ================= -->
+    <form method="POST" class="profile-form">
+
+        <div class="form-group disabled">
+            <label>Mobile Number</label>
+            <input type="text" value="{{ user[0] }}" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ user[1] or '' }}"
+                placeholder="Enter your full name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ user[2] or '' }}"
+                placeholder="Enter your email"
+            >
+        </div>
+
+        <!-- Save button -->
+        <button type="submit" class="save-btn">
+            Save Profile
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

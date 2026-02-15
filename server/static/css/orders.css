@@ -1,0 +1,178 @@
+/* ================= ORDERS PAGE ================= */
+.orders-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Top bar */
+.orders-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.orders-topbar h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.back-btn {
+    font-size: 18px;
+    text-decoration: none;
+    color: #0f172a;
+}
+
+/* Orders list */
+.orders-list {
+    padding: 16px;
+}
+
+/* Order card */
+.order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Header */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.order-header strong {
+    font-size: 15px;
+}
+
+.order-date {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Status badge */
+.order-status {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+/* Status colors */
+.status-placed,
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-confirmed,
+.status-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled,
+.status-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Body */
+.order-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-total {
+    font-size: 20px;
+    font-weight: 800;
+    color: #059669;
+}
+
+/* Address */
+.order-address strong {
+    font-size: 14px;
+}
+
+.order-address p {
+    font-size: 14px;
+    color: #475569;
+    margin-top: 4px;
+}
+
+/* Empty state */
+.muted-text {
+    padding: 16px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ================= VIEW ORDER DETAILS BUTTON ================= */
+
+.order-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.view-order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(14,165,233,0.25);
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        filter 0.12s ease;
+}
+
+.view-order-btn:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 6px 16px rgba(14,165,233,0.35);
+}
+
+.view-order-btn:active {
+    transform: scale(0.96);
+}
+
+.view-order-icon {
+    width: 14px;
+    height: 14px;
+}
+
+
+
+/* ================= Orders OFFSET FIX ================= */
+.order-page .qcom-content {
+    padding-top: 0;     /* 🔑 remove inherited top spacing */
+}

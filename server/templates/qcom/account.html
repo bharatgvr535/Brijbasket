@@ -1,0 +1,171 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}My Account | BrijBasket{% endblock %}
+{% set disable_live_order_tracker = true %}
+{% block body_class %}account-page{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/account.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="account-modern">
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="account-topbar">
+        <a href="/qcom/products" class="back-btn">←</a>
+        <h2>My Account</h2>
+    </div>
+
+    <!-- ================= PROFILE HERO ================= -->
+    <div class="account-hero">
+        <div class="hero-avatar">
+            {% if user[1] %}
+                {{ user[1].split()[0][0] }}{% if user[1].split()|length > 1 %}{{ user[1].split()[1][0] }}{% endif %}
+            {% else %}
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+                </svg>
+            {% endif %}
+        </div>
+
+        <div class="hero-info">
+            <h3>{{ user[1] or "Complete your profile" }}</h3>
+            <p>{{ user[0] }}</p>
+        </div>
+
+        <a href="/qcom/profile" class="hero-edit">Edit</a>
+    </div>
+
+    <!-- ================= QUICK ACTIONS ================= -->
+    <div class="account-actions">
+        <a href="/qcom/orders">
+            <span>📦</span>
+            <div>
+                <strong>My Orders</strong>
+                <small>View past orders</small>
+            </div>
+        </a>
+
+        <a href="/qcom/addresses">
+            <span>📍</span>
+            <div>
+                <strong>Saved Addresses</strong>
+                <small>Manage delivery locations</small>
+            </div>
+        </a>
+    </div>
+
+    <!-- ================= PROFILE DETAILS ================= -->
+    <div class="account-section-modern">
+        <h4>Profile Details</h4>
+
+        <div class="detail-row">
+            <span>Name</span>
+            <strong>{{ user[1] or "Not provided" }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Mobile</span>
+            <strong>{{ user[0] }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Email</span>
+            <strong>{{ user[2] or "Not provided" }}</strong>
+        </div>
+    </div>
+
+    <!-- ================= ADDRESS PREVIEW ================= -->
+    <div class="account-section-modern">
+        <h4>Saved Addresses</h4>
+
+        {% if addresses %}
+            {% for a in addresses[:2] %}
+                <div class="address-card-modern">
+                    <strong>{{ a[0] }}</strong>
+                    <p>{{ a[1] }}, {{ a[2] }}, {{ a[3] }} - {{ a[4] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted-text">No address saved</p>
+        {% endif %}
+
+        <a href="/qcom/addresses" class="view-all">Manage Addresses</a>
+    </div>
+
+    <!-- ================= LOGOUT ================= -->
+    <div class="logout-box">
+        <a href="/qcom/logout">🚪 Logout</a>
+    </div>
+
+<!-- ================= DELETE ACCOUNT ================= -->
+<div class="delete-account-box">
+    <button onclick="confirmDeleteAccount()" class="delete-account-btn">
+        🗑 Delete My Account
+    </button>
+<p class="danger-note">
+Deleting your account is permanent and cannot be undone.
+</p>
+
+
+</div>
+
+
+</section>
+
+
+<!-- DELETE ACCOUNT MODAL -->
+<div id="deleteModal" class="delete-modal hidden">
+    <div class="delete-modal-content">
+        <h3>Delete Account?</h3>
+        <p>
+            This will permanently deactivate your account and remove
+            your personal profile information.
+            Order history required by law will be retained.
+        </p>
+
+        <div class="delete-actions">
+            <button onclick="closeDeleteModal()">Cancel</button>
+            <button onclick="deleteAccount()" class="danger">
+                Yes, Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDeleteAccount() {
+    document.getElementById("deleteModal").classList.remove("hidden");
+}
+
+function closeDeleteModal() {
+    document.getElementById("deleteModal").classList.add("hidden");
+}
+
+function deleteAccount() {
+
+    fetch("/qcom/delete-account", {
+        method: "POST",
+        credentials: "same-origin"
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+            alert("Account deleted successfully.");
+            window.location.href = "/qcom/products";
+        } else {
+            alert("Unable to delete account.");
+        }
+    })
+    .catch(() => {
+        alert("Something went wrong.");
+    });
+}
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,94 @@
+/* ================= NORMAL AESTHETIC THEME (TOKENS ONLY) ================= */
+
+:root {
+    /* Brand � softer, premium */
+    --brand-primary: #4ade80;    /* Soft green */
+    --brand-secondary: #38bdf8;  /* Sky blue */
+    --brand-accent: #fb923c;    /* Soft orange */
+
+    /* Body / sections */
+    --bg-body: linear-gradient(180deg, #f9fafb, #eef2f7);
+    --bg-section: #ffffff;
+
+    /* Header / footer */
+    --header-bg: linear-gradient(135deg, #34d399, #22c55e);
+    --header-glow: none;
+
+    --footer-bg: #020617;
+    --footer-text: #e5e7eb;
+
+    /* Nav */
+    --nav-bg: #ffffff;
+    --nav-active: #22c55e;
+
+    /* ================= SEARCH (AESTHETIC) ================= */
+
+    --search-bg: linear-gradient(
+        135deg,
+        #c4e4c9,
+        #d2eddb
+    );
+
+    --search-text: #064e3b;
+    --search-placeholder: #6b7280;
+
+    /* Softer, elegant depth */
+    --search-shadow: rgba(34, 197, 94, 0.22);
+    --search-border: rgba(0,0,0,0.04);
+
+    --search-focus-border: #22c55e;
+    --search-focus-ring: rgba(34, 197, 94, 0.3);
+
+    /* ================= BIG SALE ================= */
+
+    --big-sale-bg: linear-gradient(135deg, #34d399, #38bdf8);
+    --big-sale-text: #022c22;
+
+    --big-sale-title-bg: linear-gradient(135deg, #22c55e, #0ea5e9);
+    --big-sale-date-bg: rgba(255,255,255,0.25);
+
+    --big-sale-btn-text: #022c22;
+    --big-sale-btn-border: rgba(255,255,255,0.45);
+    --big-sale-btn-bg-hover: rgba(255,255,255,0.2);
+    --big-sale-btn-text-hover: #022c22;
+
+ --category-text-color: #151010;
+    --category-text-opacity: 0.95;
+
+    /* ================= HERO ================= */
+
+    --hero-bg: linear-gradient(
+        180deg,
+        #22c55e 0%,
+        #4ade80 45%,
+        #bbf7d0 100%
+    );
+
+    --hero-text: #022c22;
+    --hero-text-shadow: none;
+
+    --hero-title-color: #022c22;
+    --hero-title-bg: none;
+    --hero-title-fill: #022c22;
+
+    --hero-subtitle-color: rgba(2, 44, 34, 0.85);
+
+    --hero-overlay: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.25),
+        rgba(255,255,255,0.05)
+    );
+
+    /* ================= CTA ================= */
+
+    --cta-bg: rgba(255,255,255,0.35);
+    --cta-border: rgba(255,255,255,0.5);
+    --cta-backdrop: blur(6px);
+
+    --cta-title-color: #022c22;
+    --cta-subtitle-color: rgba(2, 44, 34, 0.8);
+
+    --cta-btn-bg: #22c55e;
+    --cta-btn-text: #ffffff;
+    --cta-btn-shadow-hover: 0 8px 20px rgba(34, 197, 94, 0.35);
+}

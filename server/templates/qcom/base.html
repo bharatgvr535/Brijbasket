@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BrijBasket{% endblock %}</title>
+    <link rel="stylesheet" href="/static/qcom/qcom.css">
+
+{# SAFE DEFAULT #}
+    {% set disable_live_order_tracker = disable_live_order_tracker | default(false) %}
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <div id="recaptcha-container"></div>
+
+
+<!-- ================= HEADER ================= -->
+<div class="qcom-header">
+    <div class="logo">
+        <a href="/qcom/products" class="logo-link">
+            <img
+                src="{{ url_for('static', filename='logo/logo.png') }}"
+                alt="BrijBasket Logo"
+                class="logo-img"
+            >
+        </a>
+    </div>
+
+    <div class="menu">
+        <button id="menuBtn" class="profile-btn">
+            <div class="profile-avatar" id="userAvatar">
+    <svg class="avatar-icon" viewBox="0 0 24 24">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+    </svg>
+</div>
+
+            <svg class="chevron" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6"></path>
+            </svg>
+        </button>
+
+        <div id="menuDropdown" class="menu-dropdown hidden">
+            <!-- populated by JS -->
+        </div>
+    </div>
+</div>
+
+<!-- ================= GLOBAL STICKY SEARCH ================= -->
+<div class="sticky-search-wrapper">
+    {% block sticky_search %}
+    <!-- Sticky search injected by pages (home page only) -->
+    {% endblock %}
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+<main class="qcom-content">
+    {% block content %}{% endblock %}
+</main>
+
+{% if not disable_live_order_tracker %}
+<!-- ================= LIVE ORDER STATUS POPUP ================= -->
+<div id="orderStatusPopup" class="order-status-popup hidden">
+
+    <!-- HEADER -->
+    <div class="popup-header">
+        <span class="popup-title">Active Order</span>
+
+        <!-- CLOSE BUTTON -->
+        <button
+            type="button"
+            class="order-status-close"
+            aria-label="Close order tracker"
+            onclick="closeOrderStatusPopup()"
+        >
+            ✕
+        </button>
+    </div>
+
+    <div id="orderStatusBody"></div>
+</div>
+
+
+
+{% endif %}
+
+<!-- ================= FOOTER ================= -->
+{% block footer %}
+<footer class="qcom-footer">
+    <p>© {{ current_year | default(2025) }} BrijBasket. All rights reserved.</p>
+
+    <p style="font-size:12px;color:#888;text-align:center;">
+      This site is protected by reCAPTCHA and the Google
+      <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+      and
+      <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+      apply.
+    </p>
+</footer>
+{% endblock %}
+
+
+
+<!-- ================= LOGIN MODAL ================= -->
+<div id="loginModal" class="modal hidden">
+  <div class="modal-content">
+
+    <h3>Login / Sign Up</h3>
+
+    <input id="loginMobile" placeholder="Mobile Number">
+
+    <div id="otpSection" class="hidden">
+      <input id="loginOtp" placeholder="Enter OTP">
+    </div>
+
+    <button id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
+    <button id="verifyOtpBtn" class="hidden" onclick="verifyOtp()">Verify OTP</button>
+
+    <button onclick="closeLoginModal()">Cancel</button>
+
+    <!-- LOADING OVERLAY (INSIDE modal-content) -->
+    <div id="loginLoader" class="login-loader hidden">
+        <div class="spinner"></div>
+        <p>Please wait</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= VARIANT POPUP (RADIO CARDS) ================= -->
+<div id="variantPopup" class="variant-popup hidden">
+    <div class="variant-popup-backdrop"></div>
+
+    <div class="variant-popup-card">
+        <h3>Select Option</h3>
+
+        <div id="variantRadioList" class="variant-radio-list">
+            ...
+        </div>
+
+        <div class="variant-popup-actions">
+            <button type="button" id="variantPopupCancel">Cancel</button>
+            <button type="button" id="variantPopupConfirm" class="confirm-btn">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- ================= COMMON JS ================= -->
+<script src="/static/qcom/qcom.js"></script>
+<script src="/static/qcom/js/theme-loader.js" defer></script>
+
+
+{% if not disable_live_order_tracker %}
+<script>
+function fetchLiveOrders() {
+    fetch("/qcom/api/active-orders")
+        .then(res => res.json())
+        .then(orders => {
+            const popup = document.getElementById("orderStatusPopup");
+            const body = document.getElementById("orderStatusBody");
+
+            if (!orders.length) {
+                popup.classList.add("hidden");
+                orderPopupDismissed = false;
+                return;
+            }
+
+            body.innerHTML = "";
+
+            orders.forEach(o => {
+                const stepIndex = getStepIndex(o.status);
+                const progressWidth = ((stepIndex) / (STATUS_STEPS.length - 1)) * 100;
+
+                body.innerHTML += `
+    <div class="order-card">
+
+        <strong class="order-id">
+            Order QC${String(o.order_id).padStart(6, "0")}
+        </strong>
+
+        <div class="timeline">
+
+            <div class="timeline-track">
+                <div class="timeline-fill"
+                     style="width:${(stepIndex / (STATUS_STEPS.length - 1)) * 100}%">
+                </div>
+            </div>
+
+            <div class="timeline-steps">
+                ${STATUS_STEPS.map((s, i) => `
+                    <div class="timeline-step 
+     ${i < stepIndex ? "active" : ""} 
+     ${i === stepIndex ? "current" : ""}">
+
+                        <div class="dot"></div>
+                        <span>${s.label}</span>
+                    </div>
+                `).join("")}
+            </div>
+
+        </div>
+    </div>
+`;
+
+            });
+
+            if (!orderPopupDismissed) {
+    popup.classList.remove("hidden");
+}
+
+        })
+        .catch(err => console.error("Live order fetch failed:", err));
+}
+
+setInterval(fetchLiveOrders, 4000);
+document.addEventListener("DOMContentLoaded", fetchLiveOrders);
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateMiniCartFromStorage();
+});
+
+
+</script>
+{% endif %}
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof refreshAllCartButtons === "function") {
+        refreshAllCartButtons();
+    }
+});
+</script>
+
+{% block scripts %}{% endblock %}
+
+
+{% if not disable_bottom_nav %}
+<nav class="mobile-bottom-nav">
+
+    <a href="/qcom/products" class="nav-item">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="/qcom/categories" class="nav-item">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>
+        </svg>
+        <span>Categories</span>
+    </a>
+
+<a href="/qcom/cart" class="nav-item nav-cart">
+    <div class="nav-cart-icon-wrap">
+        <!-- Modern Shopping Bag Icon -->
+        <svg class="nav-cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <!-- Bag body -->
+            <path
+                d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"/>
+            <!-- Handles -->
+            <path
+                d="M9 8V6a3 3 0 0 1 6 0v2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+
+        <span id="bottomNavCartBadge" class="nav-cart-badge hidden">0</span>
+    </div>
+    <span>Cart</span>
+</a>
+
+    
+
+    <a href="/qcom/orders" class="nav-item">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 2h12v2H6zM6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span>Orders</span>
+    </a>
+
+    <a href="/qcom/account" class="nav-item">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/>
+        </svg>
+        <span>Account</span>
+    </a>
+
+</nav>
+{% endif %}
+
+
+{% if not disable_mini_cart %}
+<!-- ================= MINI CART DRAWER ================= -->
+<div id="miniCart" class="mini-cart mini-cart-pill hidden">
+    <a href="/qcom/cart" class="cart-pill">
+        🛒 <span id="miniCartCount">0</span>
+    </a>
+</div>
+{% endif %}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const currentPath = window.location.pathname;
+
+    document
+        .querySelectorAll(".mobile-bottom-nav .nav-item")
+        .forEach(item => {
+            const href = item.getAttribute("href");
+
+            if (!href) return;
+
+            // 🔑 Exact match OR section match
+            if (
+                currentPath === href ||
+                (href !== "/" && currentPath.startsWith(href))
+            ) {
+                item.classList.add("active");
+            } else {
+                item.classList.remove("active");
+            }
+        });
+});
+</script>
+
+
+<script>
+(function () {
+    const nav = document.querySelector(".mobile-bottom-nav");
+    if (!nav) return;
+
+    let lastScrollY = window.scrollY;
+
+    function showNav() {
+        nav.classList.remove("nav-hidden");
+    }
+
+    function hideNav() {
+        nav.classList.add("nav-hidden");
+    }
+
+    window.addEventListener("scroll", () => {
+        const currentScrollY = window.scrollY;
+
+        // Ignore tiny scrolls (prevents jitter)
+        if (Math.abs(currentScrollY - lastScrollY) < 10) return;
+
+        if (currentScrollY > lastScrollY) {
+            // ⬇️ scrolling down → hide
+            hideNav();
+        } else {
+            // ⬆️ scrolling up → show
+            showNav();
+        }
+
+        lastScrollY = currentScrollY;
+    }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+    /* 🔑 MOBILE ONLY */
+    if (window.innerWidth > 768) return;
+
+    const header = document.querySelector(".qcom-header");
+    const search = document.querySelector(".sticky-search-wrapper");
+
+    if (!header || !search) return;
+
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const THRESHOLD = 18;      // bigger = smoother
+    const HIDE_AFTER = 90;    // px before hide allowed
+
+    function onScroll() {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY;
+
+        if (Math.abs(delta) < THRESHOLD) return;
+
+        if (delta > 0 && currentY > HIDE_AFTER) {
+            // ⬇️ scrolling down
+            header.classList.add("header-hidden");
+            search.classList.add("search-pinned");
+        } else {
+            // ⬆️ scrolling up
+            header.classList.remove("header-hidden");
+            search.classList.remove("search-pinned");
+        }
+
+        lastScrollY = currentY;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                onScroll();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+})();
+</script>
+
+
+<script>
+let orderPopupDismissed = false;
+
+function closeOrderStatusPopup() {
+    const popup = document.getElementById("orderStatusPopup");
+    if (!popup) return;
+
+    popup.classList.add("hidden");
+    orderPopupDismissed = true;
+}
+</script>
+
+
+<script>
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        "recaptcha-container",
+        {
+            size: "invisible",
+            callback: () => {
+                // reCAPTCHA solved
+            }
+        }
+    );
+
+    recaptchaVerifier.render();
+});
+
+function sendOtp() {
+    let mobile = document.getElementById("loginMobile").value.trim();
+
+    if (!/^\d{10}$/.test(mobile)) {
+        alert("Enter valid 10-digit mobile number");
+        return;
+    }
+
+    showLoginLoader(); // ?? START LOADER
+
+    const phoneNumber = "+91" + mobile;
+
+    firebase.auth()
+        .signInWithPhoneNumber(phoneNumber, recaptchaVerifier)
+        .then(result => {
+            confirmationResult = result;
+
+            document.getElementById("otpSection").classList.remove("hidden");
+            document.getElementById("verifyOtpBtn").classList.remove("hidden");
+            document.getElementById("sendOtpBtn").classList.add("hidden");
+        })
+        .catch(err => {
+            alert(err.message);
+        })
+        .finally(() => {
+            hideLoginLoader(); // ?? STOP LOADER
+        });
+}
+
+function verifyOtp() {
+
+    const otp = document.getElementById("loginOtp").value.trim();
+    const mobile = document.getElementById("loginMobile").value.trim();
+
+    if (!otp || otp.length !== 6) {
+        alert("Enter valid OTP");
+        return;
+    }
+
+    showLoginLoader();
+
+    confirmationResult.confirm(otp)
+        .then(result => result.user.getIdToken())
+        .then(token => fetch("/qcom/login/otp", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token, mobile })
+        }))
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.status === "success") {
+
+                localStorage.setItem("qcom_user_id", data.user_id);
+
+                // 🔥 Notify Android FIRST
+                if (window.AndroidAuth && AndroidAuth.onLoginSuccess) {
+                    AndroidAuth.onLoginSuccess(String(data.user_id));
+                }
+
+                migrateGuestCartToUser?.(data.user_id);
+                updateMiniCartFromStorage?.();
+                closeLoginModal();
+
+                // 🔥 Delay reload so Android receives message
+                setTimeout(() => {
+                    const ts = Date.now();
+                    window.location.href = "/qcom/products?login=" + ts;
+                }, 1200);
+
+            } else {
+                alert("Login failed");
+            }
+        })
+        .catch(() => alert("Invalid OTP"))
+        .finally(hideLoginLoader);
+}
+
+</script>
+
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCtenXyrxQCrjkSDY_3lYZBCBJtyPHrYb8",
+  authDomain: "quickcom-4fa57.firebaseapp.com",
+  projectId: "quickcom-4fa57"
+});
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* ================= HOLI FESTIVAL THEME ================= */
+:root {
+    --holi-color-1: #FF4081;  /* Pink */
+    --holi-color-2: #3F51B5;  /* Blue */
+    --holi-color-3: #4CAF50;  /* Green */
+    --holi-color-4: #FFC107;  /* Yellow */
+    --holi-color-5: #E91E63;  /* Magenta */
+    --holi-color-6: #9C27B0;  /* Purple */
+    --holi-color-7: #00BCD4;  /* Cyan */
+    --holi-color-8: #FF5722;  /* Orange */
+    --holi-color-9: #8BC34A;  /* Light Green */
+    --holi-color-10: #FF9800; /* Amber */
+--bg-body:
+        radial-gradient(circle at 20% 10%, rgba(213, 233, 243, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(192, 225, 236, 0.45), transparent 50%),
+        linear-gradient(180deg, #fffdf7, #cbe7ec);
+
+    --bg-section: rgba(255,255,255,0.9);
+
+    --header-bg: linear-gradient(135deg, #251d28, #620d52);
+    --header-glow: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(70, 106, 165, 0.25) 50%,
+        transparent 60%
+    );
+
+    --footer-bg: #451a03;
+    --footer-text: #ffedd5;
+
+    --nav-bg: #fff7ed;
+    --nav-active: #f97316;
+
+    --search-bg: linear-gradient(
+        135deg,
+        #fff7ed,
+        #fed7aa
+    );
+
+    --search-text: #7c2d12;
+    --search-placeholder: #9a3412;
+    --search-shadow: rgba(249,115,22,0.45);
+
+
+}
+
+/* ================= HERO BANNER ================= */
+.hero-banner {
+    position: relative;
+    min-height: 60vh;
+    margin-top: -95px;
+    padding: 20px 16px 28px;
+    background: linear-gradient(
+        135deg,
+        #FF4081,
+        #3F51B5,
+        #4CAF50,
+        #FFC107,
+        #E91E63
+    );
+    background-size: 400% 400%;
+    color: white;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    animation: holiGradient 15s ease infinite;
+    overflow: hidden;
+}
+
+/* Holi gradient animation */
+@keyframes holiGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Holi colored confetti background - UPDATED */
+.holi-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: 
+        radial-gradient(var(--holi-color-1) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-2) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-3) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-4) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-5) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-6) 2px, transparent 3px),
+        radial-gradient(var(--holi-color-7) 1px, transparent 2px),
+        radial-gradient(var(--holi-color-8) 1px, transparent 2px);
+    background-size: 50px 50px, 45px 45px, 60px 60px, 55px 55px, 40px 40px, 65px 65px, 30px 30px, 35px 35px;
+    background-position: 
+        0 0, 20px 20px, 40px 40px, 60px 20px, 30px 60px,
+        80px 10px, 10px 80px, 70px 70px;
+    animation: holiBgMove 25s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes holiBgMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-120px) rotate(5deg); }
+}
+
+/* Holi colored floating elements - ENHANCED */
+.holi-floater {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1;
+    animation: floatUp 15s linear infinite;
+    opacity: 0.7;
+    filter: blur(0.5px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(720deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* NEW: Holi Sprinkles - smaller, faster particles */
+.holi-sprinkle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1;
+    animation: sprinkleFall 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes sprinkleFall {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(100vh) translateX(30px) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* NEW: Holi Confetti - square/triangle shaped */
+.holi-confetti {
+    position: absolute;
+    z-index: 1;
+    animation: confettiTwirl 12s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes confettiTwirl {
+    0% {
+        transform: translateY(-50px) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(100vh) rotate(1080deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* NEW: Holi Sparkles - tiny glitter effects */
+.holi-sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    z-index: 2;
+    animation: sparkleFlash 2s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes sparkleFlash {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* NEW: Holi Swirls - swirling color patterns */
+.holi-swirl {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    animation: swirlExpand 20s ease-in-out infinite;
+    opacity: 0.1;
+    filter: blur(40px);
+}
+
+@keyframes swirlExpand {
+    0%, 100% { transform: scale(0.8); opacity: 0.1; }
+    50% { transform: scale(1.5); opacity: 0.2; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background: linear-gradient(90deg, 
+        #FF4081, #FFC107, #4CAF50, #3F51B5, #E91E63, #9C27B0, #00BCD4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: holiText 8s ease infinite;
+    background-size: 300% 100%;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes holiText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    margin: 6px 0 18px;
+    opacity: 0.95;
+    margin-top: 0;
+    margin-bottom: 0px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
+
+/* ================= HOLI FESTIVAL CTA ================= */
+.holi-festival-cta {
+    margin-top: 16px;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95), 
+        rgba(255, 255, 255, 0.85));
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: holiCTA 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.holi-festival-cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, 
+        transparent 30%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        transparent 70%);
+    animation: shine 4s infinite linear;
+    z-index: 1;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+@keyframes holiCTA {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.holi-festival-cta strong {
+    display: block;
+    font-size: 14px;
+    background: linear-gradient(90deg, #FF4081, #3F51B5, #4CAF50);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 2;
+}
+
+.holi-festival-cta span {
+    font-size: 12px;
+    color: #5a189a;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.holi-festival-cta button {
+    background: linear-gradient(135deg, #FF4081, #3F51B5, #4CAF50);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(63, 81, 181, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.holi-festival-cta button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s;
+}
+
+.holi-festival-cta button:hover::before {
+    left: 100%;
+}
+
+.holi-festival-cta button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(63, 81, 181, 0.6);
+}
+
+/* Color splashes - ENHANCED */
+.color-splash {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(25px);
+    z-index: 1;
+    opacity: 0.3;
+    animation: colorPulse 8s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes colorPulse {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 0.3; 
+    }
+    50% { 
+        transform: scale(1.4) rotate(180deg); 
+        opacity: 0.5; 
+    }
+}
+
+/* NEW: Holi Particle Bursts */
+.particle-burst {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.burst-particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: burstMove 1.5s ease-out forwards;
+}
+
+@keyframes burstMove {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}

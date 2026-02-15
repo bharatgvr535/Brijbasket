@@ -1,0 +1,318 @@
+{% extends "keeper/base.html" %}
+{% block title %}Packing Scanner | QuickCom{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin css/inventory_keeper.css">
+{% endblock %}
+
+{% block content %}
+<div class="inventory-container"> 
+  <h2>📦 Packing Scanner</h2>
+
+  <!-- Scan -->
+  <div class="scan-box">
+    <label>Scan / Enter Barcode</label>
+
+    <div class="scan-row">
+      <input type="text" id="barcodeInput" placeholder="Scan barcode" autofocus>
+
+      <button class="btn-camera" onclick="startCameraScan()">
+        📷 Scan
+      </button>
+    </div>
+  </div>
+
+  <!-- Product -->
+  <div id="productInfo" class="product-info" style="display:none;">
+    <h3 id="productName"></h3>
+
+    <p class="stock-line">
+  <strong>Physical Stock:</strong>
+  <span id="systemStock"></span>
+</p>
+
+<p class="stock-line">
+  <strong>Reserved (Orders):</strong>
+  <span id="reservedStock"></span>
+</p>
+
+
+    <div class="pack-actions">
+      <button class="btn-pack" onclick="markPacked(1)">
+        📦 Packed (−1)
+      </button>
+
+      <div class="manual-pack">
+        <input type="number" id="manualQty" min="1" placeholder="Qty">
+        <button class="btn-pack-secondary" onclick="markPackedManual()">
+          📦 Packed (Custom)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="statusMsg" class="status-msg"></div>
+
+<!-- Camera -->
+<div id="cameraBox" class="camera-box" style="display:none;">
+    <video id="camera" autoplay muted playsinline></video>
+    <div class="scan-guide"></div>
+
+    <div class="camera-controls">
+    <button onclick="toggleTorch()" id="torchBtn" class="btn-flash">
+        🔦 Flash
+    </button>
+
+    <button class="btn-stop-camera" onclick="stopCamera()">
+        ⛔ Stop
+    </button>
+</div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.getElementById("barcodeInput").addEventListener("change", function() {
+  const barcode = this.value.trim();
+  if (!barcode) return;
+  lookupBarcode(barcode);
+});
+</script>
+
+<script>
+function lookupBarcode(barcode) {
+  fetch("/keeper/api/inventory/lookup", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ barcode })
+  })
+  .then(r => r.json())
+  .then(data => {
+
+    if (data.error) {
+      document.getElementById("statusMsg").innerText =
+        `❌ Not found: ${barcode}`;
+      document.getElementById("productInfo").style.display = "none";
+      return;
+    }
+
+    document.getElementById("productName").innerText = data.name;
+    document.getElementById("systemStock").innerText = data.system_stock;
+document.getElementById("reservedStock").innerText = data.reserved_stock;
+
+
+    window.currentScan = data;
+    document.getElementById("productInfo").style.display = "block";
+    document.getElementById("statusMsg").innerText = "";
+  });
+}
+</script>
+
+<script>
+function markPacked(qty) {
+  if (!window.currentScan) {
+    alert("Scan a product first");
+    return;
+  }
+
+  fetch("/keeper/api/inventory/dispatch", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      type: window.currentScan.type,
+      id: window.currentScan.id,
+      qty: qty
+    })
+  })
+  .then(async (r) => {
+    const data = await r.json();
+    if (!r.ok || data.error) {
+      throw new Error(data.error || "Packing failed");
+    }
+    return data;
+  })
+  .then(() => {
+    document.getElementById("statusMsg").innerText =
+      `✅ Packed ${qty} item(s)`;
+    document.getElementById("statusMsg").className =
+      "status-msg success";
+    lookupBarcode(document.getElementById("barcodeInput").value);
+  })
+  .catch(err => {
+    document.getElementById("statusMsg").innerText =
+      `❌ ${err.message}`;
+    document.getElementById("statusMsg").className =
+      "status-msg error";
+  });
+}
+</script>
+
+<script>
+function markPackedManual() {
+  const qtyInput = document.getElementById("manualQty");
+  const qty = parseInt(qtyInput.value);
+
+  if (!qty || qty <= 0) {
+    alert("Enter valid quantity");
+    return;
+  }
+
+  markPacked(qty);
+  qtyInput.value = "";
+}
+</script>
+
+
+<script>
+let cameraStream = null;
+let barcodeDetector = null;
+let scanInterval = null;
+let cameraActive = false;
+let torchOn = false;
+
+async function startCameraScan() {
+  if (cameraActive) return;
+
+  const video = document.getElementById("camera");
+  const cameraBox = document.getElementById("cameraBox");
+
+  if (!('BarcodeDetector' in window)) {
+    alert("Camera scanning not supported. Use Chrome on Android.");
+    return;
+  }
+
+  try {
+    cameraActive = true;
+
+    barcodeDetector = new BarcodeDetector({
+      formats: [
+        'ean_13','ean_8','code_128',
+        'code_39','upc_a','upc_e','qr_code'
+      ]
+    });
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "environment",
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    });
+
+    video.srcObject = cameraStream;
+    await video.play();
+
+    cameraBox.style.display = "block";
+
+    // ✅ AUTO SCROLL TO CAMERA
+    cameraBox.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    scanInterval = setInterval(async () => {
+      if (!video || video.readyState !== 4) return;
+
+      try {
+        const barcodes = await barcodeDetector.detect(video);
+        if (barcodes.length > 0) {
+          const code = barcodes[0].rawValue;
+            playBeep();
+          stopCamera();
+          document.getElementById("barcodeInput").value = code;
+          lookupBarcode(code);
+        }
+      } catch (e) {}
+    }, 300);
+
+  } catch (err) {
+    console.error("Camera error:", err);
+    alert("Unable to access camera. Please allow camera permission.");
+    stopCamera();
+  }
+}
+
+async function toggleTorch() {
+  if (!cameraStream) return;
+
+  const track = cameraStream.getVideoTracks()[0];
+  const capabilities = track.getCapabilities();
+
+  if (!capabilities.torch) {
+    alert("Flash not supported on this device");
+    return;
+  }
+
+  torchOn = !torchOn;
+
+  try {
+    await track.applyConstraints({
+      advanced: [{ torch: torchOn }]
+    });
+
+    const btn = document.getElementById("torchBtn");
+
+    if (torchOn) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+
+  } catch (err) {
+    console.log("Torch error:", err);
+  }
+}
+
+function stopCamera() {
+  const video = document.getElementById("camera");
+  const cameraBox = document.getElementById("cameraBox");
+
+  if (scanInterval) clearInterval(scanInterval);
+  scanInterval = null;
+
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+  }
+
+  torchOn = false;
+
+  if (video) video.srcObject = null;
+  cameraBox.style.display = "none";
+  cameraActive = false;
+
+  const btn = document.getElementById("torchBtn");
+if (btn) btn.classList.remove("active");
+
+}
+
+function playBeep() {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime); // beep pitch
+    gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); // volume
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 0.15); // 150ms beep
+  } catch (e) {
+    console.log("Beep not supported");
+  }
+}
+
+
+
+</script>
+
+
+{% endblock %}

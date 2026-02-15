@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+</head>
+<body>
+<script>
+    const STORE_ID = {{ store_id }};
+
+    localStorage.setItem("qcom_store_id", STORE_ID);
+
+    // OPTIONAL: clear cart only if mismatched
+    const currentStore = localStorage.getItem("qcom_store_id");
+    if (currentStore && currentStore !== String(STORE_ID)) {
+        localStorage.removeItem("qcom_cart");
+        localStorage.removeItem("qcom_bill");
+    }
+
+    // Go directly to products
+    window.location.href = "/qcom/products";
+</script>
+</body>
+</html>

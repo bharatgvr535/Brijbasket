@@ -1,0 +1,228 @@
+{% extends "qcom/base.html" %}
+{% block title %}Top Discounts | BrijBasket{% endblock %}
+
+{% block body_class %}offer-page{% endblock %}
+{% block footer %}{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/offers.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="products-section offers-page">
+
+    <!-- PAGE HEADER -->
+    <div class="subcategory-header offers-header">
+        <h2 class="subcategory-title">
+    {% if request.args.get("discount") %}
+        {{ request.args.get("discount") }}% OFF Deals
+    {% else %}
+        Top Discounts
+    {% endif %}
+</h2>
+
+<p class="subcategory-subtitle">
+    {% if request.args.get("discount") %}
+        All products with {{ request.args.get("discount") }}% discount
+    {% else %}
+        All products with active offers
+    {% endif %}
+</p>
+
+        <!-- FLOATING SEARCH ICON + COLLAPSIBLE SEARCH -->
+        <div class="offers-search-wrapper">
+            <button class="offers-search-icon" id="offerSearchBtn" aria-label="Search offers">
+                <!-- SVG SEARCH ICON -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"
+                          stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <!-- COLLAPSIBLE SEARCH BAR -->
+            <div class="offers-search">
+                <input
+                    type="text"
+                    id="offerSearchInput"
+                    placeholder="Search offers..."
+                    autocomplete="off"
+                />
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= OFFERS LAYOUT ================= -->
+    <div class="offers-layout">
+
+        <!-- ================= SUBCATEGORY STRIP ================= -->
+        <aside class="offers-sidebar">
+            {% for sc in sidebar_subcats %}
+            <div class="sidebar-item" data-target="subcat-{{ sc.id }}">
+                {{ sc.name }}
+            </div>
+            {% endfor %}
+        </aside>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="offers-content">
+
+            {% for sc in subcategories %}
+            <section id="subcat-{{ sc.id }}" class="offer-subcategory">
+
+                <h3 class="subcategory-heading">
+                    {{ sc.name }}
+                </h3>
+
+                <div class="product-grid">
+                    {% for p in sc.products %}
+                    <div class="product-card">
+
+                        <!-- OFFER BADGE -->
+                        {% if p.offer_type %}
+                        <div class="offer-badge">
+                            {% if p.offer_type == 'PERCENT' %}
+                                {{ p.offer_value }}% OFF
+                            {% elif p.offer_type == 'FLAT' %}
+                                ₹{{ p.offer_value }} OFF
+                            {% endif %}
+                            {% if p.offer_label %}
+                                <span>{{ p.offer_label }}</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+                        <!-- PRODUCT LINK -->
+                        <a href="/qcom/product/{{ p.id }}">
+                            <div class="product-img-wrap">
+                                <img
+                                    src="/static/uploads/products/{{ p.image }}"
+                                    alt="{{ p.name }}"
+                                    onerror="this.src='/static/uploads/products/no-image.webp'"
+                                >
+                            </div>
+
+                            <div class="product-name">
+                                {{ p.name }}
+                            </div>
+                        </a>
+
+                        <!-- PRICE -->
+                        <div class="product-price">
+                            {% if p.offer_price < p.price %}
+                                <span class="price-final">₹{{ p.offer_price }}</span>
+                                <span class="price-original">₹{{ p.price }}</span>
+                            {% else %}
+                                <span class="price-final">₹{{ p.price }}</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- CART BUTTON (JS RENDERED) -->
+                        <div
+                            class="cart-btn-wrapper"
+                            data-product-id="{{ p.id }}"
+                            data-name="{{ p.name | escape }}"
+                            data-price="{{ p.price }}"
+                            data-final-price="{{ p.offer_price }}"
+                            data-image="/static/uploads/products/{{ p.image }}">
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+
+        </main>
+    </div>
+</section>
+
+
+<!-- ================= MINI CART DRAWER ================= -->
+<div id="miniCart" class="mini-cart hidden">
+    <div class="mini-cart-content">
+        <div class="mini-cart-info">
+            <span id="miniCartCount">0 items</span>
+            <strong id="miniCartTotal">₹0</strong>
+        </div>
+
+        <a href="/qcom/cart" class="mini-cart-btn">
+            View Cart →
+        </a>
+    </div>
+</div>
+
+<!-- ================= SIDEBAR SCROLL SCRIPT ================= -->
+<script>
+document.querySelectorAll(".sidebar-item").forEach(item => {
+    item.addEventListener("click", () => {
+        const target = document.getElementById(item.dataset.target);
+        if (!target) return;
+
+        document.querySelectorAll(".sidebar-item")
+            .forEach(i => i.classList.remove("active"));
+
+        item.classList.add("active");
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+});
+</script>
+
+<script>
+(function () {
+    const searchBtn = document.getElementById("offerSearchBtn");
+    const searchBox = document.querySelector(".offers-search");
+    const searchInput = document.getElementById("offerSearchInput");
+
+    if (!searchBtn || !searchBox || !searchInput) return;
+
+    // Toggle search bar
+    searchBtn.addEventListener("click", () => {
+        searchBox.classList.toggle("active");
+
+        if (searchBox.classList.contains("active")) {
+            setTimeout(() => searchInput.focus(), 150);
+        } else {
+            searchInput.value = "";
+            filterOffers("");
+        }
+    });
+
+    // Filter offers while typing
+    searchInput.addEventListener("input", (e) => {
+        filterOffers(e.target.value.toLowerCase());
+    });
+
+    function filterOffers(query) {
+        document.querySelectorAll(".offer-subcategory").forEach(section => {
+            let visible = 0;
+
+            section.querySelectorAll(".product-card").forEach(card => {
+                const name =
+                    card.querySelector(".product-name")?.innerText.toLowerCase() || "";
+
+                if (!query || name.includes(query)) {
+                    card.style.display = "";
+                    visible++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Hide subcategory if no visible products
+            section.style.display = visible > 0 ? "" : "none";
+        });
+    }
+})();
+</script>
+
+
+
+{% endblock %}

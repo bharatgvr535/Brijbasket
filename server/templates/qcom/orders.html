@@ -1,0 +1,70 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}My Orders | BrijBasket{% endblock %}
+{% block body_class %}order-page{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/orders.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="orders-topbar">
+        <a href="/qcom/account" class="back-btn">←</a>
+        <h2>My Orders</h2>
+    </div>
+
+    <!-- ================= ORDERS LIST ================= -->
+    {% if orders %}
+        <div class="orders-list">
+            {% for o in orders %}
+                <div class="order-card">
+
+                    <!-- Header -->
+                    <div class="order-header">
+                        <div>
+                            <strong>Order #{{ o[0] }}</strong>
+                            <span class="order-date">{{ o[3] }}</span>
+                        </div>
+
+                        <span class="order-status status-{{ o[2]|lower }}">
+                            {{ o[2] }}
+                        </span>
+                    </div>
+
+                    <!-- Body (SIMPLIFIED) -->
+                    <div class="order-body">
+                        <div class="order-total">
+                            ₹{{ o[1] }}
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="order-actions">
+                        <a href="/qcom/orders/{{ o[0] }}" class="view-order-btn">
+                            View Details
+                            <svg class="view-order-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7" 
+                                      fill="none" 
+                                      stroke="currentColor" 
+                                      stroke-width="2" 
+                                      stroke-linecap="round" 
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted-text">You haven’t placed any orders yet.</p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

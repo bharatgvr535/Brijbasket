@@ -1,0 +1,315 @@
+{% extends "qcom/base.html" %}
+
+{% block title %}BrijBasket – 10 Min Delivery{% endblock %}
+
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='qcom/home.css') }}">
+{% endblock %}
+
+{# ================= STICKY SEARCH (MOVED OUT OF CONTENT) ================= #}
+{% block sticky_search %}
+<div class="hero-search">
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for groceries, fruits, snacks..."
+            oninput="searchProducts(this.value)"
+        >
+    </div>
+</div>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= FESTIVAL RESULTS ================= -->
+<section id="festivalResultsSection" class="products-section hidden">
+    <div id="festival-results" class="product-grid"></div>
+</section>
+
+<!-- ================= HERO BANNER ================= -->
+<section id="heroSection" class="hero-banner">
+
+
+    <!-- Background pattern -->
+    <div class="hero-bg"></div>
+
+    <!-- ================= SNOW ANIMATION ================= -->
+    <div class="snow-layer layer-back"></div>
+    <div class="snow-layer layer-mid"></div>
+    <div class="snow-layer layer-front"></div>
+
+    <div class="hero-content">
+
+        <h1 class="hero-title">
+            Groceries delivered in <span>30 minutes</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Fresh fruits, snacks & essentials
+        </p>
+
+        <!-- ================= CATEGORY STRIP ================= -->
+        <div id="category-list" class="blinkit-categories blinkit-icon-strip">
+            <!-- JS will inject .blinkit-category -->
+        </div>
+
+        <!-- ================= FESTIVAL PICKS ================= -->
+        <div id="festival-list" class="blinkit-festivals">
+            <!-- JS will inject .festival-card -->
+        </div>
+
+
+
+<!-- Keep this for the CTA -->
+<div id="heroThemeCTA"></div>
+
+
+    </div>
+</section>
+
+<!-- ================= BIG SALE PRODUCT BANNER ================= -->
+<section id="bigSaleSection" class="big-sale-banner">
+    <div class="big-sale-header">
+        <h2 class="fly-title" data-text="Top Discounts"></h2>
+        <p>The biggest grocery sale</p>
+        <span class="sale-dates">Limited period</span>
+    </div>
+
+    <div id="bigSaleGrid" class="big-sale-grid">
+        <!-- Products injected by JS -->
+    </div>
+
+    <!-- ✅ VIEW ALL BUTTON -->
+    <div class="view-all-wrapper">
+        <a href="/qcom/offers" class="view-all-btn">
+            View all offers →
+        </a>
+    </div>
+</section>
+
+
+
+
+<!-- ================= RECOMMENDED ================= -->
+<section id="recommendedSection" class="products-section recommended-section">
+    <h2 class="section-title">Recommended for you</h2>
+    <div id="recommended-product-list" class="recommended-grid"></div>
+</section>
+
+
+<!-- ================= OFFER FILTERS ================= -->
+<section id="offerFilterSection" class="offer-filter-section">
+    <h2 class="section-title">Top Offers</h2>
+
+    <div id="offer-filter-list" class="offer-filter-strip">
+        <!-- JS injects circles -->
+    </div>
+</section>
+
+
+<!-- ================= ALL PRODUCTS ================= -->
+<section id="productsSection" class="products-section">
+    <h2 class="section-title">Popular Products</h2>
+    <div id="product-list"></div>
+</section>
+
+<!-- ================= SEARCH RESULTS ================= -->
+<section id="searchResultsSection" class="products-section hidden">
+    <h2 class="section-title">Search Results</h2>
+    <div id="search-results"></div>
+</section>
+
+
+<!-- ================= CATEGORY TREE ================= -->
+<section id="categoryTreeSection" class="category-tree">
+    <div id="categoryTree"></div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    loadCategories();
+    loadFestivals();
+    loadProducts({ limit: 24 });
+
+    
+
+function renderCategory(cat) {
+    return `
+        <div class="blinkit-icon-category" onclick="filterByCategory(${cat.id})">
+            <div class="icon-wrap">
+                <img src="${cat.image}" alt="${cat.name}">
+            </div>
+            <span>${cat.name}</span>
+        </div>
+    `;
+}
+
+function renderFestival(f) {
+    return `
+        <div class="festival-card">
+            <div class="festival-content">
+                <h4>${f.name}</h4>
+            </div>
+        </div>
+    `;
+}
+
+
+</script>
+
+<script>
+/* ======================================================
+   HERO THEME LOADER (REDIS + VERSIONED ASSETS)
+   - No time-window logic
+   - Always version by updated_at
+   - Immediate admin changes
+====================================================== */
+
+/* ======================================================
+   LOAD HERO THEME (CSS + JS)
+====================================================== */
+function loadHeroTheme(theme) {
+    /* Remove old theme assets */
+    document.querySelectorAll("[data-hero-theme]").forEach(e => e.remove());
+
+    /* Clear old CTA if any */
+    const cta = document.getElementById("heroThemeCTA");
+    if (cta) cta.innerHTML = "";
+
+    // 🔑 Always version assets using updated_at
+    const cacheSuffix = theme.updated_at
+        ? "?v=" + encodeURIComponent(theme.updated_at)
+        : "";
+
+    /* Load CSS */
+    if (theme.css) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = theme.css + cacheSuffix;
+        link.setAttribute("data-hero-theme", "1");
+        document.head.appendChild(link);
+    }
+
+    /* Load JS */
+    if (theme.js) {
+        const script = document.createElement("script");
+        script.src = theme.js + cacheSuffix;
+        script.async = false; // deterministic execution
+        script.setAttribute("data-hero-theme", "1");
+        document.body.appendChild(script);
+    }
+
+    /* Reveal hero cleanly */
+    const hero = document.getElementById("heroSection");
+    if (hero) {
+        requestAnimationFrame(() => {
+            hero.classList.add("theme-ready");
+        });
+    }
+}
+
+/* ======================================================
+   FETCH ACTIVE HERO THEME FROM SERVER
+====================================================== */
+fetch("/qcom/api/hero-theme", { cache: "no-store" })
+    .then(r => r.json())
+    .then(theme => {
+        if (theme && theme.css) {
+            loadHeroTheme(theme);
+        }
+    })
+    .catch(err => {
+        console.error("Hero theme load failed:", err);
+    });
+</script>
+
+
+
+<script>
+/* ===============================
+   PRODUCT PAGE INITIALIZATION
+   (NO THEME / NO SNOW LOGIC)
+================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ⭐ Recommended products */
+    if (typeof loadRecommendedProducts === "function") {
+        loadRecommendedProducts();
+    }
+
+    /* 🔥 Popular products */
+    if (typeof loadProducts === "function") {
+        loadProducts({ limit: 24 });
+    }
+
+    /* 🌲 Category tree */
+    if (typeof loadCategoryTree === "function") {
+        loadCategoryTree();
+    }
+
+    /* 📦 Categories strip */
+    if (typeof loadCategories === "function") {
+        loadCategories();
+    }
+
+    /* 🎉 Festivals strip */
+    if (typeof loadFestivals === "function") {
+        loadFestivals();
+    }
+});
+
+if (typeof loadOfferFilters === "function") {
+    loadOfferFilters();
+}
+
+
+
+</script>
+
+
+
+<!-- ================= FLOATING CART ICON ================= -->
+<a href="/qcom/cart" id="floatingCart" class="floating-cart hidden">
+    <svg class="cart-icon" viewBox="0 0 512 512" aria-hidden="true">
+        <path
+            fill="currentColor"
+            d="M424.7 192H146.6l-9.4-48H448c8.8 0 16-7.2 16-16s-7.2-16-16-16H120.5l-9.7-49.7C109.2 54.6 92.9 40 74.7 40H16C7.2 40 0 47.2 0 56s7.2 16 16 16h58.7c3.7 0 6.9 2.7 7.6 6.3l61.2 311.3c3.2 16.4 17.6 28.4 34.3 28.4h190.5c17 0 31.6-12.2 34.4-28.9l33.6-201.6c2.7-16.7-10.1-31.5-26.6-31.5zM404.7 184l-32.5 195.1c-.3 1.8-2 3.1-3.8 3.1H177.9c-1.9 0-3.5-1.3-3.9-3.1L151.6 208h273.1c-6.1-5.6-12.4-11.6-20-24z"/>
+        <circle cx="188" cy="456" r="32" fill="currentColor"/>
+        <circle cx="372" cy="456" r="32" fill="currentColor"/>
+    </svg>
+    <span id="floatingCartBadge" class="cart-badge">0</span>
+</a>
+
+
+<script>
+(function () {
+    const title = document.querySelector(".fly-title");
+    if (!title) return;
+
+    const text = title.dataset.text;
+    title.innerHTML = "";
+
+    [...text].forEach((char, i) => {
+        const span = document.createElement("span");
+        span.textContent = char === " " ? "\u00A0" : char;
+
+        // stagger like After Effects
+        span.style.animationDelay = `${i * 0.08}s`;
+
+        title.appendChild(span);
+    });
+})();
+</script>
+
+
+
+{% endblock %}
+

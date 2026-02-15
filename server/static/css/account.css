@@ -1,0 +1,254 @@
+/* ================= MODERN ACCOUNT PAGE ================= */
+.account-modern {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Top bar */
+.account-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.back-btn {
+    font-size: 18px;
+    text-decoration: none;
+    color: #0f172a;
+}
+
+/* Profile hero */
+.account-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px 16px;
+    background: linear-gradient(135deg, #ecfeff, #f0fdf4);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.hero-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+    font-size: 18px;
+    color: #065f46;
+}
+
+.hero-avatar svg {
+    width: 26px;
+    fill: #64748b;
+}
+
+.hero-info h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.hero-info p {
+    font-size: 14px;
+    color: #475569;
+}
+
+.hero-edit {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: #059669;
+    text-decoration: none;
+}
+
+/* Quick actions */
+.account-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+}
+
+.account-actions a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+
+    text-decoration: none;
+    color: #0f172a;
+}
+
+.account-actions span {
+    font-size: 22px;
+}
+
+/* Sections */
+.account-section-modern {
+    padding: 16px;
+}
+
+.account-section-modern h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-row span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Address cards */
+.address-card-modern {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #059669;
+    text-decoration: none;
+}
+
+/* Logout */
+.logout-box {
+    padding: 16px;
+}
+
+.logout-box a {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ================= Account OFFSET FIX ================= */
+.account-page .qcom-content {
+    padding-top: 0;     /* 🔑 remove inherited top spacing */
+}
+
+
+/* DELETE ACCOUNT SECTION */
+.delete-account-box {
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+.delete-account-btn {
+    width: 100%;
+    background: #fdeaea;
+    color: #b71c1c;
+    border: 1px solid #f5c6c6;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-account-btn:hover {
+    background: #f8d7d7;
+    transform: translateY(-1px);
+}
+
+.delete-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.delete-modal.hidden {
+    display: none;
+}
+
+.delete-modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.delete-modal-content h3 {
+    margin-bottom: 10px;
+}
+
+.delete-modal-content p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-actions button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+}
+
+.delete-actions button:first-child {
+    background: #f2f2f2;
+}
+
+.delete-actions .danger {
+    background: #c62828;
+    color: white;
+}
+
+
+.danger-note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+    text-align: center;
+}

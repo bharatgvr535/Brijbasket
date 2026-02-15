@@ -1,0 +1,213 @@
+/* ================= MANAGE ADDRESSES ================= */
+.address-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Top bar */
+.address-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.address-topbar h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.back-btn {
+    font-size: 18px;
+    text-decoration: none;
+    color: #0f172a;
+}
+
+/* Section title */
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 16px;
+}
+
+/* Cards */
+.address-card {
+    background: white;
+    border-radius: 16px;
+    margin: 0 16px 16px;
+    padding: 16px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.add-address-card {
+    margin-top: 12px;
+}
+
+.address-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Forms */
+.address-form .form-group {
+    margin-bottom: 14px;
+}
+
+.address-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.address-form input,
+.address-form select {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+}
+
+.address-form input:focus,
+.address-form select:focus {
+    border-color: #10b981;
+}
+
+/* Actions */
+.address-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+
+    background: #e5e7eb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.danger-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Text */
+.muted-text {
+    margin: 0 16px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ================= Addresses PAGE OFFSET FIX ================= */
+.Addresses-page .qcom-content {
+    padding-top: 12px;   /* 🔑 pulls page upward */
+}
+
+
+/* Utility */
+.hidden {
+    display: none;
+}
+
+/* Add address top button */
+.address-actions-top {
+    padding: 16px;
+}
+
+/* Read-only address view */
+.address-view p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.address-view strong {
+    font-size: 15px;
+    color: #0f172a;
+}
+
+
+/* ================= FORCE ADDRESS FORM STYLING ================= */
+
+.address-card input,
+.address-card select {
+    width: 100%;
+    padding: 14px !important;
+    font-size: 15px;
+
+    border-radius: 14px !important;
+    border: 1px solid #e5e7eb !important;
+    outline: none;
+
+    background: #ffffff;
+    appearance: none;
+}
+
+/* Focus state */
+.address-card input:focus,
+.address-card select:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16,185,129,0.15);
+}
+
+/* Labels */
+.address-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+
+
+.address-edit {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.address-edit .form-group {
+    margin-bottom: 14px;
+}

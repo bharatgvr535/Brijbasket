@@ -1,0 +1,116 @@
+/* ===============================
+   TERMS PAGE BASE
+================================= */
+
+.terms-page .qcom-content {
+    padding-top: 0;
+}
+
+.terms-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    line-height: 1.75;
+    font-size: 15px;
+    color: #333;
+}
+
+/* ===============================
+   HEADINGS
+================================= */
+
+.terms-container h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.terms-updated {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.terms-container h2 {
+    margin-top: 35px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    border-left: 4px solid #2bb673; /* brand green accent */
+    padding-left: 10px;
+}
+
+/* ===============================
+   TEXT & LISTS
+================================= */
+
+.terms-container p {
+    margin-top: 10px;
+    color: #444;
+}
+
+.terms-container ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.terms-container li {
+    margin-bottom: 8px;
+    color: #444;
+}
+
+/* ===============================
+   LINKS
+================================= */
+
+.terms-container a {
+    color: #0b57d0;
+    text-decoration: none;
+}
+
+.terms-container a:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   SECTION SPACING
+================================= */
+
+.terms-container section {
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .terms-container {
+        margin: 20px 12px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .terms-container h1 {
+        font-size: 22px;
+    }
+
+    .terms-container h2 {
+        font-size: 18px;
+    }
+
+    .terms-container p,
+    .terms-container li {
+        font-size: 14px;
+    }
+}
+
+
+
+/* ================= Profile PAGE OFFSET FIX ================= */
+.terms-page .qcom-content {
+    padding-top: 0px;   /* 🔑 pulls page upward */
+}

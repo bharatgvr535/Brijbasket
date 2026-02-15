@@ -1,0 +1,425 @@
+{% extends "qcom/base.html" %}
+
+{% block title %}{{ product.name }} | BrijBasket{% endblock %}
+{% block body_class %}pdp-page{% endblock %}
+{% block footer %}{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/product-detail.css">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= PRODUCT DETAIL PAGE ================= -->
+<div class="pdp-container">
+
+    <!-- ===== IMAGE GALLERY ===== -->
+   <div class="pdp-gallery">
+
+    {% if product.offer_active == 'Y' %}
+    <div class="offer-badge">
+        {% if product.offer_type == 'PERCENT' %}
+            {{ product.offer_value }}% OFF
+        {% elif product.offer_type == 'FLAT' %}
+            ₹{{ product.offer_value }} OFF
+        {% endif %}
+
+        {% if product.offer_label %}
+            <span>{{ product.offer_label }}</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% for img in product.images %}
+    <img
+        src="/static/uploads/products/{{ img }}"
+        alt="{{ product.name }}"
+        loading="lazy"
+    >
+    {% endfor %}
+</div>
+
+
+    <!-- ===== PRODUCT INFO ===== -->
+    <div class="pdp-info">
+        <h1 class="pdp-title">{{ product.name }}</h1>
+
+        {% if product.stock_qty > 0 %}
+            <span class="stock in-stock">In Stock</span>
+        {% else %}
+            <span class="stock out-stock">Out of Stock</span>
+        {% endif %}
+
+      <div class="pdp-price">
+
+    {% if product.offer_active == 'Y' %}
+        <span class="price-final">
+            ₹{{ product.final_price }}
+        </span>
+
+        <span class="price-original">
+            ₹{{ product.price }}
+        </span>
+
+        {% if product.offer_type == 'PERCENT' %}
+            <span class="price-off">
+                {{ product.offer_value }}% OFF
+            </span>
+        {% elif product.offer_type == 'FLAT' %}
+            <span class="price-off">
+                Save ₹{{ product.offer_value }}
+            </span>
+        {% endif %}
+
+    {% else %}
+        <span class="price-final">
+            ₹{{ product.price }}
+        </span>
+    {% endif %}
+
+</div>
+
+{% if variants %}
+<!-- ================= PRODUCT VARIANTS ================= -->
+<div class="pdp-variants pdp-variants-row">
+    <div class="variant-header">
+        <label class="variant-label">
+            {{ option_name or "Select Option" }}
+        </label>
+        <span class="variant-required">*</span>
+    </div>
+
+    <select id="variantSelect" class="variant-select" onchange="onVariantChange()">
+        <option value="">Select {{ option_name }}</option>
+        {% for v in variants %}
+        <option
+            value="{{ v.id }}"
+            data-price="{{ v.price }}"
+            data-stock="{{ v.stock_qty }}">
+            {{ v.label }} — ₹{{ v.price }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <div id="variantStockMsg" class="variant-stock-msg"></div>
+</div>
+{% endif %}
+
+{% if product.stock_qty > 0 %}
+<div class="pdp-highlights">
+    <div class="highlight-item">✔ Fresh Quality</div>
+    <div class="highlight-item">⚡ Fast Delivery</div>
+    <div class="highlight-item">💰 Best Price</div>
+</div>
+{% else %}
+<div class="pdp-highlights">
+    <div class="highlight-item">📦 Limited Stock</div>
+    <div class="highlight-item">🔔 Check Back Soon</div>
+</div>
+{% endif %}
+
+
+
+        {% if product.description %}
+<div class="pdp-desc">
+    {{ product.description }}
+</div>
+{% endif %}
+
+<!-- ===== DESKTOP ADD TO CART (BELOW DESCRIPTION) ===== -->
+{% if product.stock_qty > 0 %}
+<div class="pdp-desktop-cart">
+{% else %}
+<div class="pdp-desktop-cart oos">
+{% endif %}
+
+  <div
+    class="cart-btn-wrapper pdp-cart-btn-desktop"
+    data-product-id="{{ product.id }}"
+    data-name="{{ product.name }}"
+    data-price="{{ product.price }}"
+    data-final-price="{{ product.offer_active == 'Y' and product.final_price or product.price }}"
+    data-image="/static/uploads/products/{{ product.images[0] }}"
+
+    data-variants='{{ variants | tojson }}'   
+    data-stock="{{ product.stock_qty }}"
+    <!-- 🔑 ADD THIS -->
+
+   
+
+
+        <div class="pdp-qty-wrapper">
+            <button type="button" class="add-btn pdp-add-btn">Add</button>
+
+            <div class="pdp-qty-group hidden">
+                <button type="button" class="pdp-minus">−</button>
+                <span class="pdp-qty">1</span>
+                <button type="button" class="pdp-plus">+</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+{% if product_meta %}
+<!-- ================= PRODUCT SPECIFICATIONS ================= -->
+<div class="product-meta">
+    <h3>Product Details</h3>
+
+    <table class="meta-table">
+        <tbody>
+            {% for m in product_meta %}
+            <tr>
+                <td class="meta-key">{{ m.key }}</td>
+                <td class="meta-value">{{ m.value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+
+
+{% if similar_products %}
+<!-- ================= MORE FROM SAME CATEGORY ================= -->
+<div class="pdp-similar">
+    <h3>More from this category</h3>
+
+    <div class="similar-list">
+        {% for p in similar_products %}
+        <a href="/qcom/product/{{ p.id }}" class="similar-item">
+
+            <div class="similar-img-wrap">
+                <img
+                    src="/static/uploads/products/{{ p.image }}"
+                    alt="{{ p.name }}"
+                />
+
+                {% if p.price != p.final_price %}
+                <span class="similar-offer">%</span>
+                {% endif %}
+            </div>
+
+            <div class="similar-name">
+                {{ p.name }}
+            </div>
+
+            <div class="similar-price">
+                {% if p.price != p.final_price %}
+                    ₹{{ p.final_price }}
+                {% else %}
+                    ₹{{ p.price }}
+                {% endif %}
+            </div>
+
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+
+
+{% if related_products %}
+<!-- ================= FREQUENTLY BOUGHT TOGETHER ================= -->
+<div class="pdp-fbt">
+    <h3>Frequently Bought Together</h3>
+
+    <div class="fbt-list">
+        {% for p in related_products %}
+        <div class="fbt-item">
+
+            <a href="/qcom/product/{{ p.id }}" class="fbt-link">
+
+                <!-- IMAGE + OFFER BADGE -->
+                <div class="fbt-img-wrap">
+                    {% if p.price != p.final_price %}
+                        <span class="fbt-offer-badge">OFFER</span>
+                    {% endif %}
+
+                    <img src="/static/uploads/products/{{ p.image }}"
+                         alt="{{ p.name }}">
+                </div>
+
+                <!-- PRODUCT INFO -->
+                <div class="fbt-info">
+                    <div class="fbt-name">{{ p.name }}</div>
+
+                    <div class="fbt-price">
+                        {% if p.price != p.final_price %}
+                            <span class="old">₹{{ p.price }}</span>
+                            <span class="new">₹{{ p.final_price }}</span>
+                        {% else %}
+                            <span class="new">₹{{ p.price }}</span>
+                            <span class="old"></span>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+
+            <!-- ADD / QTY BUTTON -->
+           <div class="cart-btn-wrapper"
+     data-product-id="{{ p.id }}"
+     data-name="{{ p.name }}"
+     data-price="{{ p.price }}"
+     data-final-price="{{ p.final_price }}"
+     data-image="/static/uploads/products/{{ p.image }}"
+     data-stock="{{ p.stock_qty }}"
+     data-variants='[]'>
+</div>
+
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endif %}
+
+
+
+
+
+<!-- ===== STICKY ADD TO CART BAR ===== -->
+<div class="pdp-action-bar">
+
+    <!-- LEFT: ADD / QTY -->
+<div
+    class="cart-btn-wrapper pdp-cart-btn"
+    data-product-id="{{ product.id }}"
+    data-name="{{ product.name }}"
+    data-price="{{ product.price }}"
+    data-final-price="{{ product.offer_active == 'Y' and product.final_price or product.price }}"
+    data-image="/static/uploads/products/{{ product.images[0] }}"
+
+    data-variants='{{ variants | tojson }}'  
+     data-stock="{{ product.stock_qty }}"
+    <!-- 🔑 ADD THIS -->
+
+    
+
+
+    <!-- ✅ PDP OWN ADD BUTTON -->
+    <div class="pdp-qty-wrapper">
+    <button type="button" class="add-btn pdp-add-btn">Add</button>
+
+<div class="pdp-qty-group hidden">
+    <button type="button" class="pdp-minus">−</button>
+    <span class="pdp-qty">1</span>
+    <button type="button" class="pdp-plus">+</button>
+</div>
+
+</div>
+
+
+</div>
+
+
+
+   
+
+    <!-- RIGHT: CART ICON -->
+    <a href="/qcom/cart" class="pdp-cart-icon hidden" id="pdpCartIcon">
+    🛒
+    <span class="pdp-cart-badge hidden" id="pdpCartBadge">0</span>
+</a>
+
+
+</div>
+
+
+<!-- ================= VARIANT POPUP (RADIO CARDS) ================= -->
+<div id="variantPopup" class="variant-popup hidden">
+    <div class="variant-popup-backdrop"></div>
+
+    <div class="variant-popup-card">
+        <h3>Select Option</h3>
+
+        <div id="variantRadioList" class="variant-radio-list">
+            {% for v in variants %}
+            <label class="variant-radio-card"
+                   data-variant-id="{{ v.id }}"
+                   data-price="{{ v.price }}"
+                   data-stock="{{ v.stock_qty }}"
+                   data-label="{{ v.label }} — ₹{{ v.price }}">
+
+                <input type="radio" name="variantRadio" value="{{ v.id }}">
+
+                <div class="variant-radio-main">
+                   <div class="variant-radio-label">
+    {{ v.label }}
+   
+</div>
+
+                    <div class="variant-radio-price">
+                        ₹{{ v.price }}
+                    </div>
+                </div>
+
+                {% if v.stock_qty > 0 %}
+                    <div class="variant-radio-stock in-stock">In Stock</div>
+                {% else %}
+                    <div class="variant-radio-stock out-stock">Out of Stock</div>
+                {% endif %}
+            </label>
+            {% endfor %}
+        </div>
+
+        <div class="variant-popup-actions">
+            <button type="button" id="variantPopupCancel">Cancel</button>
+            <button type="button" id="variantPopupConfirm" class="confirm-btn">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+let qty = 1;
+
+function increaseQty() {
+    qty++;
+    document.getElementById("qtyValue").innerText = qty;
+}
+
+function decreaseQty() {
+    if (qty > 1) {
+        qty--;
+        document.getElementById("qtyValue").innerText = qty;
+    }
+}
+
+function addProductWithQty(id, name, price, finalPrice, image) {
+    for (let i = 0; i < qty; i++) {
+        addToCart(id, name, price, finalPrice, image);
+    }
+}
+
+
+</script>
+
+<script>
+document.body.classList.add("pdp-page");
+</script>
+
+
+<script>
+    window.addEventListener("load", function () {
+        if (typeof refreshAllCartButtons === "function") {
+            refreshAllCartButtons();
+        }
+    });
+</script>
+
+
+
+
+
+{% endblock %}

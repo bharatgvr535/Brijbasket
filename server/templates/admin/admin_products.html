@@ -1,0 +1,308 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Products | QuickCom Admin{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin css/admin_product.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="products-container">
+    <!-- Page Header -->
+    <div class="admin-page-header">
+        <h2>Manage Products</h2>
+        <a href="/admin/products/add" class="btn-primary">
+             Add Product
+        </a>
+    </div>
+
+    <!-- Search Bar -->
+    <form method="get" action="/admin/products" class="admin-search-bar">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search products by name..."
+            value="{{ search or '' }}"
+            class="admin-search-input"
+        >
+        <button type="submit" class="btn-search">Search</button>
+
+        {% if search %}
+            <a href="/admin/products" class="btn-clear">Clear</a>
+        {% endif %}
+    </form>
+
+    <!-- Products Table -->
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Store</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th id="stockSortHeader" style="cursor:pointer;">
+                        Stock
+                        <span id="stockSortArrow" style="margin-left:6px;font-size:12px;">↕</span>
+                    </th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% if products %}
+                {% for p in products %}
+                <tr>
+                    <!-- ID -->
+                    <td>{{ p.id }}</td>
+
+                    <!-- Store -->
+                    <td>{{ p.store_id }}</td>
+
+                    <!-- Name + SKU + Barcode -->
+                    <td>
+                        <div style="font-weight:600;">{{ p.name }}</div>
+
+                      <div class="product-meta">
+    <div><strong>SKU:</strong> {{ p.base_sku or '-' }}</div>
+    <div><strong>Barcode:</strong> {{ p.base_barcode or '-' }}</div>
+
+    <!-- 🔑 Base Product Physical Stock -->
+    <div style="margin-top:4px;">
+        <strong>Base Stock:</strong>
+        <span style="
+            font-weight:700;
+            color:
+                {% if p.base_system_stock == 0 %}#dc2626
+                {% elif p.base_system_stock <= 10 %}#f97316
+                {% else %}#16a34a
+                {% endif %}
+        ">
+            {{ p.base_system_stock }}
+        </span>
+    </div>
+</div>
+
+
+                        {% if p.has_low_stock %}
+                            <span style="
+                                background:#fee2e2;
+                                color:#991b1b;
+                                font-size:11px;
+                                padding:2px 6px;
+                                border-radius:999px;
+                                margin-top:4px;
+                                display:inline-block;
+                                font-weight:600;
+                            ">
+                                LOW STOCK
+                            </span>
+                        {% endif %}
+
+                        {% if p.variants %}
+                            <span style="
+                                background:#e0f2fe;
+                                color:#0369a1;
+                                font-size:11px;
+                                padding:2px 6px;
+                                border-radius:999px;
+                                margin-top:4px;
+                                display:inline-block;
+                            ">
+                                Variants
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Category -->
+                    <td>{{ p.category or '-' }}</td>
+
+                    <!-- Price -->
+                    <td>₹{{ "%.2f"|format(p.price) }}</td>
+
+                    <!-- Stock + Variants -->
+                    <td>
+                        <strong style="display:block;margin-bottom:6px;">
+                            Total: {{ p.actual_stock }}
+                        </strong>
+
+                        {% if p.variants %}
+                        <div style="margin-top:4px;">
+                            {% for v in p.variants %}
+                            <div class="variant-row {% if v.is_low %}variant-low{% endif %}">
+                                <span>{{ v.label }}</span>
+                                <span>₹{{ "%.2f"|format(v.price) }}</span>
+                                <span><strong>{{ v.system_stock }}</strong></span>
+
+                                <div class="variant-meta">
+                                    SKU: {{ v.sku_code or '-' }} |
+                                    BC: {{ v.barcode or '-' }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span class="status {{ 'active' if p.is_active == 1 else 'inactive' }}">
+                            {{ "Active" if p.is_active == 1 else "Inactive" }}
+                        </span>
+                    </td>
+
+                    <!-- Actions -->
+                   <td class="actions" style="white-space:nowrap;">
+
+    <!-- Edit -->
+    <a href="/admin/products/edit/{{ p.id }}"
+       title="Edit Product"
+       style="margin-right:10px;font-size:16px;">
+        ✏️
+    </a>
+
+    <!-- Variants -->
+    <a href="/admin/products/{{ p.id }}/variants"
+       title="{{ 'Manage Variants' if p.has_variants else 'Add Variants' }}"
+       style="margin-right:10px;font-size:16px;">
+        {% if p.has_variants %}
+            ⚙️
+        {% else %}
+            ➕
+        {% endif %}
+    </a>
+
+    <!-- Delete -->
+    <a href="/admin/products/delete/{{ p.id }}"
+       title="Delete Product"
+       onclick="return confirm('Are you sure you want to delete this product?')"
+       style="font-size:16px;">
+        🗑️
+    </a>
+
+</td>
+
+
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        <h3>No Products Found</h3>
+                        <p>Start by adding your first product</p>
+                        <a href="/admin/products/add" class="btn-primary" style="display:inline-flex;margin-top:1rem;">
+                            ➕ Add Your First Product
+                        </a>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_pages is defined and total_pages > 1 %}
+    <div class="admin-pagination">
+        {% if page > 1 %}
+            <a href="?q={{ search }}&page={{ page - 1 }}" class="page-btn">← Prev</a>
+        {% endif %}
+
+        <span class="page-info">
+            Page {{ page }} of {{ total_pages }} ({{ total_count }} products)
+        </span>
+
+        {% if page < total_pages %}
+            <a href="?q={{ search }}&page={{ page + 1 }}" class="page-btn">Next →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="admin-footer-actions">
+        <a href="/admin/dashboard"> Back to Dashboard</a>
+    </div>
+</div>
+
+
+
+
+<!-- JavaScript for Stock Level Colors -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const stockCells = document.querySelectorAll('.admin-table tbody tr td:nth-child(6)');
+    
+    stockCells.forEach(cell => {
+        const stockText = cell.textContent.trim();
+        const stock = parseInt(stockText);
+        
+        if (isNaN(stock)) return;
+        
+        if (stock === 0) {
+            cell.style.color = '#f72585';
+            cell.style.fontWeight = '700';
+        } else if (stock <= 10) {
+            cell.style.color = '#f8961e';
+            cell.style.fontWeight = '700';
+        } else if (stock <= 50) {
+            cell.style.color = '#f9c74f';
+        } else {
+            cell.style.color = '#2a9d8f';
+        }
+    });
+});
+</script>
+
+<script>
+let stockSortAsc = false; // start with LOW stock first
+
+document.addEventListener('DOMContentLoaded', function () {
+    const header = document.getElementById('stockSortHeader');
+    const arrow = document.getElementById('stockSortArrow');
+
+    if (!header) return;
+
+    header.addEventListener('click', function () {
+        const tbody = document.querySelector('.admin-table tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        rows.sort((a, b) => {
+            const aStock = extractTotalStock(a);
+            const bStock = extractTotalStock(b);
+
+            if (stockSortAsc) {
+                return aStock - bStock;
+            } else {
+                return bStock - aStock;
+            }
+        });
+
+        // Re-append sorted rows
+        rows.forEach(row => tbody.appendChild(row));
+
+        // Toggle sort direction
+        stockSortAsc = !stockSortAsc;
+
+        // Update arrow
+        arrow.textContent = stockSortAsc ? '↑' : '↓';
+    });
+});
+
+function extractTotalStock(row) {
+    const stockCell = row.querySelector('td:nth-child(6)');
+    if (!stockCell) return 0;
+
+    // Looks for: Total: 107
+    const match = stockCell.textContent.match(/Total:\s*(\d+)/i);
+    if (match) {
+        return parseInt(match[1], 10);
+    }
+
+    // Fallback for base stock only
+    const num = stockCell.textContent.match(/(\d+)/);
+    return num ? parseInt(num[1], 10) : 0;
+}
+</script>
+
+
+{% endblock %}

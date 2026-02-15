@@ -1,0 +1,1596 @@
+
+
+/* ================= BLINKIT CATEGORIES ================= */
+.blinkit-categories {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 6px 0 14px;
+}
+
+.blinkit-categories::-webkit-scrollbar {
+    display: none;
+}
+
+.hero-search {
+    margin-bottom: 10px;
+}
+
+
+
+
+
+/* ================= FESTIVAL PICKS GRID ================= */
+.blinkit-festivals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* FESTIVAL CARD */
+.festival-card {
+    height: 110px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.festival-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+}
+
+.festival-content {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
+}
+
+.festival-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+/* ACTIVE FESTIVAL */
+.festival-card.active {
+    outline: 2px solid #ffffff;
+}
+
+
+/* ================= SECRET SANTA STRIP ================= */
+.secret-santa {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #991b1b, #7f1d1d);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.secret-santa strong {
+    display: block;
+    font-size: 14px;
+}
+
+.secret-santa span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.secret-santa button {
+    background: white;
+    color: #7f1d1d;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   DESKTOP ENHANCEMENTS (>= 1024px)
+   Applies ONLY to desktop
+   ===================================================== */
+
+@media (min-width: 1024px) {
+
+    /* ================= CATEGORY STRIP ================= */
+
+    .blinkit-categories {
+        justify-content: center;
+        gap: 24px;
+        padding: 12px 0 20px;
+        overflow-x: visible;   /* no scroll on desktop */
+    }
+
+    .blinkit-category {
+        flex: 0 0 auto;
+        min-width: 90px;
+    }
+
+    .blinkit-category img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .blinkit-category span {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* ================= FESTIVAL PICKS ================= */
+
+    .blinkit-festivals {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        margin-top: 24px;
+    }
+
+    .festival-card {
+        height: 160px;
+        border-radius: 22px;
+    }
+
+    .festival-content {
+        bottom: 18px;
+        left: 18px;
+        right: 18px;
+    }
+
+    .festival-content h4 {
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    /* ================= SECRET SANTA ================= */
+
+    .secret-santa {
+        margin-top: 28px;
+        padding: 22px 28px;
+        border-radius: 24px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .secret-santa strong {
+        font-size: 20px;
+    }
+
+    .secret-santa span {
+        font-size: 14px;
+    }
+
+    .secret-santa button {
+        padding: 12px 20px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+}
+
+
+
+/* ================= PRODUCTS ================= */
+.products-section {
+    padding: 20px 12px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+.hero-search {
+    margin-top: -6px;
+    margin-bottom: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--search-bg);
+    color: var(--search-text);
+
+    padding: 14px 16px;
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 25px var(--search-shadow),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+
+.search-icon {
+    font-size: 18px;
+    color: #64748b;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--search-text);
+    font-size: 14px;
+    width: 100%;
+}
+
+.search-box input::placeholder {
+    color: var(--search-placeholder);
+}
+
+
+
+
+#product-list {
+    display: grid;
+    gap: 10px;
+}
+
+
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;       /* reduced */
+    padding: 8px;              /* reduced */
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+/* PRODUCT IMAGE */
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+/* PRODUCT NAME */
+.product-card h4 {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0f172a;
+
+    height: 2.6em;     /* 🔑 clamp to 2 lines */
+    overflow: hidden;
+}
+
+/* PRICE */
+.product-card p {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #059669;
+    margin: 0;
+}
+
+
+.qcom-content {
+    padding-top: 64px;
+    overflow: visible;
+}
+
+
+/* ================= PRODUCT GRID RESPONSIVE ================= */
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    #product-list {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* Laptop */
+@media (min-width: 992px) and (max-width: 1199px) {
+    #product-list {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    #product-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mobile (PRIMARY TARGET) */
+@media (min-width: 480px) and (max-width: 767px) {
+    #product-list {
+        grid-template-columns: repeat(4, 1fr); /* 🔑 4 per row */
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 479px) {
+    #product-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Very Small */
+@media (max-width: 360px) {
+    #product-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ==================================================
+   POPULAR PRODUCTS – OFFER & PRICE
+================================================== */
+
+/* Image wrapper for badge */
+.product-image-wrap {
+    position: relative;
+}
+
+/* Offer badge */
+.product-offer-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+/* Price wrapper */
+.product-price-wrap {
+    margin: 6px 0 8px;
+}
+
+.product-price-wrap .price-final {
+    font-size: 14px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-right: 6px;
+}
+
+.product-price-wrap .price-original {
+    font-size: 12px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+/* Button alignment consistency */
+.product-card button {
+    width: 100%;
+}
+
+
+/* ================= BLINKIT ICON CATEGORY STRIP ================= */
+.blinkit-icon-strip {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 10px 0 14px;
+}
+
+.blinkit-icon-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.blinkit-icon-category {
+    min-width: 56px;
+    text-align: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
+
+.blinkit-icon-category span {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--category-text-color, #151010);
+    opacity: var(--category-text-opacity, 0.95);
+}
+
+
+
+.icon-wrap {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-wrap img {
+    width: 26px;
+    height: 26px;
+    color: white;      /* SVG uses currentColor */
+}
+
+
+
+
+
+/* ================= BLINKIT ACTIVE CATEGORY ================= */
+.blinkit-icon-category {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.blinkit-icon-category.active span {
+    font-weight: 700;
+}
+
+.blinkit-icon-category.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
+
+/* ================= REMOVE ICON BOX COMPLETELY ================= */
+.blinkit-icon-category {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Remove visual box */
+.icon-wrap {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+
+
+/* ================= REALISTIC SNOW ================= */
+
+.snow-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* DEPTH LAYERS */
+.layer-back { filter: blur(1.5px); opacity: 0.4; }
+.layer-mid  { filter: blur(0.8px); opacity: 0.7; }
+.layer-front{ filter: blur(0px);   opacity: 1; }
+
+/* SNOWFLAKE */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation-name: snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* FALLING + DRIFT */
+@keyframes snow-fall {
+    from {
+        transform: translate3d(0, -10px, 0);
+    }
+    to {
+        transform: translate3d(var(--drift), 100vh, 0);
+    }
+}
+
+
+/* ================= OFFER PRICE (LISTING) ================= */
+
+.price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.price-final {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.price-original {
+    font-size: 12px;
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+.offer-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 10px;
+    z-index: 5;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.product-card {
+    position: relative;
+}
+
+.product-image-wrap {
+    position: relative;
+}
+
+/* ================= OFFER BADGE (SAME AS PDP) ================= */
+
+.offer-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    z-index: 5;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.offer-badge span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* ================= PRICE ================= */
+
+.price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.price-final {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.price-original {
+    font-size: 12px;
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+
+/* ================= OFFER BADGE – PRODUCT CARD ================= */
+
+.product-card .offer-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 6px;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 6px;
+    line-height: 1.2;
+}
+
+.product-card .offer-badge span {
+    font-size: 8px;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .product-card .offer-badge {
+        max-width: 60%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+/* ================= Cat and Subcat ================= */
+
+.category-tree {
+    padding: 20px 12px;
+}
+
+.category-section {
+    margin-bottom: 24px;
+}
+
+.category-headline {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.subcategory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.subcategory-card {
+    background: white;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.subcategory-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+}
+
+.subcategory-card span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   DESKTOP ENHANCEMENTS – CATEGORY & SUBCATEGORY (>=1024px)
+   ===================================================== */
+
+@media (min-width: 1024px) {
+
+    /* ---------- PAGE WRAPPER ---------- */
+
+    .category-tree {
+        padding: 32px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* ---------- CATEGORY SECTION ---------- */
+
+    .category-section {
+        margin-bottom: 40px;
+    }
+
+    .category-headline {
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    /* ---------- SUBCATEGORY GRID ---------- */
+
+    .subcategory-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+    }
+
+    /* ---------- SUBCATEGORY CARD ---------- */
+
+    .subcategory-card {
+        padding: 16px;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .subcategory-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+    }
+
+    /* ---------- IMAGE ---------- */
+
+    .subcategory-card img {
+        height: 110px;
+        margin-bottom: 10px;
+    }
+
+    /* ---------- TITLE ---------- */
+
+    .subcategory-card span {
+        font-size: 15px;
+        font-weight: 700;
+    }
+}
+
+
+
+
+/* ==================================================
+   RECOMMENDED PRODUCTS – COMPACT GRID STYLE
+================================================== */
+
+.recommended-section {
+    background: var(--bg-section);
+    color: var(--text-main);
+    padding: 16px 12px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+/* ================= GRID ================= */
+.recommended-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 4 per row */
+    gap: 12px;
+}
+
+/* ================= CARD ================= */
+.recommended-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recommended-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ================= IMAGE ================= */
+.recommended-image-wrap {
+    position: relative;
+}
+
+.recommended-image-wrap img {
+    width: 100%;
+    aspect-ratio: 1 / 1;       /* square */
+    object-fit: contain;
+
+    border-radius: 10px;
+    background: #f1f5f9;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+/* ================= OFFER BADGE ================= */
+.recommended-offer-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+/* ================= INFO ================= */
+.recommended-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Title clamp */
+.recommended-info h4 {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 4px 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ================= PRICE ================= */
+.recommended-price-wrap {
+    margin-bottom: 8px;
+}
+
+.price-final {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-right: 6px;
+}
+
+.price-original {
+    font-size: 11px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+/* =====================================================
+   DESKTOP ENHANCEMENTS – RECOMMENDED PRODUCTS (>=1024px)
+   ===================================================== */
+
+@media (min-width: 1024px) {
+
+    /* ---------- SECTION ---------- */
+
+    .recommended-section {
+        padding: 28px 32px;
+        border-radius: 24px;
+        max-width: 1200px;
+        margin: 24px auto 32px;
+    }
+
+    /* ---------- GRID ---------- */
+
+    .recommended-grid {
+        grid-template-columns: repeat(5, 1fr);  /* more products on desktop */
+        gap: 20px;
+    }
+
+    /* ---------- CARD ---------- */
+
+    .recommended-card {
+        padding: 14px;
+        border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .recommended-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(0,0,0,0.14);
+    }
+
+    /* ---------- IMAGE ---------- */
+
+    .recommended-image-wrap img {
+        padding: 12px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+    }
+
+    /* ---------- OFFER BADGE ---------- */
+
+    .recommended-offer-badge {
+        top: 10px;
+        left: 10px;
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 8px;
+    }
+
+    /* ---------- INFO ---------- */
+
+    .recommended-info h4 {
+        font-size: 14px;
+        line-height: 1.35;
+        margin: 6px 0;
+        -webkit-line-clamp: 2;
+    }
+
+    /* ---------- PRICE ---------- */
+
+    .recommended-price-wrap {
+        margin-bottom: 10px;
+    }
+
+    .price-final {
+        font-size: 14px;
+    }
+
+    .price-original {
+        font-size: 12px;
+    }
+}
+
+
+
+
+/* ================= HOME PAGE CART BUTTON ================= */
+
+/* Wrapper positioning inside cards */
+.product-card .cart-btn-wrapper,
+.recommended-card .cart-btn-wrapper {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Add button (compact for grid cards) */
+.product-card .add-btn,
+.recommended-card .add-btn {
+    width: 100%;
+    height: 36px;
+    font-size: 13px;
+    border-radius: 999px;
+}
+
+/* Qty selector (compact) */
+.product-card .qty-btn-group,
+.recommended-card .qty-btn-group {
+    width: 100%;
+    height: 36px;
+    min-width: unset;
+    padding: 0 6px;
+}
+
+/* +/- buttons smaller */
+.product-card .qty-btn-group button,
+.recommended-card .qty-btn-group button {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+}
+
+/* Qty number */
+.product-card .qty-btn-group .qty,
+.recommended-card .qty-btn-group .qty {
+    font-size: 13px;
+}
+
+
+.product-card,
+.recommended-card {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==================================================
+   RECOMMENDED PRODUCTS – BUTTON TUNING (FIX)
+================================================== */
+
+/* Smaller action bar for 4-column grid */
+.recommended-card .add-btn {
+    height: 32px;                 /* 🔑 smaller height */
+    font-size: 12px;
+    border-radius: 10px;          /* 🔑 less pill, more compact */
+    padding: 0 8px;
+}
+
+/* Qty selector – slimmer */
+.recommended-card .qty-btn-group {
+    height: 32px;
+    padding: 0 4px;
+    border-radius: 10px;
+}
+
+/* +/- buttons – smaller circles */
+.recommended-card .qty-btn-group button {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+}
+
+/* Qty text */
+.recommended-card .qty-btn-group .qty {
+    font-size: 12px;
+    min-width: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ================= SEARCH RESULTS GRID ================= */
+#searchResultsSection .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 👈 4 in a row */
+    gap: 8px;
+}
+
+@media (min-width: 1024px) {
+    #searchResultsSection .product-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+
+/* ================= SEARCH RESULT CARD ================= */
+/* Card itself is passive */
+#searchResultsSection .product-card {
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Only image + name clickable */
+#searchResultsSection .product-click {
+    cursor: pointer;
+}
+
+/* Cart buttons only */
+#searchResultsSection .cart-btn-wrapper,
+#searchResultsSection .cart-btn-wrapper button {
+    cursor: pointer;
+}
+
+/* Prevent hover illusion */
+#searchResultsSection .product-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Image click affordance */
+.product-click img {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Desktop hover */
+.product-click:hover img {
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Mobile tap feedback */
+.product-click:active img {
+    transform: scale(0.97);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+
+
+/* square image */
+#searchResultsSection .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;        /* 👈 square */
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+/* product name */
+#searchResultsSection .product-card h4 {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 4px 0 2px;
+    height: 2.5em;              /* clamp to 2 lines */
+    overflow: hidden;
+}
+
+/* price */
+#searchResultsSection .product-card p {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #059669;
+    margin: 0;
+}
+
+#searchResultsSection {
+    margin-top: -60px;     /* 🔑 reduce gap */
+    padding-top: 0;
+}
+
+
+
+/* OFFER BADGE */
+.offer-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+/* PRICE STYLES */
+.old-price {
+    font-size: 10px;
+    color: #94a3b8;
+    text-decoration: line-through;
+    margin-right: 4px;
+}
+
+.final-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #059669;
+}
+
+
+
+
+/* ======================================================
+   FESTIVAL RESULTS GRID
+====================================================== */
+
+/* ================= FESTIVAL RESULTS OFFSET FIX ================= */
+body.festival-active #festivalResultsSection {
+    margin-top: calc(var(--sticky-search-height, 72px) * -1);
+}
+
+
+#festivalResultsSection .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+/* ======================================================
+   FESTIVAL PRODUCT CARD
+====================================================== */
+#festivalResultsSection .product-card {
+    background: #fff;
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+/* square image */
+#festivalResultsSection .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8fafc;
+    margin-bottom: 4px;
+}
+
+/* product name */
+#festivalResultsSection .product-card h4 {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 2px 0;
+    height: 2.5em;
+    overflow: hidden;
+}
+
+/* ======================================================
+   FESTIVAL PRICE ROW
+====================================================== */
+#festivalResultsSection .product-card p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* final price */
+#festivalResultsSection .final-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #059669;
+}
+
+/* old price */
+#festivalResultsSection .old-price {
+    font-size: 10px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+/* ======================================================
+   FESTIVAL OFFER BADGE
+====================================================== */
+#festivalResultsSection .offer-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+/* ======================================================
+   ADD TO CART (MINI)
+====================================================== */
+#festivalResultsSection .cart-btn-wrapper {
+    margin-top: 4px;
+}
+
+
+
+/* Prevent raw hero flash */
+.hero-banner {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.hero-banner.theme-ready {
+    opacity: 1;
+}
+
+.hero-banner {
+    position: relative;
+    min-height: 60vh;
+    margin-top: -95px;
+    padding: 20px 16px 28px;
+   
+    
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    overflow: hidden;
+    animation: flagWave 30s infinite linear;
+}
+
+/* Hero content with patriotic glow effect */
+.hero-content {
+    position: relative;
+    z-index: 5;
+    
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    
+}
+
+
+.hero-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 0px;
+    margin-bottom: 0px;
+   
+    
+    animation: titleWave 4s infinite alternate;
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    margin: 6px 0 18px;
+    margin-top: 0;
+    margin-bottom: 0px;
+    font-weight: 600;
+    animation: subtitleShine 4s infinite alternate;
+}
+
+/* ================= BIG SALE PRODUCT BANNER ================= */
+
+.big-sale-banner {
+    margin: 20px 12px;
+    padding: 18px;
+    border-radius: 22px;
+
+    background: var(--big-sale-bg);
+    color: var(--big-sale-text);
+}
+
+
+.big-sale-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.big-sale-header h2 {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: 999px;
+
+    background: var(--big-sale-title-bg);
+    color: #ffffff;
+
+    letter-spacing: 0.5px;
+}
+
+.big-sale-header p {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin: 4px 0 0;
+}
+
+.sale-dates {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    background: var(--big-sale-date-bg);
+}
+
+
+/* ---------- GRID ---------- */
+
+
+.big-sale-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* ---------- PRODUCT TILE ---------- */
+
+.big-sale-product {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #111;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- DISCOUNT BADGE ---------- */
+
+.big-sale-discount {
+    position: absolute;
+    top: 0.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc2626; 
+    color: #f1f5f9;
+    font-size: 7.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ---------- PRODUCT IMAGE ---------- */
+
+.big-sale-product img {
+    width: 90%;
+    height: 30px;
+    object-fit: contain;
+    margin: 12px 0 4px;
+}
+
+
+/* ---------- PRODUCT NAME (1 LINE ONLY) ---------- */
+
+.big-sale-name {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2px;
+
+    white-space: nowrap;        /* 🔑 force single line */
+    overflow: hidden;
+    text-overflow: ellipsis;    /* 🔑 show ... */
+
+    min-height: 14px;           /* keeps uniform card height */
+}
+
+
+/* ---------- PRICES ---------- */
+
+.big-sale-prices {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.big-sale-final {
+    font-size: 11px;
+    font-weight: 800;
+    color: #16a34a;
+}
+
+.big-sale-original {
+    font-size: 9px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+
+.view-all-wrapper {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.view-all-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--big-sale-btn-text);
+    border: 2px solid var(--big-sale-btn-border);
+    background: transparent;
+
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.view-all-btn:hover {
+    background: var(--big-sale-btn-bg-hover);
+    color: var(--big-sale-btn-text-hover);
+}
+
+
+/* =====================================================
+   DESKTOP ENHANCEMENTS (>= 1024px)
+   ===================================================== */
+
+@media (min-width: 1024px) {
+
+    /* ---------- BANNER ---------- */
+
+    .big-sale-banner {
+        margin: 32px auto;
+        padding: 28px 32px;
+        max-width: 1200px;
+        border-radius: 28px;
+    }
+
+    /* ---------- HEADER ---------- */
+
+    .big-sale-header {
+        margin-bottom: 24px;
+    }
+
+    .big-sale-header h2 {
+        font-size: 32px;
+        padding: 8px 22px;
+        letter-spacing: 0.8px;
+    }
+
+    .big-sale-header p {
+        font-size: 14px;
+        margin-top: 6px;
+    }
+
+    .sale-dates {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+
+    /* ---------- GRID ---------- */
+
+    .big-sale-grid {
+        gap: 16px;
+    }
+
+    /* ---------- PRODUCT TILE ---------- */
+
+    .big-sale-product {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    /* ---------- DISCOUNT BADGE ---------- */
+
+    .big-sale-discount {
+        font-size: 10px;
+        padding: 4px 10px;
+        top: -6px;
+    }
+
+    /* ---------- PRODUCT IMAGE ---------- */
+
+    .big-sale-product img {
+        width: 100%;
+        height: 80px;
+        margin: 18px 0 8px;
+    }
+
+    /* ---------- PRODUCT NAME ---------- */
+
+    .big-sale-name {
+        font-size: 13px;
+        min-height: 18px;
+        margin-bottom: 6px;
+    }
+
+    /* ---------- PRICES ---------- */
+
+    .big-sale-final {
+        font-size: 14px;
+    }
+
+    .big-sale-original {
+        font-size: 11px;
+    }
+}
+
+
+/* ================= FLY HIGH TITLE (DRIBBBLE STYLE) ================= */
+
+.fly-title {
+    position: relative;
+    perspective: 800px;
+    overflow: visible;
+}
+
+/* Each letter */
+.fly-title span {
+    display: inline-block;
+    transform: translateY(120%) rotateX(-80deg) scale(0.8);
+    opacity: 0;
+    animation: flyInLetter 3.5s cubic-bezier(.2,.8,.2,1) infinite;
+}
+
+/* Fly + bounce + settle */
+@keyframes flyInLetter {
+    0% {
+        transform: translateY(120%) rotateX(-80deg) scale(0.8);
+        opacity: 0;
+    }
+    35% {
+        opacity: 1;
+    }
+    55% {
+        transform: translateY(-12%) rotateX(10deg) scale(1.08);
+    }
+    70% {
+        transform: translateY(4%) rotateX(-4deg) scale(0.98);
+    }
+    85% {
+        transform: translateY(-2%) rotateX(2deg) scale(1.02);
+    }
+    100% {
+        transform: translateY(0) rotateX(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+
+.big-sale-header h2 {
+    will-change: transform;
+}

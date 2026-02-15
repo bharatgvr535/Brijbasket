@@ -1,0 +1,1728 @@
+/* ================= QUICK COMMERCE PDP ================= */
+
+body {
+    background: #f8fafc;
+}
+
+/* ===== MOBILE / APP ONLY ===== */
+@media (max-width: 767px) {
+    .pdp-container {
+        padding-bottom: calc(
+            var(--pdp-action-height) +
+            var(--bottom-nav-height) +
+            env(safe-area-inset-bottom) +
+            16px
+        );
+    }
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 768px) {
+    .pdp-container {
+        padding-bottom: 24px; /* normal page spacing */
+    }
+}
+
+
+
+
+
+/* ----- Gallery (True Carousel) ----- */
+.pdp-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.pdp-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.pdp-gallery img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #ffffff;
+    scroll-snap-align: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+
+/* ----- Info Card ----- */
+.pdp-info {
+    background: #ffffff;
+    margin: 12px 12px 0;
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    margin-bottom: 0px;
+
+}
+
+/* ----- Title ----- */
+.pdp-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+/* ----- Stock Badge ----- */
+.stock {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.in-stock {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.out-stock {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ----- Price ----- */
+.pdp-price {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 12px 0 6px;
+}
+
+/* ----- Description ----- */
+.pdp-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    
+}
+
+
+/* ----- Sticky Action Bar ----- */
+.pdp-action-bar {
+    position: fixed;
+    bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 12px 16px;
+    border-top: 1px solid #e5e7eb;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    z-index: 1600;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
+}
+
+.action-price {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* ----- CTA ----- */
+.add-cart-btn {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #ffffff;
+    border: none;
+    padding: 14px 26px;
+    font-size: 15px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-cart-btn.disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ----- Desktop Polish ----- */
+@media (min-width: 768px) {
+    .pdp-container {
+        max-width: 920px;
+        margin: auto;
+    }
+
+    .pdp-gallery img {
+        height: 320px;
+    }
+}
+
+
+/* PDP – balanced quantity selector (not tiny) */
+.pdp-cart-btn .qty-btn-group {
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+}
+
+.pdp-cart-btn .qty-btn-group button {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+}
+
+.pdp-cart-btn .qty-btn-group .qty {
+    font-size: 15px;
+    min-width: 22px;
+}
+
+
+.pdp-cart-icon {
+    position: relative;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.pdp-cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdp-cart-badge.hidden {
+    display: none;
+}
+
+
+
+/* ================= MINI HIGHLIGHTS ================= */
+
+.pdp-highlights {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 10px 0 14px;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.highlight-icon {
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* ================= OFFER BADGE ================= */
+
+.pdp-gallery {
+    position: relative; /* REQUIRED for overlay */
+}
+
+.offer-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 5;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.offer-badge span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+
+/* ================= PRICE WITH OFFER ================= */
+
+.pdp-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.price-final {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.price-original {
+    font-size: 14px;
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+.price-off {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+
+/* ===============================
+   FREQUENTLY BOUGHT TOGETHER
+================================ */
+
+.pdp-fbt {
+    margin-top: 32px;
+}
+
+
+.pdp-fbt h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+.fbt-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 80px;
+    scroll-snap-type: x mandatory;
+}
+
+.fbt-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.fbt-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Individual FBT card */
+.fbt-item {
+    min-width: 150px;
+    max-width: 150px;
+    height: 260px;                 /* 🔑 FIXED HEIGHT */
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Content */
+.fbt-info {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+.fbt-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.3;
+    height: 2.6em;
+    overflow: hidden;
+}
+
+/* Price block – fixed height */
+.fbt-price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    min-height: 22px;     /* 🔑 IMPORTANT */
+    line-height: 1;
+}
+
+
+
+.fbt-price .old {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+.fbt-price .new {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.fbt-price .old,
+.fbt-price .new {
+    line-height: 1;
+}
+
+.fbt-price .old:empty {
+    visibility: hidden;
+}
+/* ==================================================
+   FBT – CART BUTTON TUNING (PRODUCTION READY)
+================================================== */
+
+/* Button wrapper */
+.fbt-item .cart-btn-wrapper {
+    margin-top: auto;
+    margin-bottom: 12px;
+    padding: 0 8px;        /* ← correct spacing method */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.android-app .fbt-list {
+    padding-bottom: 80px; /* a bit more for WebView */
+}
+
+
+/* ADD button – compact & flat */
+.fbt-item .add-btn {
+    width: 100%;
+    height: 30px;                 /* 🔑 smaller than recommended */
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;           /* 🔑 not pill, compact */
+    padding: 0 6px;
+}
+
+/* Qty selector – slim */
+.fbt-item .qty-btn-group {
+    width: 100%;
+    height: 30px;
+    padding: 0 4px;
+    border-radius: 8px;
+    min-width: unset;
+}
+
+/* +/- buttons – very compact */
+.fbt-item .qty-btn-group button {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+}
+
+/* Qty text */
+.fbt-item .qty-btn-group .qty {
+    font-size: 12px;
+    min-width: 16px;
+    text-align: center;
+}
+
+
+/* Image wrapper */
+.fbt-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fbt-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* OFFER badge */
+.fbt-offer-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+
+    background: #dc2626;   /* red-600 */
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    padding: 2px 6px;
+    border-radius: 6px;
+
+    line-height: 1;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 🔴 IMPORTANT — remove intrinsic inline behavior */
+.fbt-item .cart-btn-wrapper > * {
+    width: 100%;
+    display: flex;
+}
+
+/* ensure button stretches */
+.fbt-item .add-btn,
+.fbt-item .qty-btn-group {
+    width: 100%;
+    min-width: 0;            /* prevents content-based expansion */
+    box-sizing: border-box;  /* include padding inside width */
+}
+
+/* prevent internal content pushing left */
+.fbt-item .add-btn {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* qty layout perfectly centered */
+.fbt-item .qty-btn-group {
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.out-of-stock-btn {
+    width: 100%;
+    height: 30px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+/* ===============================
+   MORE FROM SAME CATEGORY (COMPACT)
+================================ */
+
+.pdp-similar {
+    margin-top: -70px;
+}
+
+.pdp-similar h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+/* Horizontal scroll */
+.similar-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+/* Hide scrollbar */
+.similar-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual item */
+.similar-item {
+    min-width: 90px;
+    max-width: 90px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Circular image */
+.similar-img-wrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: auto;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.similar-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* Tiny offer dot */
+.similar-offer {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: #16a34a;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Name */
+.similar-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 6px;
+    line-height: 1.2;
+    max-height: 2.4em;
+    overflow: hidden;
+}
+
+/* Price */
+.similar-price {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #16a34a;
+    margin-top: 2px;
+}
+
+/* ================= PRODUCT META TABLE ================= */
+
+
+
+.product-meta h3 {
+    margin: 0 0 8px 0;   /* 🔥 kill top margin completely */
+    padding-top: 0;
+}
+
+
+.meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.meta-table tr {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.meta-key {
+    width: 45%;
+    padding: 10px;
+    font-weight: 600;
+    color: #374151;
+    background: #f8fafc;
+}
+
+.meta-value {
+    padding: 10px;
+    color: #111827;
+}
+
+/* Mobile polish */
+@media (max-width: 640px) {
+    .meta-key,
+    .meta-value {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+/* ================= PDP CONTENT SPACING FIX ================= */
+
+/* Description: explicit spacing */
+.pdp-desc {
+    margin: 8px 0 12px;
+    margin-bottom: 8px;
+}
+
+/* Highlights → Description → Meta flow */
+.pdp-highlights {
+    margin-bottom: 8px;
+}
+
+
+
+.product-meta {
+    position: relative;   /* 🔑 KEY */
+    top: -90px;           /* overlap instead of margin */
+    margin-top: 0;
+    padding-top: 0;
+    background: #ffffff;
+}
+
+/* ================= ANDROID WEBVIEW – FINAL FIX ================= */
+
+/* Remove space created by info card */
+.android-app .pdp-info {
+    margin-bottom: -90px;
+    padding-bottom: 0 !important;
+}
+
+/* Pull product-meta upward visually */
+.android-app .product-meta {
+    margin-top: 60px !important;
+    padding-top: 50px !important;
+    transform: translateY(-24px);
+}
+
+/* Ensure no hidden margins reappear */
+.android-app .pdp-desc {
+    margin-bottom: 0 !important;
+}
+
+
+
+
+
+/* ==================================================
+   RECOMMENDED PRODUCTS – COMPACT GRID STYLE
+================================================== */
+
+.recommended-section {
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    padding: 16px 12px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+/* ================= GRID ================= */
+.recommended-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* ✅ 4 per row */
+    gap: 12px;
+}
+
+/* ================= CARD ================= */
+.recommended-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recommended-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ================= IMAGE (SQUARE) ================= */
+.recommended-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;          /* ✅ perfect square */
+    object-fit: contain;
+
+    border-radius: 10px;
+    background: #f1f5f9;
+    padding: 8px;
+
+    margin-bottom: 6px;
+}
+
+/* ================= INFO ================= */
+.recommended-info h4 {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 4px;
+
+    /* clamp text */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recommended-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-bottom: 6px;
+}
+
+/* ================= BUTTON ================= */
+.recommended-card button {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px) {
+    .recommended-grid {
+        grid-template-columns: repeat(4, 1fr); /* still 4 like Blinkit */
+        gap: 8px;
+    }
+
+    .recommended-card {
+        padding: 6px;
+    }
+
+    .recommended-card img {
+        padding: 6px;
+    }
+
+    .recommended-info h4 {
+        font-size: 11px;
+    }
+}
+
+
+
+.hero-search {
+    margin-top: -6px;
+    margin-bottom: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    padding: 14px 16px;
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+
+    max-width: 100%;
+    margin-top: 20px; 
+}
+
+.search-icon {
+    font-size: 18px;
+    color: #64748b;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0f172a;
+    background: transparent;
+}
+
+.search-box input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* Remove link look inside FBT cards */
+.fbt-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.fbt-link:hover {
+    text-decoration: none;
+}
+
+/* Product name styling */
+.fbt-name {
+    color: #111;              /* normal text color */
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* Optional: subtle hover effect */
+.fbt-item:hover .fbt-name {
+    color: #0a7cff;           /* or keep same color */
+}
+
+/* ================= PDP SCROLL SAFETY ================= */
+
+/* Ensure content is never hidden behind sticky bar */
+.pdp-container {
+    padding-bottom: calc(
+        var(--pdp-action-height, 88px) +
+        var(--bottom-nav-height, 56px) +
+        env(safe-area-inset-bottom) +
+        24px
+    );
+}
+
+
+/* Prevent FBT buttons from sitting too low */
+.fbt-item .cart-btn-wrapper {
+    margin-bottom: 12px;
+}
+
+
+
+
+/* ================= PDP PAGE OFFSET FIX ================= */
+.pdp-page .qcom-content {
+    padding-top: 0;     /* 🔑 remove inherited top spacing */
+}
+
+
+
+/* ===== MOBILE / APP ONLY ===== */
+@media (max-width: 767px) {
+    .pdp-action-bar {
+        position: fixed;
+        bottom: calc(var(--bottom-nav-height) + 4px);
+    }
+}
+
+
+
+
+/* ===============================
+   DESKTOP FLOATING PDP BAR
+================================ */
+@media (min-width: 768px) {
+    .pdp-action-bar {
+        position: fixed !important;
+        bottom: 24px;
+        right: 24px;
+        left: auto;
+
+        width: auto;
+        min-width: 420px;
+        max-width: 520px;
+
+        border-radius: 18px;
+        padding: 16px 18px;
+
+        box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+        z-index: 2000;
+    }
+
+    /* Center container should NOT hide behind floating bar */
+    .pdp-container {
+        padding-bottom: 140px !important;
+    }
+}
+
+
+
+.pdp-page .mini-cart {
+    display: none !important;
+}
+
+
+.pdp-cart-icon {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.pdp-cart-icon.hidden {
+    display: none;
+}
+
+
+/* ================= PDP GALLERY SWIPE FIX ================= */
+
+.pdp-gallery {
+    touch-action: pan-x;              /* 🔑 allow horizontal swipe */
+    overscroll-behavior-x: contain;
+}
+
+.pdp-gallery img {
+    pointer-events: none;             /* smoother swipe */
+}
+
+
+
+/* ================================
+   PDP VARIANTS STYLING
+================================ */
+
+.pdp-variants {
+    margin: 16px 0 20px;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.variant-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.variant-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.variant-required {
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.variant-select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    cursor: pointer;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.variant-select:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.variant-select option {
+    padding: 8px;
+}
+
+/* Stock Message */
+.variant-stock-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.variant-stock-msg.in-stock {
+    color: #16a34a;
+}
+
+.variant-stock-msg.out-stock {
+    color: #dc2626;
+}
+
+/* Mobile friendly spacing */
+@media (max-width: 768px) {
+    .pdp-variants {
+        padding: 12px;
+    }
+
+    .variant-select {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+.variant-select:invalid {
+    border-color: #ef4444;
+    background: #fff5f5;
+}
+
+
+/* =====================================
+   PDP VARIANTS — MOBILE COMPACT MODE
+===================================== */
+@media (max-width: 768px) {
+
+    .pdp-variants {
+        margin: 8px 0 10px;
+        padding: 8px 10px;
+
+        border: none;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    .variant-header {
+        margin-bottom: 4px;
+    }
+
+    .variant-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .variant-required {
+        font-size: 12px;
+    }
+
+    .variant-select {
+        padding: 8px 10px;
+        font-size: 13px;
+        border-radius: 999px;   /* pill style */
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+    }
+
+    .variant-select:focus {
+        box-shadow: none;
+        border-color: #22c55e;
+    }
+
+    .variant-stock-msg {
+        margin-top: 4px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .variant-stock-msg.in-stock {
+        color: #16a34a;
+    }
+
+    .variant-stock-msg.out-stock {
+        color: #dc2626;
+    }
+
+}
+
+
+
+
+/* ===============================
+   PDP STICKY BAR QTY (POLISHED)
+================================ */
+
+/* Wrapper */
+.pdp-qty-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Qty group – pill style */
+.pdp-qty-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    height: 48px;
+    padding: 0 8px;
+
+    border: 1.5px solid #22c55e;
+    border-radius: 999px;   /* pill */
+
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* + / - buttons – solid green pills */
+.pdp-qty-group button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+
+    border: none;
+    background: #16a34a;
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.pdp-qty-group button:hover {
+    background: #15803d;
+}
+
+.pdp-qty-group button:active {
+    transform: scale(0.92);
+}
+
+/* Qty number – centered and bold */
+.pdp-qty {
+    min-width: 32px;
+    text-align: center;
+
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* PDP Add button – premium pill */
+.pdp-add-btn {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+    border: none;
+
+    height: 48px;
+    padding: 0 34px;
+
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 999px;   /* pill */
+
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22,163,74,0.35);
+
+    transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.pdp-add-btn:hover {
+    filter: brightness(1.05);
+}
+
+.pdp-add-btn:active {
+    transform: scale(0.97);
+}
+
+/* Hide helper */
+.pdp-qty-group.hidden {
+    display: none;
+}
+
+
+/* ===============================
+   VARIANT POPUP (TRUE MODAL)
+================================ */
+
+.variant-popup {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.variant-popup.hidden {
+    display: none !important;
+}
+
+.variant-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+.variant-popup-card {
+    position: relative;
+    z-index: 2;
+
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+
+    width: 92%;
+    max-width: 420px;
+
+    max-height: 85vh;
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+
+/* ===============================
+   FORCE VARIANT RADIO CARD UI
+================================ */
+
+.variant-radio-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 10px !important;
+}
+
+.variant-radio-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    border: 2px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+
+    cursor: pointer !important;
+    background: #ffffff !important;
+}
+
+.variant-radio-card input {
+    display: none !important;   /* 🔑 hide ugly browser radios */
+}
+
+.variant-radio-card.selected {
+    border-color: #16a34a !important;
+    background: #f0fdf4 !important;
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.15) !important;
+}
+
+.variant-radio-main {
+    flex: 1 !important;
+}
+
+.variant-radio-label {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+}
+
+.variant-radio-price {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #16a34a !important;
+    margin-top: 2px !important;
+}
+
+.variant-radio-stock {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+}
+
+.variant-radio-stock.in-stock {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+.variant-radio-stock.out-stock {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+
+/* ===============================
+   FORCE POPUP ACTION BUTTONS
+================================ */
+
+.variant-popup-actions {
+    display: flex !important;
+    gap: 12px !important;
+    margin-top: 18px !important;
+}
+
+.variant-popup-actions button {
+    flex: 1 !important;
+    height: 48px !important;
+    border-radius: 999px !important;
+
+    border: none !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+
+    cursor: pointer !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1) !important;
+}
+
+/* Cancel = light */
+.variant-popup-actions #variantPopupCancel {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+/* Confirm = primary green */
+.variant-popup-actions #variantPopupConfirm {
+    background: linear-gradient(135deg, #16a34a, #15803d) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(22,163,74,0.35) !important;
+}
+
+.variant-popup-actions #variantPopupConfirm:hover {
+    filter: brightness(1.05) !important;
+}
+
+
+
+/* ================= DESKTOP PDP ADD TO CART ================= */
+
+.pdp-desktop-cart {
+    margin-top: 14px;
+}
+
+/* Show only on desktop */
+@media (max-width: 768px) {
+    .pdp-desktop-cart {
+        display: none;
+    }
+}
+
+/* Optional: make it look prominent */
+.pdp-cart-btn-desktop .add-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ================= HIDE STICKY QTY ON DESKTOP ONLY ================= */
+
+@media (min-width: 769px) {
+    .pdp-action-bar .pdp-qty-wrapper {
+        display: none !important;
+    }
+}
+
+/* ================= REMOVE EMPTY STICKY BAR ON DESKTOP ================= */
+
+@media (min-width: 769px) {
+    .pdp-action-bar {
+        background: transparent !important;
+        box-shadow: none !important;
+        height: auto !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .pdp-cart-icon {
+        position: fixed !important;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+}
+
+
+
+/* ==================================================
+   DESKTOP PDP LAYOUT ENHANCEMENT (PRODUCTION)
+================================================== */
+
+@media (min-width: 992px) {
+
+    /* ===== True 2-column PDP layout ===== */
+    .pdp-container {
+        max-width: 1200px !important;
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 32px;
+        align-items: start;
+        padding-bottom: 80px !important;
+    }
+
+    /* Gallery: bigger & sticky */
+    .pdp-gallery {
+        position: sticky;
+        top: 96px;
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .pdp-gallery img {
+        height: 420px !important;
+        border-radius: 24px;
+    }
+
+    /* Info card: premium desktop card */
+    .pdp-info {
+        margin: 0 !important;
+        padding: 28px !important;
+        border-radius: 24px;
+    }
+
+    /* Bigger title */
+    .pdp-title {
+        font-size: 30px !important;
+        line-height: 1.3;
+    }
+
+    /* Price emphasis */
+    .price-final {
+        font-size: 32px !important;
+    }
+
+    .price-original {
+        font-size: 16px !important;
+    }
+
+    .price-off {
+        font-size: 14px !important;
+        padding: 6px 12px;
+    }
+
+    /* Description readability */
+    .pdp-desc {
+         .pdp-desc {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+        font-size: 18px !important;        /* slightly smaller but cleaner */
+        line-height: 1.85;                /* key for readability */
+        font-weight: 400;                 /* normal, not heavy */
+
+        color: #334155;                   /* softer than pure black */
+        letter-spacing: 0.1px;
+
+        max-width: 720px;                 /* optimal reading width */
+        margin-top: 16px;
+    }
+    }
+
+    /* Highlights larger */
+    .highlight-item {
+        font-size: 14px !important;
+        padding: 8px 14px;
+    }
+
+    /* Desktop Add button: hero CTA */
+    .pdp-desktop-cart .pdp-add-btn {
+        height: 54px;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        box-shadow: 0 10px 26px rgba(22,163,74,0.4);
+    }
+
+  /* ================= DESKTOP PRODUCT META — ENLARGED ================= */
+
+@media (min-width: 992px) {
+    .product-meta {
+        grid-column: 1 / -1;
+
+        margin-top: 56px;                 /* more breathing room */
+        padding: 36px 40px;              /* BIGGER container */
+
+        border-radius: 28px;
+
+        box-shadow: 0 10px 36px rgba(0,0,0,0.08);
+    }
+
+    .product-meta h3 {
+        font-size: 22px;                 /* bigger heading */
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .meta-table {
+        font-size: 16px;                 /* larger table text */
+    }
+
+    .meta-table tr {
+        height: 52px;                   /* taller rows */
+    }
+
+    .meta-key {
+        font-size: 15px;
+        padding: 14px 18px;             /* more padding */
+    }
+
+    .meta-value {
+        font-size: 16px;
+        padding: 14px 18px;
+        font-weight: 500;
+    }
+}
+
+
+    /* ==================================================
+       MORE FROM SAME CATEGORY — DESKTOP GRID
+    ================================================== */
+
+    .pdp-similar {
+        grid-column: 1 / -1;
+        margin-top: 32px !important;
+        font-size: 2.1rem;
+    font-weight: 700;
+    }
+
+    .similar-list {
+        display: grid !important;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 18px;
+        overflow: visible !important;
+    }
+
+    .similar-item {
+        min-width: unset !important;
+        max-width: unset !important;
+    }
+
+    .similar-img-wrap {
+        width: 100px;
+        height: 100px;
+    }
+
+    .similar-name {
+        font-size: 13px;
+    }
+
+    .similar-price {
+        font-size: 13px;
+    }
+
+    /* ==================================================
+       FBT — DESKTOP CARD GRID
+    ================================================== */
+
+    .pdp-fbt {
+        grid-column: 1 / -1;
+        margin-top: 48px;
+    }
+
+    .fbt-list {
+        display: grid !important;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
+    }
+
+    .fbt-item {
+        min-width: unset !important;
+        max-width: unset !important;
+        height: auto !important;
+    }
+
+    .fbt-img-wrap {
+        height: 160px;
+    }
+
+    .fbt-name {
+        font-size: 14px !important;
+        height: auto;
+    }
+
+    .fbt-price .new {
+        font-size: 15px;
+    }
+
+    /* Larger FBT buttons on desktop */
+    .fbt-item .add-btn {
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .fbt-item .qty-btn-group {
+        height: 36px;
+    }
+
+    /* ==================================================
+       REMOVE MOBILE HACKS ON DESKTOP
+    ================================================== */
+
+    .product-meta {
+        transform: none !important;
+    }
+
+    .android-app .product-meta,
+    .android-app .pdp-info {
+        transform: none !important;
+        margin-bottom: 0 !important;
+    }
+
+}
+
+
+.variant-base-badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-left: 6px;
+}
+
+
+/* ===============================
+   PDP OUT OF STOCK UI
+================================ */
+
+.pdp-out-of-stock {
+  width: 100%;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Desktop specific spacing */
+.pdp-desktop-cart .pdp-out-of-stock {
+  font-size: 15px;
+}
+
+/* Sticky bar specific */
+.pdp-action-bar .pdp-out-of-stock {
+  margin: 0;
+  border-radius: 12px;
+}
+
+
+.pdp-desktop-cart.oos .pdp-qty-wrapper {
+  display: none !important;
+}
+
+

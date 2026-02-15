@@ -1,0 +1,877 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Order Details | QuickCom Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/order-details.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="order-details-container">
+    <!-- Page Header -->
+    <div class="order-header">
+        <h2>Order Details</h2>
+        <div class="order-subtitle">
+            <span class="order-number-badge">QC{{ "%06d"|format(order[0]) }}</span>
+            <span>Order Management • Detailed View</span>
+        </div>
+    </div>
+
+    <!-- Order Overview Cards -->
+    <div class="order-overview">
+        <!-- General Information Card -->
+        <div class="order-card general">
+            <div class="card-title general">Order Information</div>
+            <div class="detail-item">
+                <span class="detail-label">Order Number</span>
+                <span class="detail-value highlight">QC{{ "%06d"|format(order[0]) }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Store ID</span>
+                <span class="detail-value">{{ order[1] }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Customer Email</span>
+                <span class="detail-value">
+                    {% if order[2] %}
+                    <a href="mailto:{{ order[2] }}" style="color: var(--primary-color); text-decoration: none;">
+                        {{ order[2] }}
+                    </a>
+                    {% else %}
+                    -
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Created At</span>
+                <span class="detail-value">{{ order[7] }}</span>
+            </div>
+        </div>
+
+        <!-- Payment Information Card -->
+        <div class="order-card payment">
+            <div class="card-title payment">Payment Information</div>
+            <div class="detail-item">
+                <span class="detail-label">Total Amount</span>
+                <span class="detail-value amount-value">{{ "%.2f"|format(order[3]) }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Payment Method</span>
+                <span class="detail-value">{{ order[4] }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Payment ID</span>
+                <span class="detail-value" style="font-family: 'Courier New', monospace;">
+                    {{ order[5] or 'N/A' }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Order Status</span>
+                <span class="detail-value">
+                    <span class="status-badge status-{{ order[6] | lower }}">
+                        {{ order[6].replace("_", " ") }}
+                    </span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Delivery Information Card -->
+<div class="order-card delivery">
+    <div class="card-title delivery">Delivery Information</div>
+
+    <div class="detail-item">
+        <span class="detail-label">Full Name</span>
+        <span class="detail-value">{{ order[8] or 'Not Provided' }}</span>
+    </div>
+
+    <div class="detail-item">
+        <span class="detail-label">Delivery Contact</span>
+        <span class="detail-value" style="font-weight:600; color:#16a34a;">
+            📞 {{ order[9] or 'Not Available' }}
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="detail-label">Account Contact</span>
+        <span class="detail-value" style="color:#64748b;">
+            ☎ {{ order[10] or 'Not Available' }}
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="detail-label">Address</span>
+        <span class="detail-value">{{ order[11] or 'Not Provided' }}</span>
+    </div>
+
+    <div class="detail-item">
+        <span class="detail-label">City</span>
+        <span class="detail-value">{{ order[12] or 'Not Provided' }}</span>
+    </div>
+
+    <div class="detail-item">
+        <span class="detail-label">Pincode</span>
+        <span class="detail-value">{{ order[13] or 'Not Provided' }}</span>
+    </div>
+</div>
+
+    </div>
+
+    <!-- Status Update Section -->
+    <div class="status-update-section">
+        <div class="status-update-header">
+            <h3>Update Order Status</h3>
+        </div>
+        <form method="POST" action="/admin/qcom/orders/{{ order[0] }}/status" class="status-form">
+            <div class="form-group">
+                <label for="status-select">Change Status</label>
+                <select name="status" id="status-select" class="status-select" required>
+                    {% for s in ["PLACED","CONFIRMED","PACKED","OUT_FOR_DELIVERY","DELIVERED","CANCELLED"] %}
+                        <option value="{{ s }}"
+                            {% if s == order[6] %}selected{% endif %}
+                            data-color="{{ s | lower }}">
+                            {{ s.replace("_", " ") }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn-update" onclick="this.classList.add('status-updated')">
+                Update Status
+            </button>
+        </form>
+    </div>
+
+    <!-- Order Items Section -->
+    <div class="items-section">
+        <div class="section-header">
+            <h3>Ordered Items</h3>
+        </div>
+
+        {% if items %}
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 45%;">Product</th>
+                    <th style="width: 15%;">Quantity</th>
+                    <th style="width: 20%;">Unit Price</th>
+                    <th style="width: 20%;">Line Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in items %}
+<tr>
+    <td class="product-cell">
+        <span class="product-name">
+            {{ i[0] }}
+            {% if i[1] %}
+                <br>
+                <small style="color:#64748b;">({{ i[1] }})</small>
+            {% endif %}
+        </span>
+    </td>
+    <td class="quantity-cell">
+        <span class="quantity-badge">{{ i[2] }}</span>
+    </td>
+    <td class="price-cell">{{ "%.2f"|format(i[3]) }}</td>
+    <td class="total-cell">{{ "%.2f"|format(i[4]) }}</td>
+</tr>
+{% endfor %}
+
+                <!-- Order Total Row -->
+                <tr class="table-total">
+                    <td colspan="3" style="text-align: right; padding-right: 1rem;">
+                        Order Total:
+                    </td>
+                    <td class="total-cell">{{ "%.2f"|format(order[3]) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📦</div>
+            <h4>No Items Found</h4>
+            <p>This order doesn't contain any items.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Action Links -->
+    <div class="action-links">
+        <a href="/admin/qcom/orders" class="back-link">
+            Back to Orders List
+        </a>
+        <button onclick="window.print()" class="print-btn">
+            Print Order Details
+        </button>
+    </div>
+</div>
+
+<!-- Optional JavaScript for status update feedback -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Update select border color based on selected status
+    const statusSelect = document.getElementById('status-select');
+    
+    if (statusSelect) {
+        function updateSelectColor() {
+            const selectedOption = statusSelect.options[statusSelect.selectedIndex];
+            const status = selectedOption.value.toLowerCase();
+            const colorMap = {
+                'placed': '#4361ee',
+                'confirmed': '#4cc9f0',
+                'packed': '#f8961e',
+                'out_for_delivery': '#9d174d',
+                'delivered': '#2a9d8f',
+                'cancelled': '#f72585'
+            };
+            
+            if (colorMap[status]) {
+                statusSelect.style.borderColor = colorMap[status];
+                statusSelect.style.boxShadow = `0 0 0 3px ${colorMap[status]}20`;
+            }
+        }
+        
+        statusSelect.addEventListener('change', updateSelectColor);
+        updateSelectColor(); // Set initial color
+    }
+    
+    // Handle form submission animation
+    const updateBtn = document.querySelector('.btn-update');
+    if (updateBtn) {
+        updateBtn.addEventListener('click', function() {
+            this.classList.add('status-updated');
+            setTimeout(() => this.classList.remove('status-updated'), 500);
+        });
+    }
+});
+</script>
+
+{% endblock %}
+
+
+{% block head %}
+<style>
+/* Order Details Styles - QuickCom Admin */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --dark-color: #1a1b41;
+    --light-color: #f8f9fa;
+    --gray-color: #6c757d;
+    --light-gray: #e9ecef;
+    --border-radius: 16px;
+    --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* Order Details Container */
+.order-details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* Page Header */
+.order-header {
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.order-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.order-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--gray-color);
+    font-size: 1rem;
+}
+
+.order-number-badge {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.2);
+}
+
+/* Order Overview Cards */
+.order-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Order Card */
+.order-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    border-top: 4px solid var(--primary-color);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(76, 201, 240, 0.05));
+    border-radius: 0 0 0 100%;
+}
+
+.order-card.general {
+    border-top-color: var(--primary-color);
+}
+
+.order-card.payment {
+    border-top-color: #2a9d8f;
+}
+
+.order-card.delivery {
+    border-top-color: var(--warning-color);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+}
+
+.card-title::before {
+    font-size: 1.4rem;
+}
+
+.card-title.general::before {
+    content: "📋";
+}
+
+.card-title.payment::before {
+    content: "💳";
+}
+
+.card-title.delivery::before {
+    content: "📍";
+}
+
+/* Detail Items */
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-value {
+    color: var(--gray-color);
+    text-align: right;
+    flex: 1;
+    word-break: break-word;
+}
+
+.detail-value.highlight {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.amount-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2a9d8f;
+}
+
+.amount-value::before {
+    content: "₹";
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Status Badge in Details */
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 0.5rem;
+    transition: var(--transition);
+}
+
+.status-placed {
+    background: rgba(67, 97, 238, 0.15);
+    color: var(--primary-color);
+    border: 1px solid rgba(67, 97, 238, 0.3);
+}
+
+.status-confirmed {
+    background: rgba(76, 201, 240, 0.15);
+    color: #0077b6;
+    border: 1px solid rgba(76, 201, 240, 0.3);
+}
+
+.status-packed {
+    background: rgba(248, 150, 30, 0.15);
+    color: #b66900;
+    border: 1px solid rgba(248, 150, 30, 0.3);
+}
+
+.status-out_for_delivery {
+    background: rgba(157, 23, 77, 0.15);
+    color: #9d174d;
+    border: 1px solid rgba(157, 23, 77, 0.3);
+}
+
+.status-delivered {
+    background: rgba(42, 157, 143, 0.15);
+    color: #1b4332;
+    border: 1px solid rgba(42, 157, 143, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(247, 37, 133, 0.15);
+    color: #9d174d;
+    border: 1px solid rgba(247, 37, 133, 0.3);
+}
+
+/* Status Update Section */
+.status-update-section {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin: 2.5rem 0;
+    border: 1px solid rgba(67, 97, 238, 0.1);
+    box-shadow: var(--box-shadow);
+}
+
+.status-update-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.status-update-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.status-update-header::before {
+    content: "🔄";
+    font-size: 1.5rem;
+}
+
+.status-form {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .status-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.95rem;
+}
+
+.status-select {
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    background: white;
+    color: var(--dark-color);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+    padding-right: 2.5rem;
+}
+
+.status-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.status-select option {
+    padding: 0.5rem;
+    font-weight: 500;
+}
+
+.btn-update {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-update:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+}
+
+.btn-update::after {
+    content: "→";
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-update:hover::after {
+    transform: translateX(3px);
+}
+
+/* Order Items Section */
+.items-section {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    margin-top: 2rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+}
+
+.section-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.section-header::before {
+    content: "📦";
+    font-size: 1.5rem;
+}
+
+/* Items Table */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.items-table thead {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: 10px;
+}
+
+.items-table th {
+    padding: 1.2rem 1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    text-align: left;
+    border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+    position: relative;
+}
+
+.items-table th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.items-table th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+.items-table th::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: rgba(67, 97, 238, 0.1);
+}
+
+.items-table th:last-child::after {
+    display: none;
+}
+
+.items-table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.items-table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.03);
+}
+
+.items-table td {
+    padding: 1.2rem 1rem;
+    vertical-align: middle;
+}
+
+.product-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.product-name {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.product-sku {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+    font-family: 'Courier New', monospace;
+}
+
+.quantity-cell {
+    text-align: center;
+}
+
+.quantity-badge {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary-color);
+    border-radius: 6px;
+    font-weight: 600;
+    min-width: 40px;
+}
+
+.price-cell, .total-cell {
+    font-weight: 600;
+    color: var(--dark-color);
+    text-align: right;
+}
+
+.price-cell::before, .total-cell::before {
+    content: "₹";
+    font-size: 0.9em;
+    opacity: 0.8;
+    margin-right: 0.2rem;
+}
+
+/* Total Row */
+.table-total {
+    background: linear-gradient(135deg, rgba(42, 157, 143, 0.08), rgba(42, 157, 143, 0.04));
+    font-weight: 700;
+}
+
+.table-total td {
+    padding: 1.5rem 1rem;
+    color: #1b4332;
+    font-size: 1.1rem;
+}
+
+.table-total .total-cell::before {
+    font-size: 1em;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--gray-color);
+}
+
+.empty-state-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h4 {
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Action Links */
+.action-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(67, 97, 238, 0.08);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    background: rgba(67, 97, 238, 0.15);
+    transform: translateX(-3px);
+}
+
+.back-link::before {
+    content: "←";
+    font-weight: 700;
+}
+
+.print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: white;
+    color: var(--dark-color);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 2px solid var(--light-gray);
+    transition: var(--transition);
+}
+
+.print-btn:hover {
+    background: var(--light-gray);
+    transform: translateY(-2px);
+}
+
+.print-btn::before {
+    content: "🖨️";
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .order-details-container {
+        padding: 1rem;
+    }
+    
+    .order-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-card {
+        padding: 1.5rem;
+    }
+    
+    .detail-item {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .detail-label, .detail-value {
+        width: 100%;
+        text-align: left;
+    }
+    
+    .status-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .items-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .action-links {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .back-link, .print-btn {
+        justify-content: center;
+    }
+}
+
+/* Animation for Status Update */
+@keyframes statusUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.status-updated {
+    animation: statusUpdate 0.5s ease;
+}
+</style>
+{% endblock %}

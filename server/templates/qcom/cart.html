@@ -1,0 +1,75 @@
+{% extends "qcom/base.html" %}
+
+{% block title %}Your Cart | BrijBasket{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block body_class %}cart-page{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css', v=3) }}">
+{% endblock %}
+
+
+{% block content %}
+
+<h2>Your Cart</h2>
+
+<div id="cart-items"></div>
+
+<h3>You may also need</h3>
+<div id="cart-recommendations"></div>
+
+<h3 class="cart-offers-title">Top Offers</h3>
+
+<div
+    id="cart-offer-filters"
+    class="cart-offer-strip">
+</div>
+
+
+
+
+<div id="cart-total"></div>
+
+<h3 class="payment-title">Select Payment Method</h3>
+
+<div class="payment-methods">
+
+    <label class="payment-option">
+        <input type="radio" name="payment" value="RAZORPAY" checked>
+        <div class="payment-content">
+            <span class="payment-name">Online Payment</span>
+            <span class="payment-desc">UPI, Cards, Net Banking</span>
+        </div>
+    </label>
+
+    <label class="payment-option">
+        <input type="radio" name="payment" value="COD">
+        <div class="payment-content">
+            <span class="payment-name">Cash on Delivery</span>
+            <span class="payment-desc">Pay when order arrives</span>
+        </div>
+    </label>
+
+</div>
+
+
+<div class="checkout-wrapper">
+    <button onclick="goCheckout()">Proceed to Checkout</button>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='qcom/cart.js', v=3) }}"></script>
+
+<script>
+    loadCart();
+     revalidateCartStockOnLoad();
+    loadCartRecommendations();
+     loadCartOfferFilters(); 
+</script>
+{% endblock %}

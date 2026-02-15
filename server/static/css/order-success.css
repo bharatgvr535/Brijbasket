@@ -1,0 +1,82 @@
+/* ================= ORDER SUCCESS – GREEN SCREEN ================= */
+.order-success-green {
+    position: fixed;
+    inset: 0;
+
+    background: #10b981; /* SOLID SUCCESS GREEN */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+    z-index: 9999;
+}
+
+/* CHECKMARK SVG */
+.success-checkmark {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 16px;
+}
+
+/* Nike-style stroke animation */
+.check-path {
+    stroke: white;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+
+    animation:
+        draw-check 0.6s ease-out forwards,
+        pop-check 0.25s ease-out forwards;
+    animation-delay: 0.2s, 0.8s;
+}
+
+/* Text */
+.order-success-green h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.order-no {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes draw-check {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes pop-check {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+
+
+/* ================= CONFETTI CANVAS ================= */
+#confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998; /* just below text */
+}

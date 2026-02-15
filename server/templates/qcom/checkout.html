@@ -1,0 +1,118 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% set disable_bottom_nav = true %}
+{% block body_class %}checkout-page{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block title %}Checkout | BrijBasket{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/checkout.css">
+{% endblock %}
+
+
+{% block content %}
+
+<h2>Checkout</h2>
+
+<!-- ================= DELIVERY ADDRESS ================= -->
+<h3>Delivery Address</h3>
+
+{% if addresses %}
+    <div id="address-list">
+        {% for a in addresses %}
+            <label class="account-section" style="display:block; cursor:pointer;">
+                <input type="radio"
+                       name="delivery_address"
+                       value="{{ a[0] }}"
+                       {% if loop.first %}checked{% endif %}>
+
+               <strong>{{ a[1] }}</strong><br>
+<span class="checkout-phone">📞 {{ a[2] }}</span><br>
+{{ a[3] }}, {{ a[4] }}<br>
+{{ a[5] }} - {{ a[6] }}
+
+            </label>
+        {% endfor %}
+    </div>
+
+    <a href="/qcom/addresses"
+   onclick="rememberCheckoutReturn()">
+   Manage Addresses
+</a>
+
+{% else %}
+    <p>No address found.</p>
+    <a href="/qcom/addresses"
+   onclick="rememberCheckoutReturn()">
+   Add Address
+</a>
+
+{% endif %}
+
+<hr>
+
+<!-- ================= BILL SUMMARY ================= -->
+<div id="bill-summary"></div>
+
+<form id="checkout-form" onsubmit="return false;">
+    <div class="checkout-action-bar">
+        <button type="button" onclick="submitCheckout()">
+            Place Order
+        </button>
+    </div>
+</form>
+
+<!-- ================= PROCESSING OVERLAY ================= -->
+<div id="processing-overlay" style="display:none;">
+    <div class="processing-box">
+        <div class="spinner"></div>
+        <h3>Processing your order...</h3>
+        <p>Please wait, connecting to payment gateway</p>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Razorpay SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="/static/qcom/checkout.js?v=20260126"></script>
+<script>
+    renderBillSummary();
+</script>
+
+
+<script>
+function rememberCheckoutReturn() {
+    localStorage.setItem("return_to_checkout", "1");
+}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const addressId =
+        localStorage.getItem("selected_address_id");
+
+    if (addressId) {
+        const radio = document.querySelector(
+            `input[name="delivery_address"][value="${addressId}"]`
+        );
+
+        if (radio) {
+            radio.checked = true;
+        }
+
+        localStorage.removeItem("selected_address_id");
+    }
+});
+</script>
+
+
+{% endblock %}

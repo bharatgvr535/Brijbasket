@@ -1,0 +1,1108 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Edit Product | QuickCom Admin{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<div class="compact-edit-container">
+    <!-- Page Header -->
+    <div class="compact-header">
+        <h2>Edit Product</h2>
+        <p class="compact-subtitle">Modify product details</p>
+    </div>
+
+    <!-- Form Container -->
+    <form method="post" enctype="multipart/form-data" class="compact-form" id="productForm">
+        
+        <!-- Main Form Grid -->
+        <div class="compact-grid">
+            
+            <!-- Left Column -->
+            <div class="left-column">
+                
+                <!-- Basic Information Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">📝</span> Basic Info</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Category -->
+                        <div class="form-row">
+                            <label for="categorySelect" class="required">Category</label>
+                            <select id="categorySelect" 
+                                    name="category_id" 
+                                    class="compact-input" 
+                                    required>
+                                <option value="">Select Category</option>
+                                {% for c in categories %}
+                                    <option value="{{ c[0] }}"
+                                        {% if c[0] == product.category_id %}selected{% endif %}>
+                                        {{ c[1] }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Subcategory -->
+                        <div class="form-row">
+                            <label for="subcategorySelect" class="required">Subcategory</label>
+                            <select id="subcategorySelect" 
+                                    name="subcategory_id" 
+                                    class="compact-input" 
+                                    required>
+                                <option value="">Select Subcategory</option>
+                                {% for s in subcategories %}
+                                    <option value="{{ s[0] }}"
+                                        {% if s[0] == product.subcategory_id %}selected{% endif %}>
+                                        {{ s[1] }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Product Name -->
+                        <div class="form-row">
+                            <label for="productName" class="required">Product Name</label>
+                            <input type="text" 
+                                   id="productName" 
+                                   name="name" 
+                                   value="{{ product.name }}"
+                                   placeholder="Product name" 
+                                   class="compact-input" 
+                                   required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing & Inventory Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">💰</span> Pricing & Stock</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="two-column">
+                            <!-- Price -->
+                            <div class="form-row">
+                                <label for="productPrice" class="required">Price (₹)</label>
+                                <input type="number" 
+                                       id="productPrice" 
+                                       name="price" 
+                                       value="{{ product.price }}"
+                                       step="0.01" 
+                                       min="0" 
+                                       placeholder="0.00"
+                                       class="compact-input" 
+                                       required>
+                            </div>
+
+                            <!-- Stock -->
+                            <div class="form-row">
+                                <label for="productStock" class="required">Stock</label>
+                                <input type="number" 
+                                       id="productStock" 
+                                       name="stock_qty" 
+                                       value="{{ product.stock_qty }}"
+                                       min="0" 
+                                       placeholder="0"
+                                       class="compact-input" 
+                                       required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Section -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">🎉</span> Offer</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Enable Offer -->
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" 
+                                       id="offerActive" 
+                                       name="offer_active"
+                                       class="checkbox-input"
+                                       {% if product.offer_active == 'Y' %}checked{% endif %}>
+                                <span>Enable Offer</span>
+                            </label>
+                        </div>
+
+                        <div class="two-column">
+                            <!-- Offer Type -->
+                            <div class="form-row">
+                                <label for="offerType">Type</label>
+                                <select id="offerType" name="offer_type" class="compact-input">
+                                    <option value="">None</option>
+                                    <option value="PERCENT" {% if product.offer_type == 'PERCENT' %}selected{% endif %}>
+                                        Percentage (%)
+                                    </option>
+                                    <option value="FLAT" {% if product.offer_type == 'FLAT' %}selected{% endif %}>
+                                        Flat Discount
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Offer Value -->
+                            <div class="form-row">
+                                <label for="offerValue">Value</label>
+                                <input type="number" 
+                                       id="offerValue" 
+                                       name="offer_value" 
+                                       value="{{ product.offer_value or '' }}"
+                                       step="0.01" 
+                                       placeholder="0.00"
+                                       class="compact-input">
+                            </div>
+                        </div>
+
+                        <!-- Offer Label -->
+                        <div class="form-row">
+                            <label for="offerLabel">Label</label>
+                            <input type="text" 
+                                   id="offerLabel" 
+                                   name="offer_label" 
+                                   value="{{ product.offer_label or '' }}"
+                                   placeholder="e.g., Limited Time Offer" 
+                                   class="compact-input">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                
+                <!-- Description Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">📄</span> Description</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <label for="productDescription" class="required">Description</label>
+                            <textarea id="productDescription" 
+                                      name="description" 
+                                      rows="4" 
+                                      placeholder="Enter product description..." 
+                                      class="compact-input" 
+                                      required>{{ product.description }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">🔄</span> Frequently Bought Together</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <select id="relatedProducts" 
+                                    name="related_products" 
+                                    multiple
+                                    class="compact-input select2-input">
+                                {% for p in all_products %}
+                                    <option value="{{ p[0] }}"
+                                        {% if p[0] in selected_related %}selected{% endif %}>
+                                        {{ p[1] }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-hint">Type to search and select multiple products</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Variants Card -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <h3><span class="icon">⚙️</span> Variants</h3>
+                        <button type="button" class="btn-add" onclick="addVariant()">
+                            <span>+</span>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <label>Option Name</label>
+                            <input type="text"
+                                   name="option_name"
+                                   value="{{ option_name }}"
+                                   placeholder="Size / Volume / Pack"
+                                   class="compact-input">
+                        </div>
+
+                        <div class="variants-container" id="variantContainer">
+                            {% for v in variants %}
+                            <div class="variant-row">
+                                <input type="hidden" name="variant_id[]" value="{{ v.id }}">
+                                <input type="text" 
+                                       name="variant_value[]" 
+                                       value="{{ v.value }}" 
+                                       placeholder="Value"
+                                       class="compact-input">
+                                <input type="number" 
+                                       name="variant_price[]" 
+                                       value="{{ v.price }}" 
+                                       placeholder="Price"
+                                       class="compact-input">
+                                <input type="number" 
+                                       name="variant_stock[]" 
+                                       value="{{ v.stock }}" 
+                                       placeholder="Stock"
+                                       class="compact-input">
+                                <button type="button" 
+                                        class="variant-remove-btn" 
+                                        onclick="removeVariant(this)"
+                                        title="Remove">
+                                    ×
+                                </button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Images Section (Full Width) -->
+        <div class="images-section">
+            <div class="form-card">
+                <div class="card-header">
+                    <h3><span class="icon">🖼️</span> Product Images</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Existing Images -->
+                    <div class="form-row">
+                        <label>Existing Images</label>
+                        <div class="existing-images-grid">
+                            {% for img in product.images %}
+                                <div class="existing-image">
+                                    <img src="/static/uploads/products/{{ img }}" 
+                                         alt="Product Image {{ loop.index }}"
+                                         class="existing-image-preview">
+                                    <div class="image-name">{{ img|truncate(15) }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Add More Images -->
+                    <div class="images-upload-grid">
+                        <div class="upload-area">
+                            <label class="image-label">Add More Images</label>
+                            <label for="productImages" class="image-upload-box">
+                                <div class="upload-icon">📤</div>
+                                <div class="upload-info">
+                                    <strong>Click to upload</strong>
+                                    <small>Multiple images allowed</small>
+                                </div>
+                                <input type="file" 
+                                       id="productImages" 
+                                       name="images" 
+                                       multiple 
+                                       accept="image/*"
+                                       hidden>
+                            </label>
+                            <div id="fileName" class="file-name">No files chosen</div>
+                        </div>
+
+                        <!-- Preview Area -->
+                        <div class="preview-area">
+                            <label class="image-label">New Images Preview</label>
+                            <div class="preview-container" id="previewGrid">
+                                <div class="preview-placeholder">
+                                    <span>No new images selected</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <a href="/admin/products" class="btn-secondary">
+                ← Cancel
+            </a>
+            <button type="submit" class="btn-primary">
+                <span class="btn-icon">💾</span>
+                Update Product
+            </button>
+        </div>
+    </form>
+
+    <!-- Error Message -->
+    {% if error %}
+        <div class="error-message">
+            ⚠️ {{ error }}
+        </div>
+    {% endif %}
+</div>
+
+<!-- jQuery & Select2 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<!-- JavaScript -->
+<script>
+// Category and Subcategory Logic
+const categorySelect = document.getElementById("categorySelect");
+const subcategorySelect = document.getElementById("subcategorySelect");
+
+categorySelect.addEventListener("change", async function () {
+    const categoryId = this.value;
+    const currentSubcategoryId = "{{ product.subcategory_id }}";
+    
+    subcategorySelect.innerHTML = `<option value="">Loading...</option>`;
+    subcategorySelect.disabled = true;
+
+    if (!categoryId) {
+        subcategorySelect.innerHTML = `<option value="">Select Subcategory</option>`;
+        subcategorySelect.disabled = false;
+        return;
+    }
+
+    try {
+        const res = await fetch(`/admin/api/subcategories/${categoryId}`);
+        const data = await res.json();
+
+        subcategorySelect.innerHTML = `<option value="">Select Subcategory</option>`;
+        data.forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = s.name;
+            if (s.id.toString() === currentSubcategoryId.toString()) {
+                opt.selected = true;
+            }
+            subcategorySelect.appendChild(opt);
+        });
+        subcategorySelect.disabled = false;
+    } catch (error) {
+        subcategorySelect.innerHTML = `<option value="">Error loading</option>`;
+        console.error("Error loading subcategories:", error);
+    }
+});
+
+// Variant Management
+function addVariant() {
+    const container = document.getElementById("variantContainer");
+    const div = document.createElement("div");
+    div.className = "variant-row";
+    div.innerHTML = `
+        <input type="hidden" name="variant_id[]" value="">
+        <input type="text" name="variant_value[]" placeholder="Value" class="compact-input">
+        <input type="number" name="variant_price[]" placeholder="Price" class="compact-input">
+        <input type="number" name="variant_stock[]" placeholder="Stock" class="compact-input">
+        <button type="button" class="variant-remove-btn" onclick="removeVariant(this)" title="Remove">×</button>
+    `;
+    container.appendChild(div);
+}
+
+function removeVariant(btn) {
+    btn.parentElement.remove();
+}
+
+// Image Preview
+const imageInput = document.getElementById("productImages");
+const fileName = document.getElementById("fileName");
+const previewGrid = document.getElementById("previewGrid");
+
+if (imageInput) {
+    imageInput.addEventListener("change", function() {
+        const files = this.files;
+        
+        if (files.length > 0) {
+            // Update file name display
+            fileName.textContent = `${files.length} file(s) selected`;
+            
+            // Clear placeholder if exists
+            const placeholder = previewGrid.querySelector('.preview-placeholder');
+            if (placeholder) placeholder.remove();
+            
+            // Create preview for each file
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const previewItem = document.createElement("div");
+                        previewItem.className = "preview-item";
+                        previewItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Preview">
+                            <div class="preview-overlay">
+                                <span class="preview-name">Image ${i+1}</span>
+                                <button type="button" class="preview-remove" onclick="removeImage(${i})">×</button>
+                            </div>
+                        `;
+                        previewGrid.appendChild(previewItem);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        } else {
+            fileName.textContent = 'No files chosen';
+        }
+    });
+}
+
+function removeImage(index) {
+    const dt = new DataTransfer();
+    const files = imageInput.files;
+    
+    for (let i = 0; i < files.length; i++) {
+        if (i !== index) {
+            dt.items.add(files[i]);
+        }
+    }
+    
+    imageInput.files = dt.files;
+    imageInput.dispatchEvent(new Event('change'));
+    
+    // Show placeholder if no images left
+    if (previewGrid.children.length === 0) {
+        previewGrid.innerHTML = `
+            <div class="preview-placeholder">
+                <span>No new images selected</span>
+            </div>
+        `;
+    }
+}
+
+// Form Validation
+document.getElementById("productForm").addEventListener("submit", function(e) {
+    const requiredFields = this.querySelectorAll('[required]');
+    let isValid = true;
+    
+    requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+            field.style.borderColor = '#f72585';
+            isValid = false;
+        } else {
+            field.style.borderColor = '';
+        }
+    });
+    
+    if (!isValid) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+    }
+});
+
+// Initialize Select2
+$(document).ready(function() {
+    $('#relatedProducts').select2({
+        placeholder: "Search products...",
+        allowClear: true,
+        width: '100%',
+        closeOnSelect: false
+    });
+});
+
+// Toggle offer fields based on checkbox
+const offerActive = document.getElementById('offerActive');
+const offerType = document.getElementById('offerType');
+const offerValue = document.getElementById('offerValue');
+const offerLabel = document.getElementById('offerLabel');
+
+function toggleOfferFields() {
+    if (offerActive.checked) {
+        offerType.disabled = false;
+        offerValue.disabled = false;
+        offerLabel.disabled = false;
+    } else {
+        offerType.disabled = true;
+        offerValue.disabled = true;
+        offerLabel.disabled = true;
+        offerType.value = '';
+        offerValue.value = '';
+        offerLabel.value = '';
+    }
+}
+
+offerActive.addEventListener('change', toggleOfferFields);
+toggleOfferFields(); // Initial call
+</script>
+{% endblock %}
+
+{% block head %}
+<style>
+/* ================= COMPACT EDIT FORM STYLES ================= */
+:root {
+    --primary-color: #4361ee;
+    --primary-light: #eef2ff;
+    --secondary-color: #3a0ca3;
+    --danger-color: #f72585;
+    --success-color: #4cc9f0;
+    --dark-color: #1a1b41;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-600: #6c757d;
+    --border-radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Container */
+.compact-edit-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* Header */
+.compact-header {
+    margin-bottom: 1.5rem;
+}
+
+.compact-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.25rem;
+}
+
+.compact-subtitle {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+/* Main Grid Layout */
+.compact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .compact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form Cards */
+.form-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--primary-light);
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-header .icon {
+    font-size: 1.1rem;
+}
+
+.btn-add {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-add:hover {
+    background: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* Form Rows */
+.form-row {
+    margin-bottom: 1rem;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-row label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.375rem;
+}
+
+.form-row label.required::after {
+    content: " *";
+    color: var(--danger-color);
+}
+
+/* Inputs */
+.compact-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--dark-color);
+    transition: all 0.2s;
+    background: white;
+}
+
+.compact-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.compact-input::placeholder {
+    color: #a0aec0;
+}
+
+.compact-input:disabled {
+    background-color: var(--gray-100);
+    color: var(--gray-600);
+    cursor: not-allowed;
+}
+
+textarea.compact-input {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+/* Two Column Layout */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Checkbox */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.checkbox-input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Variants */
+.variants-container {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    background: var(--gray-100);
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    margin-top: 1rem;
+}
+
+.variant-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid var(--gray-200);
+}
+
+.variant-row:last-child {
+    margin-bottom: 0;
+}
+
+.variant-remove-btn {
+    background: rgba(247, 37, 133, 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgba(247, 37, 133, 0.2);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.variant-remove-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* Images Section */
+.images-section {
+    margin-bottom: 1.5rem;
+}
+
+.images-upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .images-upload-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Existing Images */
+.existing-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+.existing-image {
+    text-align: center;
+    padding: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    transition: all 0.2s;
+}
+
+.existing-image:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.existing-image-preview {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.25rem;
+}
+
+.image-name {
+    font-size: 0.7rem;
+    color: var(--gray-600);
+    word-break: break-all;
+    max-height: 1.4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Image Upload */
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.image-upload-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border: 2px dashed var(--gray-300);
+    border-radius: 10px;
+    background: var(--gray-100);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.image-upload-box:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.upload-icon {
+    font-size: 2rem;
+    opacity: 0.7;
+}
+
+.upload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.upload-info strong {
+    font-size: 0.9rem;
+    color: var(--dark-color);
+}
+
+.upload-info small {
+    font-size: 0.75rem;
+    color: var(--gray-600);
+}
+
+.file-name {
+    font-size: 0.8rem;
+    color: var(--gray-600);
+    font-style: italic;
+}
+
+/* Preview Area */
+.preview-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.preview-container {
+    flex: 1;
+    min-height: 150px;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-content: flex-start;
+    overflow-y: auto;
+}
+
+.preview-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+.preview-item {
+    width: 70px;
+    height: 70px;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--gray-200);
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.2rem 0.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preview-name {
+    font-size: 0.6rem;
+    font-weight: 500;
+}
+
+.preview-remove {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.preview-remove:hover {
+    opacity: 1;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary {
+    background: var(--gray-100);
+    color: var(--dark-color);
+    border: 1px solid var(--gray-300);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-200);
+    border-color: var(--gray-400);
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+/* Error Message */
+.error-message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(247, 37, 133, 0.1);
+    color: var(--danger-color);
+    border-radius: 8px;
+    border: 1px solid rgba(247, 37, 133, 0.2);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Form Hint */
+.form-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    margin-top: 0.25rem;
+}
+
+/* Select2 Custom Styling */
+.select2-container .select2-selection--multiple {
+    min-height: 40px !important;
+    border: 1px solid var(--gray-300) !important;
+    border-radius: 8px !important;
+    padding: 3px !important;
+}
+
+.select2-container .select2-selection--multiple:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1) !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: rgba(67, 97, 238, 0.1) !important;
+    border: 1px solid rgba(67, 97, 238, 0.3) !important;
+    border-radius: 6px !important;
+    color: var(--primary-color) !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+    margin-top: 3px !important;
+    padding: 2px 6px !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: var(--danger-color) !important;
+    margin-right: 4px !important;
+    font-size: 0.9rem !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+    background-color: var(--danger-color) !important;
+    color: white !important;
+}
+
+.select2-container .select2-search--inline .select2-search__field {
+    margin-top: 8px !important;
+    padding-left: 8px !important;
+    font-size: 0.9rem !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-100);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+}
+</style>
+{% endblock %}

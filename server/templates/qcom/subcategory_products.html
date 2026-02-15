@@ -1,0 +1,220 @@
+{% extends "qcom/base.html" %}
+
+{% block title %}{{ subcategory }} | BrijBasket{% endblock %}
+{% block footer %}{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/subcategory.css">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= SUBCATEGORY HEADER ================= -->
+<section class="subcategory-header">
+
+    <div class="subcategory-header-row">
+        <div>
+            <h2 class="subcategory-title">{{ subcategory }}</h2>
+            <p class="subcategory-subtitle">Fresh picks delivered fast</p>
+        </div>
+
+        <!-- 🔍 SEARCH ICON -->
+       <button class="subcategory-search-btn"
+        onclick="openSubcategorySearch()"
+        aria-label="Search">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"/>
+        <line x1="16.5" y1="16.5"
+              x2="22" y2="22"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"/>
+    </svg>
+</button>
+
+    </div>
+
+</section>
+
+<!-- ================= SUBCATEGORY SEARCH ================= -->
+<div id="subcategorySearchBar" class="subcategory-search hidden">
+    <div class="search-box">
+        <span class="search-icon">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="16.5" y1="16.5" x2="22" y2="22"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</span>
+
+        <input
+            type="text"
+            placeholder="Search in {{ subcategory }}..."
+            oninput="searchSubcategoryProducts(this.value)"
+        >
+        <button class="search-close"
+                onclick="closeSubcategorySearch()">✕</button>
+    </div>
+</div>
+
+<!-- ================= SEARCH RESULTS ================= -->
+<section id="subcategorySearchResults" class="products-section hidden">
+    <div id="subcategory-search-results" class="product-grid"></div>
+</section>
+
+
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products-section subcategory-products">
+    <div class="product-grid">
+
+        {% if products %}
+            {% for p in products %}
+   <div class="product-card">
+
+    <!-- 🔥 OFFER BADGE -->
+    {% if p.offer_active == 'Y' %}
+    <div class="offer-badge">
+        {% if p.offer_type == 'PERCENT' %}
+            {{ p.offer_value }}% OFF
+        {% elif p.offer_type == 'FLAT' %}
+            ₹{{ p.offer_value }} OFF
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 👇 CLICKABLE AREA -->
+    <div class="product-click"
+         onclick="window.location.href='/qcom/product/{{ p.id }}'">
+
+        <div class="product-img-wrap">
+            <img src="/static/uploads/products/{{ p.image }}"
+                 alt="{{ p.name }}">
+        </div>
+
+        <h4 class="product-name">{{ p.name }}</h4>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-info">
+
+        <div class="product-price">
+            {% if p.price != p.final_price %}
+                <span class="price-final">₹{{ p.final_price }}</span>
+                <span class="price-original">₹{{ p.price }}</span>
+            {% else %}
+                <span class="price-final">₹{{ p.price }}</span>
+            {% endif %}
+        </div>
+
+        {% if p.stock_qty > 0 %}
+            <div class="cart-btn-wrapper"
+                 onclick="event.stopPropagation()"
+                 data-product-id="{{ p.id }}"
+                 data-name="{{ p.name }}"
+                 data-price="{{ p.price }}"
+                 data-final-price="{{ p.final_price }}"
+                 data-image="/static/uploads/products/{{ p.image }}">
+            </div>
+        {% else %}
+            <span class="out-of-stock">Out of stock</span>
+        {% endif %}
+    </div>
+
+</div>
+
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No products available in this category.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- ================= MINI CART DRAWER ================= -->
+<div id="miniCart" class="mini-cart hidden">
+    <div class="mini-cart-content">
+        <div class="mini-cart-info">
+            <span id="miniCartCount">0 items</span>
+            <strong id="miniCartTotal">₹0</strong>
+        </div>
+
+        <a href="/qcom/cart" class="mini-cart-btn">
+            View Cart →
+        </a>
+    </div>
+</div>
+
+
+<script>
+let subcatSearchTimeout = null;
+
+function openSubcategorySearch() {
+    document.getElementById("subcategorySearchBar").classList.remove("hidden");
+}
+
+function closeSubcategorySearch() {
+    document.getElementById("subcategorySearchBar").classList.add("hidden");
+    document.getElementById("subcategorySearchResults").classList.add("hidden");
+    document.querySelector(".subcategory-products").classList.remove("hidden");
+    document.getElementById("subcategory-search-results").innerHTML = "";
+}
+
+function searchSubcategoryProducts(query) {
+    query = query.trim();
+
+    const resultsSection = document.getElementById("subcategorySearchResults");
+    const resultsGrid = document.getElementById("subcategory-search-results");
+    const productsSection = document.querySelector(".subcategory-products");
+
+    if (!query) {
+        resultsSection.classList.add("hidden");
+        productsSection.classList.remove("hidden");
+        resultsGrid.innerHTML = "";
+        return;
+    }
+
+    clearTimeout(subcatSearchTimeout);
+    subcatSearchTimeout = setTimeout(() => {
+
+        const storeId = localStorage.getItem("qcom_store_id");
+        if (!storeId) return;
+
+        fetch(`/qcom/api/products/search?q=${encodeURIComponent(query)}&store_id=${storeId}`)
+            .then(r => r.json())
+            .then(data => {
+
+                productsSection.classList.add("hidden");
+                resultsSection.classList.remove("hidden");
+
+                if (!data || !data.length) {
+                    resultsGrid.innerHTML = `
+                        <p style="padding:12px;color:#64748b">
+                            No products found
+                        </p>
+                    `;
+                    return;
+                }
+
+                resultsGrid.innerHTML = data.map(renderProductCard).join("");
+            });
+
+    }, 300);
+}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    refreshAllCartButtons();
+});
+</script>
+
+
+{% endblock %}

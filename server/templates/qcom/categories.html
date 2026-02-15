@@ -1,0 +1,32 @@
+{% extends "qcom/base.html" %}
+{% block title %}Categories | BrijBasket{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block body_class %}categories-page{% endblock %}
+
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/categories.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="categories-layout">
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <aside class="categories-sidebar">
+        <div id="categorySidebar"></div>
+    </aside>
+
+    <!-- ================= RIGHT CONTENT ================= -->
+    <main class="categories-content">
+        <div id="categoryTree"></div>
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/qcom/categories.js"></script>
+{% endblock %}

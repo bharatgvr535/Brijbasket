@@ -1,0 +1,17 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}BrijBasket | Select Store{% endblock %}
+
+{% block content %}
+
+<h2>Select Store</h2>
+<div id="store-list"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    loadStores();
+</script>
+{% endblock %}

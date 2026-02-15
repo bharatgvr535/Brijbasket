@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QuickCom Keeper{% endblock %}</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="/static/qcom/qcom.css">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="keeper-ui {% block body_class %}{% endblock %}">
+
+<!-- ================= HEADER ================= -->
+<div class="qcom-header">
+    <div class="logo">
+        <a href="/keeper/inventory" class="logo-link">
+            <img
+                src="{{ url_for('static', filename='logo/logo.png') }}"
+                alt="QuickCom Logo"
+                class="logo-img"
+            >
+        </a>
+    </div>
+
+    {% if session.get("role") == "keeper" %}
+    <div class="menu">
+        <button id="menuBtn" class="profile-btn">
+            <div class="profile-avatar">
+                <span class="avatar-text">
+                    {{ session.get("keeper_username", "K")[0]|upper }}
+                </span>
+            </div>
+
+            <svg class="chevron" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6"></path>
+            </svg>
+        </button>
+
+        <div id="menuDropdown" class="menu-dropdown hidden">
+            <a href="/keeper/inventory">Packing Scanner</a>
+            <hr>
+            <a href="/keeper/logout" class="danger">Logout</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+<main class="qcom-content keeper-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="qcom-footer">
+    <p>� {{ current_year | default(2025) }} QuickCom Keeper Panel</p>
+</footer>
+
+<script src="/static/qcom/qcom.js"></script>
+
+<script>
+document.getElementById("menuBtn")?.addEventListener("click", () => {
+    document.getElementById("menuDropdown")?.classList.toggle("hidden");
+});
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

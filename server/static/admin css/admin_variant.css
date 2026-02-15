@@ -1,0 +1,142 @@
+/* ===============================
+   ADMIN CARD
+=============================== */
+.admin-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-card-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.product-label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* ===============================
+   FORM
+=============================== */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ===============================
+   VARIANT ROW
+=============================== */
+
+.variant-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.variant-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr 50px;
+    gap: 10px;
+    align-items: center;
+}
+
+.variant-row input {
+    padding: 9px 10px;
+    border: 1px solid #dce3ea;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.variant-row input:focus {
+    border-color: #2563eb;
+    outline: none;
+}
+
+/* ===============================
+   BUTTONS
+=============================== */
+
+.variant-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    border: 1px solid #dce3ea;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.remove-btn {
+    background: #fee2e2;
+    border: none;
+    color: #b91c1c;
+    border-radius: 6px;
+    cursor: pointer;
+    height: 35px;
+}
+
+.remove-btn:hover {
+    background: #fecaca;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+
+@media (max-width: 900px) {
+    .variant-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .remove-btn {
+        grid-column: span 2;
+    }
+}

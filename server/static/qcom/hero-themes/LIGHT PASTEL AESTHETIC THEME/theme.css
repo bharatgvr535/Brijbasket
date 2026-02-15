@@ -1,0 +1,94 @@
+/* ================= LIGHT PASTEL AESTHETIC THEME (TOKENS ONLY) ================= */
+
+:root {
+    /* Brand – lighter, airy */
+    --brand-primary: #86efac;     /* Light mint green */
+    --brand-secondary: #7dd3fc;   /* Light sky blue */
+    --brand-accent: #fdba74;      /* Light peach */
+
+    /* Body / sections */
+    --bg-body: linear-gradient(180deg, #ffffff, #f4f8fb);
+    --bg-section: #ffffff;
+
+    /* Header / footer */
+    --header-bg: linear-gradient(135deg, #a7f3d0, #86efac);
+    --header-glow: none;
+
+    --footer-bg: #0f172a;
+    --footer-text: #e5e7eb;
+
+    /* Nav */
+    --nav-bg: #ffffff;
+    --nav-active: #16a34a;
+
+    /* ================= SEARCH (LIGHT) ================= */
+
+    --search-bg: linear-gradient(
+        135deg,
+        #ecfeff,
+        #f0fdf4
+    );
+
+    --search-text: #064e3b;
+    --search-placeholder: #9ca3af;
+
+    --search-shadow: rgba(22, 163, 74, 0.15);
+    --search-border: rgba(0,0,0,0.03);
+
+    --search-focus-border: #4ade80;
+    --search-focus-ring: rgba(74, 222, 128, 0.25);
+
+    /* ================= BIG SALE ================= */
+
+    --big-sale-bg: linear-gradient(135deg, #bbf7d0, #bae6fd);
+    --big-sale-text: #064e3b;
+
+    --big-sale-title-bg: linear-gradient(135deg, #4ade80, #38bdf8);
+    --big-sale-date-bg: rgba(255,255,255,0.45);
+
+    --big-sale-btn-text: #064e3b;
+    --big-sale-btn-border: rgba(0,0,0,0.08);
+    --big-sale-btn-bg-hover: rgba(255,255,255,0.35);
+    --big-sale-btn-text-hover: #064e3b;
+
+    /* Categories */
+    --category-text-color: #1f2933;
+    --category-text-opacity: 0.9;
+
+    /* ================= HERO ================= */
+
+    --hero-bg: linear-gradient(
+        180deg,
+        #dcfce7 0%,
+        #bbf7d0 45%,
+        #ecfeff 100%
+    );
+
+    --hero-text: #064e3b;
+    --hero-text-shadow: none;
+
+    --hero-title-color: #064e3b;
+    --hero-title-bg: none;
+    --hero-title-fill: #064e3b;
+
+    --hero-subtitle-color: rgba(6, 78, 59, 0.75);
+
+    --hero-overlay: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.4),
+        rgba(255,255,255,0.1)
+    );
+
+    /* ================= CTA ================= */
+
+    --cta-bg: rgba(255,255,255,0.6);
+    --cta-border: rgba(0,0,0,0.06);
+    --cta-backdrop: blur(8px);
+
+    --cta-title-color: #064e3b;
+    --cta-subtitle-color: rgba(6, 78, 59, 0.7);
+
+    --cta-btn-bg: #4ade80;
+    --cta-btn-text: #064e3b;
+    --cta-btn-shadow-hover: 0 8px 22px rgba(74, 222, 128, 0.3);
+}

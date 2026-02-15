@@ -1,0 +1,103 @@
+/* ================= FESTIVAL THEME : DIWALI ================= */
+:root {
+    --festival-bg-start: #fde68a;   /* warm yellow */
+    --festival-bg-mid:   #f59e0b;   /* amber */
+    --festival-bg-end:   #b45309;   /* deep orange */
+     --bg-body:
+        radial-gradient(circle at 20% 10%, rgba(213, 233, 243, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(192, 225, 236, 0.45), transparent 50%),
+        linear-gradient(180deg, #fffdf7, #cbe7ec);
+
+    --bg-section: rgba(255,255,255,0.9);
+
+    --header-bg: linear-gradient(135deg, #251d28, #620d52);
+    --header-glow: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(70, 106, 165, 0.25) 50%,
+        transparent 60%
+    );
+
+    --footer-bg: #451a03;
+    --footer-text: #ffedd5;
+
+    --nav-bg: #fff7ed;
+    --nav-active: #f97316;
+
+    --search-bg: linear-gradient(
+        135deg,
+        #fff7ed,
+        #fed7aa
+    );
+
+    --search-text: #7c2d12;
+    --search-placeholder: #9a3412;
+    --search-shadow: rgba(249,115,22,0.45);
+}
+
+/* ================= HERO BANNER ================= */
+.hero-banner {
+    position: relative;
+    min-height: 60vh;
+    margin-top: -95px;
+    padding: 20px 16px 28px;
+    background: radial-gradient(
+        circle at top,
+        var(--festival-bg-start),
+        var(--festival-bg-mid),
+        var(--festival-bg-end)
+    );
+    color: #3b1d05;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+/* Soft glowing dots instead of snow */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px);
+    background-size: 18px 18px;
+    animation: diwaliGlow 12s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes diwaliGlow {
+    to { transform: translateY(-120px); }
+}
+
+.hero-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 0px;
+    margin-bottom: 0px; 
+}
+
+.hero-title span {
+    color: #fde68a;
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    margin: 6px 0 18px;
+    opacity: 0.95;
+     margin-top: 0; 
+     margin-bottom: 0px;  
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Text tuning for Diwali */
+.hero-title span {
+    color: #7c2d12;
+}
+
+.hero-subtitle {
+    opacity: 0.9;
+}

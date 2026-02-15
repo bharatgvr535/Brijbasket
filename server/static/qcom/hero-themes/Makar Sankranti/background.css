@@ -1,0 +1,30 @@
+/* ================= GLOBAL DIWALI BACKGROUND ================= */
+
+/* Warm festive canvas */
+body {
+    background:
+        radial-gradient(
+            circle at 20% 10%,
+            rgba(253, 230, 138, 0.55),
+            rgba(253, 230, 138, 0) 45%
+        ),
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(245, 158, 11, 0.45),
+            rgba(245, 158, 11, 0) 50%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(180, 83, 9, 0.35),
+            rgba(180, 83, 9, 0) 55%
+        ),
+        linear-gradient(
+            180deg,
+            #fffdf7 0%,
+            #fff7ed 35%,
+            #ffedd5 100%
+        );
+    background-attachment: fixed;
+}
+
+

@@ -1,0 +1,358 @@
+/* ================= SUBCATEGORY HEADER ================= */
+.subcategory-header {
+    padding: 16px 16px 8px;
+}
+
+.subcategory-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    margin-top: -80px;
+}
+
+.subcategory-subtitle {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* ================= PRODUCT GRID ================= */
+.subcategory-products .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 12px;              /* ✅ normal padding */
+}
+
+/* ================= PRODUCT CARD ================= */
+.product-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 0;              /* ✅ remove negative margin */
+}
+
+.product-img-wrap {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    margin-top: 8px;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    height: 36px;
+    overflow: hidden;
+}
+
+.product-price {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+/* ================= ADD BUTTON ================= */
+.add-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    border: none;
+    background: #22c55e;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #16a34a;
+}
+
+/* ================= OUT OF STOCK ================= */
+.out-of-stock {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #ef4444;
+    font-weight: 600;
+}
+
+/* ================= EMPTY STATE ================= */
+.empty-state {
+    grid-column: span 2;
+    text-align: center;
+    color: #94a3b8;
+    padding: 40px 10px;
+}
+
+/* ================= DESKTOP TWEAK ================= */
+@media (min-width: 768px) {
+    .subcategory-products .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+/* ================= OFFER BADGE ================= */
+.offer-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #fff;
+
+    font-size: 8px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+.product-card {
+    position: relative;
+}
+
+
+
+/* ================= PRICE STYLING ================= */
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Final (discounted) price */
+.price-final {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827; /* dark */
+}
+
+/* Original price (striked, greyed) */
+.price-original {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;              /* grey */
+    text-decoration: line-through;
+}
+
+
+
+
+/* ================= HEADER LAYOUT ================= */
+.subcategory-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subcategory-search-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: -80px;
+}
+
+
+/* ================= SEARCH OVERLAY (FLAT, NO BOX) ================= */
+.subcategory-search {
+    position: sticky;
+    top: 0;                     /* ✅ sticks under header */
+    z-index: 1000;
+
+    background: transparent;
+    margin-bottom: 12px;        /* ✅ creates space below */
+}
+
+.subcategory-search .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+
+
+.subcategory-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* Remove shadow from search bar */
+.search-box {
+    box-shadow: none !important;
+}
+
+.search-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ================= VISIBILITY ================= */
+.hidden {
+    display: none !important;
+}
+
+
+/* ================= SUBCATEGORY SEARCH RESULTS GRID ================= */
+#subcategorySearchResults .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 👈 4 per row */
+    gap: 8px;
+}
+
+/* ================= SMALL SEARCH CARD ================= */
+#subcategorySearchResults .product-card {
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* square image */
+#subcategorySearchResults .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;                     /* 👈 square */
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+/* product name */
+#subcategorySearchResults .product-card h4 {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 4px 0 2px;
+    height: 2.5em;
+    overflow: hidden;
+}
+
+#subcategorySearchResults .product-img-wrap {
+    margin-bottom: 4px;   /* 👈 reduce gap */
+    height: auto;  
+     padding-bottom: 0;       /* remove fixed height if any */
+}
+
+
+
+@media (min-width: 768px) {
+    #subcategorySearchResults .product-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;       /* subtle modern grey */
+}
+
+.search-icon svg {
+    flex-shrink: 0;
+}
+
+.subcategory-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    transform: translateY(-10px);
+}
+
+.subcategory-search-btn svg {
+    pointer-events: none;
+    width: 30px;
+    height: 30px;
+}
+
+.subcategory-search-btn:hover,
+.subcategory-search-btn:focus-visible {
+    color: #22c55e; /* brand green */
+}
+
+
+/* ================= SUBCATEGORY CARD BASE ================= */
+
+.subcategory-products .product-card {
+    cursor: default;           /* ❌ card itself is passive */
+    transition: none;          /* ❌ no animation on card */
+}
+
+/* ================= CLICKABLE AREA ONLY ================= */
+
+.product-click {
+    cursor: pointer;
+    border-radius: 12px;
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover (desktop) */
+.product-click:hover {
+    transform: translateY(-1px);
+}
+
+/* Active / tap (mobile) */
+.product-click:active {
+    transform: scale(0.97);
+}
+
+/* ================= CART CONTROLS ================= */
+
+.cart-btn-wrapper,
+.cart-btn-wrapper * {
+    cursor: pointer;
+}
+
+
+/* Visual feedback on hover */
+.product-click:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Pressed feedback (mobile) */
+.product-click:active {
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+
+
+
+
+
+
+
+

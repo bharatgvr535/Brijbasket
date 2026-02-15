@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QuickCom Admin{% endblock %}</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="/static/qcom/qcom.css">
+
+    <!-- 🔒 Disable customer features -->
+    {% set disable_live_order_tracker = true %}
+    {% set disable_bottom_nav = true %}
+    {% set disable_mini_cart = true %}
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="admin-ui {% block body_class %}{% endblock %}">
+
+<!-- ================= HEADER ================= -->
+<div class="qcom-header">
+    <div class="logo">
+        <a href="/admin/dashboard" class="logo-link">
+            <img
+                src="{{ url_for('static', filename='logo/logo.png') }}"
+                alt="QuickCom Logo"
+                class="logo-img"
+            >
+        </a>
+    </div>
+
+    <!-- ================= ADMIN MENU ================= -->
+    <div class="menu">
+        <button id="menuBtn" class="profile-btn">
+            <div class="profile-avatar">
+               <span class="avatar-text">
+    {% if admin_name %}
+        {{ admin_name.split()[0][0] }}
+    {% else %}
+        A
+    {% endif %}
+</span>
+
+            </div>
+
+            <svg class="chevron" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6"></path>
+            </svg>
+        </button>
+
+        <div id="menuDropdown" class="menu-dropdown hidden">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/categories">Categories</a>
+            <a href="/admin/subcategories">Subcategories</a>
+            <a href="/admin/festivals">Festivals</a>
+            <a href="/admin/products">Products</a>
+            <a href="/admin/qcom/orders">Orders</a>
+            <hr>
+            <a href="/admin/logout" class="danger">Logout</a>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+<main class="qcom-content admin-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="qcom-footer">
+    <p>© {{ current_year | default(2025) }} QuickCom Admin Panel</p>
+</footer>
+
+<!-- ================= COMMON JS ================= -->
+<script src="/static/qcom/qcom.js"></script>
+
+<script>
+/* Admin dropdown toggle */
+document.getElementById("menuBtn")?.addEventListener("click", () => {
+    document.getElementById("menuDropdown")?.classList.toggle("hidden");
+});
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

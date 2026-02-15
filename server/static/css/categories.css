@@ -1,0 +1,99 @@
+/* ================= LAYOUT ================= */
+
+.categories-layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+    padding-bottom: 80px; /* bottom nav */
+}
+
+/* ================= SIDEBAR ================= */
+
+.categories-sidebar {
+    width: 50px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+#categorySidebar {
+    padding: 8px 6px;
+}
+
+.sidebar-category {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar-category img {
+    width: 26px;
+    height: 26px;
+}
+
+.sidebar-category:hover {
+    background: #f1f5f9;
+}
+
+/* ================= RIGHT CONTENT ================= */
+
+.categories-content {
+    flex: 1;
+    padding: 16px;
+}
+
+.category-section {
+    margin-bottom: 28px;
+}
+
+.category-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+/* ================= SUBCATEGORY GRID ================= */
+
+.subcategory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.subcategory-card {
+    text-decoration: none;
+    color: #111;
+    text-align: center;
+    font-size: 13px;
+}
+
+.subcategory-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 6px;
+}
+
+
+.category-section {
+    scroll-margin-top: 80px;  /* adjust based on header height */
+}
+
+
+
+
+
+/* ================= categories-page PAGE OFFSET FIX ================= */
+.categories-page .qcom-content {
+    padding-top: 0px;   /* 🔑 pulls page upward */
+}

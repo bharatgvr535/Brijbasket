@@ -1,0 +1,916 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Categories | QuickCom Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/categories.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="categories-container">
+    <!-- Page Header -->
+    <div class="categories-header">
+        <h2>Manage Categories</h2>
+        <p class="categories-subtitle">Organize your product categories and upload SVG icons</p>
+    </div>
+
+    <!-- Categories Stats -->
+    <div class="categories-stats">
+        <div class="stat-card total">
+            <span class="stat-value">{{ categories|length }}</span>
+            <span class="stat-label">📁 Total Categories</span>
+        </div>
+        <div class="stat-card active">
+            <span class="stat-value">
+                {% set active_count = 0 %}
+                {% for c in categories %}
+                    {% if c[2] == 'Y' %}
+                        {% set active_count = active_count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ active_count }}
+            </span>
+            <span class="stat-label">✅ Active Categories</span>
+        </div>
+        <div class="stat-card inactive">
+            <span class="stat-value">
+                {% set inactive_count = 0 %}
+                {% for c in categories %}
+                    {% if c[2] == 'N' %}
+                        {% set inactive_count = inactive_count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ inactive_count }}
+            </span>
+            <span class="stat-label">⏸️ Inactive Categories</span>
+        </div>
+        <div class="stat-card svg">
+            <span class="stat-value">
+                {% set svg_count = 0 %}
+                {% for c in categories %}
+                    {% if c[3] and c[3].endswith('.svg') %}
+                        {% set svg_count = svg_count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ svg_count }}
+            </span>
+            <span class="stat-label">🎨 SVG Icons</span>
+        </div>
+    </div>
+
+    <!-- Add Category Form -->
+    <div class="add-category-form">
+        <div class="form-header">
+            <h3>Add New Category</h3>
+        </div>
+        
+        <form method="POST" action="/admin/categories/add" enctype="multipart/form-data" id="categoryForm">
+            <div class="form-row">
+                <!-- Category Name -->
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter category name"
+                           class="form-input"
+                           required>
+                </div>
+
+                <!-- Category Icon -->
+                <div class="form-group">
+                    <label>Category Icon (SVG)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file"
+                               name="image"
+                               id="iconUpload"
+                               accept=".svg"
+                               class="file-upload"
+                               required>
+                        <label for="iconUpload" class="file-upload-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Choose SVG File
+                        </label>
+                        <div id="fileName" class="file-name">No file chosen</div>
+                    </div>
+                    <p class="hint-text">Upload SVG icon only (recommended size: 24x24 or 32x32)</p>
+                </div>
+            </div>
+
+            <!-- SVG Preview -->
+            <div id="svgPreview" class="svg-preview" style="display: none;">
+                <h4>Icon Preview</h4>
+                <div class="preview-image" id="previewImage"></div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="reset" class="btn-secondary">
+                    Clear Form
+                </button>
+                <button type="submit" class="btn-primary">
+                    Add Category
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Categories Table -->
+    <div class="table-container">
+        <div class="table-header">
+            <div class="table-title">
+                Category List
+                <span class="categories-count">{{ categories|length }}</span>
+            </div>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Icon</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% if categories %}
+                {% for c in categories %}
+                    <tr>
+                        <!-- ID -->
+                        <td class="id-cell">#{{ c[0] }}</td>
+
+                        <!-- Icon -->
+                        <td class="icon-cell">
+                            {% if c[3] %}
+                                <div class="icon-preview">
+                                    {% if c[3].endswith('.svg') %}
+                                        <img src="/static/icons/categories/{{ c[3] }}"
+                                             alt="{{ c[1] }} icon"
+                                             onerror="this.style.display='none'; this.parentElement.innerHTML='🎨';">
+                                    {% else %}
+                                        <img src="/static/uploads/categories/{{ c[3] }}"
+                                             alt="{{ c[1] }} image"
+                                             onerror="this.style.display='none'; this.parentElement.innerHTML='🖼️';">
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <div class="icon-preview">📁</div>
+                            {% endif %}
+                        </td>
+
+                        <!-- Name -->
+                        <td>
+                            <strong>{{ c[1] }}</strong>
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            <span class="status {{ 'active' if c[2] == 'Y' else 'inactive' }}">
+                                {{ 'Active' if c[2] == 'Y' else 'Inactive' }}
+                            </span>
+                        </td>
+
+                        <!-- Action -->
+                        <td class="action-cell">
+                            <a href="/admin/categories/edit/{{ c[0] }}"
+                               class="link-edit"
+                               title="Edit Category">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📁</div>
+                            <h3>No Categories Found</h3>
+                            <p>Start by adding your first category using the form above.</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Back Link -->
+    <a href="/admin/dashboard" class="back-link">
+        Back to Dashboard
+    </a>
+</div>
+
+<!-- JavaScript for File Upload Preview -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const iconUpload = document.getElementById('iconUpload');
+    const fileName = document.getElementById('fileName');
+    const svgPreview = document.getElementById('svgPreview');
+    const previewImage = document.getElementById('previewImage');
+    const form = document.getElementById('categoryForm');
+
+    // File upload preview
+    if (iconUpload) {
+        iconUpload.addEventListener('change', function() {
+            const file = this.files[0];
+            
+            if (file) {
+                // Show file name
+                fileName.textContent = file.name;
+                
+                // Show preview for SVG files
+                if (file.type === 'image/svg+xml') {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.innerHTML = e.target.result;
+                        svgPreview.style.display = 'block';
+                    };
+                    reader.readAsText(file);
+                } else {
+                    previewImage.innerHTML = 'Please upload SVG file only';
+                    svgPreview.style.display = 'block';
+                }
+                
+                // Add animation
+                fileName.classList.add('file-uploaded');
+                setTimeout(() => fileName.classList.remove('file-uploaded'), 500);
+            } else {
+                fileName.textContent = 'No file chosen';
+                svgPreview.style.display = 'none';
+            }
+        });
+    }
+
+    // Form reset handler
+    if (form) {
+        form.addEventListener('reset', function() {
+            fileName.textContent = 'No file chosen';
+            svgPreview.style.display = 'none';
+            previewImage.innerHTML = '';
+        });
+    }
+
+    // Form submission validation
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const fileInput = this.querySelector('input[type="file"]');
+            if (fileInput && fileInput.files.length === 0) {
+                e.preventDefault();
+                alert('Please select an SVG file for the category icon.');
+                fileInput.focus();
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}
+
+
+
+{% block head %}
+<style>
+/* Categories Management Styles - QuickCom Admin */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --dark-color: #1a1b41;
+    --light-color: #f8f9fa;
+    --gray-color: #6c757d;
+    --light-gray: #e9ecef;
+    --border-radius: 16px;
+    --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* Categories Container */
+.categories-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* Page Header */
+.categories-header {
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.categories-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.categories-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-color);
+    font-size: 1rem;
+}
+
+.categories-subtitle::before {
+    content: "📁";
+    font-size: 1.2rem;
+}
+
+/* Stats Cards */
+.categories-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.total {
+    border-left-color: var(--primary-color);
+}
+
+.stat-card.active {
+    border-left-color: #2a9d8f;
+}
+
+.stat-card.inactive {
+    border-left-color: var(--gray-color);
+}
+
+.stat-card svg {
+    border-left-color: var(--success-color);
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Add Category Form */
+.add-category-form {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(67, 97, 238, 0.1);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+}
+
+.form-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.form-header::before {
+    content: "➕";
+    font-size: 1.5rem;
+}
+
+/* Form Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group label::after {
+    content: "*";
+    color: var(--danger-color);
+    font-size: 1.2rem;
+}
+
+/* Form Inputs */
+.form-input {
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--dark-color);
+    transition: var(--transition);
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.form-input::placeholder {
+    color: #a0aec0;
+}
+
+/* File Upload Styling */
+.file-upload-wrapper {
+    position: relative;
+}
+
+.file-upload {
+    display: none;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.5rem;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 2px dashed var(--light-gray);
+    border-radius: 10px;
+    color: var(--dark-color);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.file-upload-label:hover {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+}
+
+.file-upload-label svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+}
+
+.file-name {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--gray-color);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-name::before {
+    content: "📄";
+}
+
+.hint-text {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hint-text::before {
+    content: "💡";
+}
+
+/* SVG Preview */
+.svg-preview {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: 10px;
+    border: 1px dashed var(--light-gray);
+    text-align: center;
+}
+
+.svg-preview h4 {
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+    font-size: 0.95rem;
+}
+
+.preview-image {
+    max-width: 80px;
+    max-height: 80px;
+    margin: 0 auto;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+}
+
+.btn-primary::before {
+    content: "✓";
+    font-weight: 700;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--dark-color);
+    border: 2px solid var(--light-gray);
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background: var(--light-gray);
+    transform: translateY(-2px);
+}
+
+/* Categories Table */
+.table-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.table-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.table-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-title::before {
+    content: "📋";
+}
+
+.categories-count {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Table Styles */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.admin-table thead {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+}
+
+.admin-table th {
+    padding: 1.2rem 1rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.admin-table th::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-table th:last-child::after {
+    display: none;
+}
+
+.admin-table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.03);
+    transform: translateX(5px);
+}
+
+.admin-table td {
+    padding: 1.2rem 1rem;
+    color: var(--dark-color);
+    vertical-align: middle;
+}
+
+/* ID Cell */
+.id-cell {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Icon Cell */
+.icon-cell {
+    text-align: center;
+}
+
+.icon-preview {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 10px;
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--light-gray);
+    transition: var(--transition);
+}
+
+.admin-table tbody tr:hover .icon-preview {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.icon-preview svg,
+.icon-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Status Badges */
+.status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 90px;
+    text-align: center;
+}
+
+.status.active {
+    background: rgba(42, 157, 143, 0.15);
+    color: #1b4332;
+    border: 1px solid rgba(42, 157, 143, 0.3);
+}
+
+.status.inactive {
+    background: rgba(108, 117, 125, 0.15);
+    color: var(--gray-color);
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+/* Action Links */
+.action-cell {
+    min-width: 120px;
+}
+
+.link-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.link-edit:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+.link-edit::before {
+    content: "✏️";
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-color);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    background: rgba(67, 97, 238, 0.08);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    background: rgba(67, 97, 238, 0.15);
+    transform: translateX(-3px);
+}
+
+.back-link::before {
+    content: "←";
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .categories-container {
+        padding: 1rem;
+    }
+    
+    .categories-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .admin-table {
+        min-width: 800px;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+        padding: 1.2rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animation for File Upload */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.file-uploaded {
+    animation: pulse 0.5s ease;
+}
+</style>
+{% endblock %}

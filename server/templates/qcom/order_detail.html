@@ -1,0 +1,104 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}Order #{{ order[0] }} | BrijBasket{% endblock %}
+{% block body_class %}order-detail-page{% endblock %}
+{% block footer %}{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/order_detail.css">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="order-detail-page">
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="orders-topbar">
+        
+        <h2>Order #{{ order[0] }}</h2>
+    </div>
+
+    <!-- ================= ORDER SUMMARY ================= -->
+    <div class="order-summary-card">
+        <div class="row">
+            <span>Status</span>
+            <strong>{{ order[4] }}</strong>
+        </div>
+        <div class="row">
+            <span>Placed On</span>
+            <strong>{{ order[5] }}</strong>
+        </div>
+        <div class="row">
+            <span>Payment</span>
+            <strong>{{ order[2] }}</strong>
+        </div>
+        <div class="row">
+            <span>Payment ID</span>
+            <strong>{{ order[3] }}</strong>
+        </div>
+        <div class="row total">
+            <span>Total Amount</span>
+            <strong>₹{{ order[1] }}</strong>
+        </div>
+    </div>
+
+    <!-- ================= DELIVERY ADDRESS ================= -->
+   <div class="order-address-card">
+    <h3>Delivery Details</h3>
+
+    <p>
+        <strong>{{ order[6] }}</strong><br>
+
+        <span style="color:#16a34a; font-weight:600;">
+            📞 {{ order[7] }}
+        </span><br>
+
+        {% if order[8] and order[8] != order[7] %}
+        <span style="color:#64748b;">
+            ☎ Account: {{ order[8] }}
+        </span><br>
+        {% endif %}
+
+        {{ order[9] }}<br>
+        {{ order[10] }} - {{ order[11] }}
+    </p>
+</div>
+
+
+    <!-- ================= ORDER ITEMS ================= -->
+    <div class="order-items-card">
+    <h3>Items</h3>
+
+    {% for i in items %}
+
+        {% set img = i[1] 
+            and '/static/uploads/products/' ~ i[1] 
+            or '/static/qcom/no-image.webp' %}
+
+        <div class="order-item-row">
+
+            <img src="{{ img }}" class="order-item-image">
+
+            <div class="order-item-info">
+                <strong>{{ i[0] }}</strong>
+                <div class="order-item-meta">
+                    <span class="order-item-price">₹{{ i[3] }}</span>
+                    <span class="order-item-qty">× {{ i[2] }}</span>
+                </div>
+            </div>
+
+            <div class="order-item-total">
+                ₹{{ i[4] }}
+            </div>
+
+        </div>
+
+    {% endfor %}
+</div>
+
+</section>
+
+{% endblock %}

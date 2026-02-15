@@ -1,0 +1,232 @@
+/* ======================================================
+   CHECKOUT PAGE
+====================================================== */
+
+h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 14px 0 8px;
+    color: #0f172a;
+}
+
+/* ================= DELIVERY ADDRESS ================= */
+
+#address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.account-section {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    transition: border 0.2s ease, background 0.2s ease;
+}
+
+/* hide native radio spacing issues */
+.account-section input {
+    margin-right: 8px;
+    accent-color: #10b981;
+}
+
+.account-section strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.account-section:hover {
+    border-color: #10b981;
+}
+
+/* selected address */
+.account-section:has(input:checked) {
+    border-color: #10b981;
+    background: #ecfdf5;
+}
+
+/* manage address link */
+a[href*="addresses"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a73e8;
+
+    text-decoration: none;
+}
+
+a[href*="addresses"]::before {
+    content: "✏️";
+    font-size: 13px;
+}
+
+
+/* ================= BILL SUMMARY ================= */
+
+#bill-summary {
+    margin-top: 14px;
+}
+
+.bill-box {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.bill-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 10px 0;
+}
+
+.bill-grand {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ================= PLACE ORDER ================= */
+
+#checkout-form {
+    margin-top: 16px;
+}
+
+#checkout-form button {
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 12px;
+    border: none;
+    background: #10b981;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#checkout-form button:hover {
+    background: #059669;
+}
+
+/* ================= MOBILE POLISH ================= */
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 20px;
+    }
+}
+
+
+/* ================= PROCESSING OVERLAY ================= */
+
+#processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.75); /* dark glass */
+    backdrop-filter: blur(3px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.processing-box {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    max-width: 320px;
+}
+
+.processing-box h3 {
+    margin: 12px 0 6px;
+    font-size: 18px;
+}
+
+.processing-box p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Spinner */
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+
+/* ================= CHECKOUT PAGE OFFSET FIX ================= */
+.checkout-page .qcom-content {
+    padding-top: 12px;
+}
+
+
+/* ================= MOBILE FIXED PLACE ORDER ================= */
+
+@media (max-width: 768px) {
+
+    .checkout-action-bar {
+        position: sticky; 
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        padding: 12px;
+        background: #ffffff;
+
+        box-shadow: 0 -6px 16px rgba(0,0,0,0.12);
+        z-index: 1200;
+    }
+
+    /* Prevent content from hiding behind button */
+    body {
+        padding-bottom: 90px; /* height of bar + spacing */
+    }
+}
+
+.checkout-action-bar {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+
+/* Prevent checkout bar from interfering with Razorpay */
+body.android-app .checkout-action-bar {
+  position: static !important;
+  margin-bottom: 40px !important;
+}
+

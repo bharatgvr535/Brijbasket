@@ -1,0 +1,118 @@
+{% extends "qcom/base.html" %}
+
+{# 🔑 DISABLE LIVE TRACKER FOR THIS PAGE #}
+{% set disable_live_order_tracker = true %}
+{% set disable_bottom_nav = true %}
+
+{% set disable_mini_cart = true %}
+{% block title %}Order Successful | BrijBasket{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/order-success.css">
+{% endblock %}
+
+{% block content %}
+<div class="order-success-green">
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <svg class="success-checkmark" viewBox="0 0 52 52">
+        <path class="check-path" d="M14 27 L22 35 L38 19" fill="none"/>
+    </svg>
+
+    <h2>Order Placed</h2>
+    <p id="order-no" class="order-no"></p>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    /* ================= ORDER NUMBER ================= */
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("order-no").innerText =
+        "Order #" + params.get("order");
+
+    /* ================= REAL CONFETTI ================= */
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiCount = 180;
+    const confetti = [];
+
+    const colors = [
+        "#ffffff",
+        "#bbf7d0",
+        "#ecfeff",
+        "#fde68a",
+        "#a7f3d0"
+    ];
+
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    class Confetto {
+        constructor() {
+            this.x = random(0, canvas.width);
+            this.y = random(-canvas.height, 0);
+            this.w = random(6, 10);
+            this.h = random(10, 16);
+
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.rotation = random(0, 360);
+            this.rotationSpeed = random(-5, 5);
+
+            this.vx = random(-2, 2);
+            this.vy = random(3, 7);
+            this.gravity = 0.12;
+            this.opacity = 1;
+        }
+
+        update() {
+            this.vy += this.gravity;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.rotation += this.rotationSpeed;
+            this.opacity -= 0.003;
+        }
+
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation * Math.PI / 180);
+            ctx.globalAlpha = this.opacity;
+            ctx.fillStyle = this.color;
+            ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+            ctx.restore();
+        }
+    }
+
+    for (let i = 0; i < confettiCount; i++) {
+        confetti.push(new Confetto());
+    }
+
+    function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confetti.forEach(c => {
+            c.update();
+            c.draw();
+        });
+
+        if (confetti.some(c => c.opacity > 0)) {
+            requestAnimationFrame(animateConfetti);
+        }
+    }
+
+    animateConfetti();
+
+    /* ================= REDIRECT ================= */
+    setTimeout(() => {
+        window.location.href = "/qcom/products";
+    }, 5000);
+</script>
+{% endblock %}

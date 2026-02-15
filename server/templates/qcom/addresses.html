@@ -1,0 +1,242 @@
+{% extends "qcom/base.html" %}
+
+{% set disable_mini_cart = true %}
+{% block title %}Manage Addresses | BrijBasket{% endblock %}
+{% block body_class %}Addresses-page{% endblock %}
+{% set disable_live_order_tracker = true %}
+
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/addressess.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="address-page">
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="address-topbar">
+        <a href="/qcom/account" class="back-btn">←</a>
+        <h2>Manage Addresses</h2>
+    </div>
+
+    <!-- ================= ADD NEW ADDRESS BUTTON ================= -->
+    <div class="address-actions-top">
+        <button class="primary-btn" onclick="openAddAddress()">
+            + Add New Address
+        </button>
+    </div>
+
+    <!-- ================= ADD NEW ADDRESS FORM (HIDDEN) ================= -->
+    <div class="address-card add-address-card hidden" id="addAddressForm">
+        <h3>Add New Address</h3>
+
+        <form method="POST" action="/qcom/addresses/add" class="address-form">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="recipient_name" required>
+            </div>
+            
+            <div class="form-group">
+    <label>Mobile Number</label>
+    <input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+
+
+            <div class="form-group">
+                <label>House / Building</label>
+                <input type="text" name="house_details" required>
+            </div>
+
+            <div class="form-group">
+                <label>Area</label>
+                <select name="area_id" required>
+                    <option value="">Select Area</option>
+                    {% for a in areas %}
+                        <option value="{{ a[0] }}">{{ a[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pincode</label>
+                <select name="pincode" required>
+                    {% for p in pincodes %}
+                        <option value="{{ p[0] }}">{{ p[0] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="address-actions">
+                <button type="submit" class="primary-btn">Save</button>
+                <button type="button" class="secondary-btn" onclick="closeAddAddress()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= SAVED ADDRESSES ================= -->
+    <h3 class="section-title">Saved Addresses</h3>
+
+    {% if addresses %}
+        {% for a in addresses %}
+        <div class="address-card">
+
+    <!-- ================= VIEW MODE ================= -->
+    <div class="address-view">
+        <p><strong>{{ a[1] }}</strong></p>
+<p class="addr-mobile">📞 {{ a[6] }}</p>
+<p>{{ a[2] }}, {{ a[3] }}</p>
+<p>{{ a[4] }} - {{ a[5] }}</p>
+
+
+        <button type="button"
+        class="primary-btn"
+        onclick="selectAddressAndReturn('{{ a[0] }}')">
+    Deliver Here
+</button>
+
+
+        <div class="address-actions">
+            <button type="button"
+                    class="secondary-btn"
+                    onclick="enableEdit(this)">
+                Edit
+            </button>
+
+            <!-- DELETE FORM (VIEW MODE ONLY) -->
+            <form method="POST"
+                  action="/qcom/addresses/delete/{{ a[0] }}"
+                  onsubmit="return confirm('Delete this address?');">
+                <button type="submit" class="danger-btn">
+                    Delete
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= EDIT MODE ================= -->
+    <div class="address-edit hidden">
+
+        <!-- EDIT FORM -->
+        <form method="POST"
+              action="/qcom/addresses/edit/{{ a[0] }}"
+              class="address-form">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="recipient_name" value="{{ a[1] }}" required>
+            </div>
+
+           <div class="form-group">
+    <label>Mobile Number</label>
+    <input type="tel" name="mobile" value="{{ a[6] }}" pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+
+
+            <div class="form-group">
+                <label>House / Building</label>
+                <input type="text" name="house_details" value="{{ a[2] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Area</label>
+                <select name="area_id" required>
+                    {% for ar in areas %}
+                        <option value="{{ ar[0] }}"
+                                {% if ar[0] == a[7] %}selected{% endif %}>
+                            {{ ar[1] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" value="{{ a[4] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pincode</label>
+                <select name="pincode" required>
+                    {% for p in pincodes %}
+                        <option value="{{ p[0] }}"
+                                {% if p[0] == a[5] %}selected{% endif %}>
+                            {{ p[0] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="address-actions">
+                <button type="submit" class="primary-btn">
+                    Update
+                </button>
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="cancelEdit(this)">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+
+        {% endfor %}
+    {% else %}
+        <p class="muted-text">No addresses added yet.</p>
+    {% endif %}
+
+</section>
+
+
+<script>
+function openAddAddress() {
+    document.getElementById('addAddressForm').classList.remove('hidden');
+}
+
+function closeAddAddress() {
+    document.getElementById('addAddressForm').classList.add('hidden');
+}
+
+function enableEdit(btn) {
+    const card = btn.closest('.address-card');
+    card.querySelector('.address-view').classList.add('hidden');
+    card.querySelector('.address-edit').classList.remove('hidden');
+}
+
+function cancelEdit(btn) {
+    const card = btn.closest('.address-card');
+    card.querySelector('.address-edit').classList.add('hidden');
+    card.querySelector('.address-view').classList.remove('hidden');
+}
+</script>
+
+
+<script>
+function selectAddressAndReturn(addressId) {
+    localStorage.setItem("selected_address_id", addressId);
+
+    if (localStorage.getItem("return_to_checkout")) {
+        localStorage.removeItem("return_to_checkout");
+        window.location.href = "/qcom/checkout";
+    } else {
+        alert("Address selected");
+    }
+}
+</script>
+
+
+
+{% endblock %}

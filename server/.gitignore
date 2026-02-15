@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+
+# Environment secrets
+.env
+firebase_service_account.json
+
+# Logs
+*.log
+push_debug.log
+cleanup_py.log
+
+# Database
+*.sqlite3
+
+# OS
+.DS_Store

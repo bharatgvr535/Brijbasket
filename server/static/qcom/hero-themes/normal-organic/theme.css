@@ -1,0 +1,93 @@
+/* ================= NORMAL ORGANIC AESTHETIC THEME ================= */
+
+:root {
+    /* Brand – organic / premium */
+    --brand-primary: #6b8f71;     /* Sage green */
+    --brand-secondary: #d4a373;   /* Warm sand */
+    --brand-accent: #bc6c25;      /* Terracotta */
+
+    /* Body / sections */
+    --bg-body: linear-gradient(180deg, #fdfaf6, #f3efe9);
+    --bg-section: #ffffff;
+
+    /* Header / footer */
+    --header-bg: linear-gradient(135deg, #6b8f71, #52796f);
+    --header-glow: none;
+
+    --footer-bg: #1f2933;
+    --footer-text: #e5e7eb;
+
+    /* Nav */
+    --nav-bg: #ffffff;
+    --nav-active: #bc6c25;
+
+    /* ================= SEARCH (ORGANIC AESTHETIC) ================= */
+
+    --search-bg: linear-gradient(
+        135deg,
+        #fffaf3,
+        #f5ebe0
+    );
+
+    --search-text: #3a2e2a;
+    --search-placeholder: #8b7e74;
+
+    /* Soft warm depth */
+    --search-shadow: rgba(188, 108, 37, 0.25);
+    --search-border: rgba(0,0,0,0.05);
+
+    --search-focus-border: #bc6c25;
+    --search-focus-ring: rgba(188, 108, 37, 0.3);
+
+    /* ================= BIG SALE ================= */
+
+    --big-sale-bg: linear-gradient(135deg, #bc6c25, #dda15e);
+    --big-sale-text: #3a2e2a;
+
+    --big-sale-title-bg: linear-gradient(135deg, #bc6c25, #6b8f71);
+    --big-sale-date-bg: rgba(255,255,255,0.3);
+
+    --big-sale-btn-text: #3a2e2a;
+    --big-sale-btn-border: rgba(255,255,255,0.45);
+    --big-sale-btn-bg-hover: rgba(255,255,255,0.25);
+    --big-sale-btn-text-hover: #3a2e2a;
+--category-text-color: #151010;
+    --category-text-opacity: 0.95;
+
+    /* ================= HERO ================= */
+
+    --hero-bg: linear-gradient(
+        180deg,
+        #fefae0 0%,
+        #e9edc9 45%,
+        #ccd5ae 100%
+    );
+
+    --hero-text: #3a2e2a;
+    --hero-text-shadow: none;
+
+    --hero-title-color: #3a2e2a;
+    --hero-title-bg: none;
+    --hero-title-fill: #3a2e2a;
+
+    --hero-subtitle-color: rgba(58, 46, 42, 0.8);
+
+    --hero-overlay: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.4),
+        rgba(255,255,255,0.1)
+    );
+
+    /* ================= CTA ================= */
+
+    --cta-bg: rgba(255,255,255,0.55);
+    --cta-border: rgba(0,0,0,0.05);
+    --cta-backdrop: blur(8px);
+
+    --cta-title-color: #3a2e2a;
+    --cta-subtitle-color: rgba(58, 46, 42, 0.75);
+
+    --cta-btn-bg: #bc6c25;
+    --cta-btn-text: #ffffff;
+    --cta-btn-shadow-hover: 0 8px 24px rgba(188, 108, 37, 0.35);
+}

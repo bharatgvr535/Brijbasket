@@ -1,0 +1,1193 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Festivals | QuickCom Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/festivals.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="festivals-container">
+    <!-- Page Header -->
+    <div class="festivals-header">
+        <h2>Manage Festivals</h2>
+        <p class="festivals-subtitle">Manage seasonal festivals and hero banner themes</p>
+    </div>
+
+    <!-- Festivals Stats -->
+    <div class="festivals-stats">
+        <div class="stat-card total">
+            <span class="stat-value">{{ festivals|length }}</span>
+            <span class="stat-label">🎉 Total Festivals</span>
+        </div>
+        <div class="stat-card active">
+            <span class="stat-value">
+                {% set active_count = 0 %}
+                {% for f in festivals %}
+                    {% if f[3] == 'Y' %}
+                        {% set active_count = active_count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ active_count }}
+            </span>
+            <span class="stat-label">✅ Active Festivals</span>
+        </div>
+        <div class="stat-card inactive">
+            <span class="stat-value">
+                {% set inactive_count = 0 %}
+                {% for f in festivals %}
+                    {% if f[3] == 'N' %}
+                        {% set inactive_count = inactive_count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ inactive_count }}
+            </span>
+            <span class="stat-label">⏸️ Inactive Festivals</span>
+        </div>
+        <div class="stat-card themes">
+            <span class="stat-value">{{ hero_themes|length }}</span>
+            <span class="stat-label">🎨 Available Themes</span>
+        </div>
+    </div>
+
+    <!-- Add Festival Form -->
+    <div class="add-festival-form">
+        <div class="form-header">
+            <h3>Add New Festival Card</h3>
+        </div>
+        
+        <form method="POST" action="/admin/festivals/add" enctype="multipart/form-data" id="festivalForm">
+            <div class="form-row">
+                <!-- Festival Name -->
+                <div class="form-group">
+                    <label for="festivalName" class="required">Card Name</label>
+                    <input type="text"
+                           id="festivalName"
+                           name="name"
+                           placeholder="e.g., Diwali, Christmas, Eid"
+                           class="form-input"
+                           required>
+                </div>
+
+                <!-- Festival Image -->
+                <div class="form-group">
+                    <label for="festivalImage" class="required">Festival Image</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file"
+                               id="festivalImage"
+                               name="image"
+                               accept="image/*"
+                               required>
+                        <label for="festivalImage" class="file-upload-label">
+                            Choose Festival Image
+                        </label>
+                        <div id="fileName" class="file-name">No file chosen</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Preview -->
+            <div id="imagePreview" class="image-preview-section">
+                <h4>Festival Image Preview</h4>
+                <div class="preview-image">
+                    <img id="previewImage" alt="Festival preview">
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Add Festival
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Hero Theme Section -->
+    <div class="hero-theme-section">
+        <div class="theme-header">
+            <h3>Hero Banner Theme</h3>
+        </div>
+        
+        <p class="theme-subtitle">
+            Select a theme for the homepage hero banner. Festive themes will be automatically applied during active festivals.
+        </p>
+        
+        <form method="POST" action="/admin/hero-theme/update" id="themeForm">
+            <div class="theme-form-row">
+                <div class="theme-form-group">
+                    <label for="themeSelect">Select Theme</label>
+                    <select id="themeSelect" name="theme" class="theme-select" required>
+                        {% for t in hero_themes %}
+                            <option value="{{ t.key }}"
+                                {% if active_theme == t.key %}selected{% endif %}>
+                                {{ t.key | capitalize }}
+                                {% if not t.has_js %}
+                                    <span class="theme-badge css-only">CSS only</span>
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-theme">
+                    Apply Theme
+                </button>
+            </div>
+        </form>
+        
+        {% if active_theme %}
+        <div class="active-theme-indicator">
+            Currently active theme: <strong>{{ active_theme|capitalize }}</strong>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Divider -->
+    <hr class="divider">
+
+    <!-- Festivals Table -->
+    <div class="table-container">
+        <div class="table-header">
+            <div class="table-title">
+                Existing Festivals
+                <span class="festivals-count">{{ festivals|length }}</span>
+            </div>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% if festivals %}
+                {% for f in festivals %}
+                    <tr>
+                        <!-- ID -->
+                        <td class="id-cell">#{{ f[0] }}</td>
+
+                        <!-- Image -->
+                        <td class="image-cell">
+                            {% if f[2] %}
+                                <img src="/static/uploads/festivals/{{ f[2] }}"
+                                     class="festival-image"
+                                     alt="{{ f[1] }}"
+                                     onerror="this.style.display='none'; this.parentElement.innerHTML='🖼️';">
+                            {% else %}
+                                <div style="width: 80px; height: 60px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 8px; color: #999;">
+                                    🖼️
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <!-- Name -->
+                        <td>
+                            <div class="festival-name">{{ f[1] }}</div>
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            <span class="status {{ 'active' if f[3] == 'Y' else 'inactive' }}">
+                                {{ 'Active' if f[3] == 'Y' else 'Inactive' }}
+                            </span>
+                        </td>
+
+                        <!-- Action -->
+                        <td>
+                            <form method="POST"
+                                  action="/admin/festivals/update/{{ f[0] }}"
+                                  class="inline-form">
+                                <input type="hidden"
+                                       name="name"
+                                       value="{{ f[1] }}">
+
+                                <select name="is_active" class="inline-select">
+                                    <option value="Y" {% if f[3] == 'Y' %}selected{% endif %}>
+                                        Active
+                                    </option>
+                                    <option value="N" {% if f[3] == 'N' %}selected{% endif %}>
+                                        Inactive
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn-secondary">
+                                    Update Status
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🎉</div>
+                            <h3>No Festivals Found</h3>
+                            <p>Start by adding your first festival using the form above.</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Back Link -->
+    <a href="/admin/dashboard" class="back-link">
+        Back to Dashboard
+    </a>
+</div>
+
+<!-- JavaScript for File Upload Preview -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const imageInput = document.getElementById('festivalImage');
+    const fileName = document.getElementById('fileName');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImage = document.getElementById('previewImage');
+    const festivalForm = document.getElementById('festivalForm');
+    const themeSelect = document.getElementById('themeSelect');
+    const themeForm = document.getElementById('themeForm');
+
+    // File upload preview
+    if (imageInput) {
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            
+            if (file) {
+                // Show file name
+                fileName.textContent = file.name;
+                
+                // Show preview for image files
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewImage.src = '';
+                    previewImage.alt = 'Please upload image file only';
+                    imagePreview.style.display = 'block';
+                }
+                
+                // Add animation
+                fileName.classList.add('file-uploaded');
+                setTimeout(() => fileName.classList.remove('file-uploaded'), 500);
+            } else {
+                fileName.textContent = 'No file chosen';
+                imagePreview.style.display = 'none';
+            }
+        });
+    }
+
+    // Form submission validation
+    if (festivalForm) {
+        festivalForm.addEventListener('submit', function(e) {
+            const nameInput = document.getElementById('festivalName');
+            const fileInput = document.getElementById('festivalImage');
+            
+            if (!nameInput.value.trim()) {
+                e.preventDefault();
+                alert('Please enter a festival name.');
+                nameInput.focus();
+                return;
+            }
+            
+            if (!fileInput.files.length) {
+                e.preventDefault();
+                alert('Please select an image file.');
+                fileInput.focus();
+                return;
+            }
+        });
+    }
+
+    // Theme select styling
+    if (themeSelect) {
+        themeSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const isCSSOnly = selectedOption.textContent.includes('CSS only');
+            
+            if (isCSSOnly) {
+                this.style.borderColor = '#4cc9f0';
+                this.style.boxShadow = '0 0 0 3px rgba(76, 201, 240, 0.1)';
+            } else {
+                this.style.borderColor = '#4361ee';
+                this.style.boxShadow = '0 0 0 3px rgba(67, 97, 238, 0.1)';
+            }
+        });
+        
+        // Set initial style
+        const initialOption = themeSelect.options[themeSelect.selectedIndex];
+        const initialIsCSSOnly = initialOption.textContent.includes('CSS only');
+        if (initialIsCSSOnly) {
+            themeSelect.style.borderColor = '#4cc9f0';
+            themeSelect.style.boxShadow = '0 0 0 3px rgba(76, 201, 240, 0.1)';
+        }
+    }
+
+    // Theme form submission feedback
+    if (themeForm) {
+        themeForm.addEventListener('submit', function() {
+            const submitBtn = this.querySelector('.btn-theme');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '✨ Applying...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    }
+});
+</script>
+
+{% endblock %}
+
+{% block head %}
+<style>
+/* Festivals Management Styles - QuickCom Admin */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --dark-color: #1a1b41;
+    --light-color: #f8f9fa;
+    --gray-color: #6c757d;
+    --light-gray: #e9ecef;
+    --border-radius: 16px;
+    --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+    --festival-gradient: linear-gradient(135deg, #FF6B6B, #FFD166, #06D6A0, #118AB2);
+}
+
+/* Festivals Container */
+.festivals-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* Page Header */
+.festivals-header {
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.festivals-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    background: var(--festival-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% 300%;
+    animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.festivals-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-color);
+    font-size: 1rem;
+}
+
+.festivals-subtitle::before {
+    content: "🎉";
+    font-size: 1.2rem;
+}
+
+/* Stats Cards */
+.festivals-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid #FF6B6B;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.total {
+    border-left-color: #FF6B6B;
+}
+
+.stat-card.active {
+    border-left-color: #06D6A0;
+}
+
+.stat-card.inactive {
+    border-left-color: var(--gray-color);
+}
+
+.stat-card.themes {
+    border-left-color: #118AB2;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Add Festival Form */
+.add-festival-form {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(255, 107, 107, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-festival-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--festival-gradient);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-header h3::before {
+    content: "➕";
+    font-size: 1.5rem;
+}
+
+/* Form Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group label.required::after {
+    content: "*";
+    color: var(--danger-color);
+    font-size: 1.2rem;
+}
+
+/* Form Inputs */
+.form-input {
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--dark-color);
+    transition: var(--transition);
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.form-input::placeholder {
+    color: #a0aec0;
+}
+
+/* File Upload */
+.file-upload-wrapper {
+    position: relative;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.5rem;
+    background: linear-gradient(135deg, #fff5f5, #fff);
+    border: 2px dashed #FF6B6B;
+    border-radius: 10px;
+    color: var(--dark-color);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.file-upload-label:hover {
+    background: linear-gradient(135deg, #ffe5e5, #fff5f5);
+    border-color: #FF5252;
+}
+
+.file-upload-label::before {
+    content: "🖼️";
+    font-size: 1.2rem;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.file-name {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--gray-color);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-name::before {
+    content: "📄";
+}
+
+/* Image Preview */
+.image-preview-section {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fff5f5, #fff);
+    border-radius: 10px;
+    border: 2px dashed #FF6B6B;
+    text-align: center;
+    display: none;
+}
+
+.image-preview-section h4 {
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+    font-size: 1rem;
+}
+
+.preview-image {
+    max-width: 200px;
+    max-height: 150px;
+    margin: 0 auto;
+    background: white;
+    padding: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.preview-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FF6B6B, #FFD166);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+    background: linear-gradient(135deg, #FF5252, #FFC107);
+}
+
+.btn-primary::before {
+    content: "🎉";
+}
+
+/* Hero Theme Section */
+.hero-theme-section {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(67, 97, 238, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-theme-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #4361ee, #9c27b0);
+}
+
+.theme-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.theme-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-header h3::before {
+    content: "🎨";
+    font-size: 1.5rem;
+}
+
+.theme-subtitle {
+    color: var(--gray-color);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Theme Form */
+.theme-form-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .theme-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.theme-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.theme-form-group label {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 0.95rem;
+}
+
+/* Theme Select */
+.theme-select {
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--dark-color);
+    background: white;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+    padding-right: 2.5rem;
+}
+
+.theme-select:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.theme-select option {
+    padding: 0.5rem;
+    font-weight: 500;
+}
+
+.btn-theme {
+    background: linear-gradient(135deg, #4361ee, #9c27b0);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-theme:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+    background: linear-gradient(135deg, #3a0ca3, #7b1fa2);
+}
+
+.btn-theme::before {
+    content: "✨";
+}
+
+/* Theme Badge */
+.theme-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+.theme-badge.css-only {
+    background: rgba(76, 201, 240, 0.15);
+    color: #0077b6;
+    border: 1px solid rgba(76, 201, 240, 0.3);
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 107, 107, 0.3), 
+        transparent);
+    margin: 3rem 0;
+    border: none;
+}
+
+/* Festivals Table */
+.table-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.table-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #fff5f5, #fff);
+}
+
+.table-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-title::before {
+    content: "📋";
+}
+
+.festivals-count {
+    background: linear-gradient(135deg, #FF6B6B, #FFD166);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Table Styles */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.admin-table thead {
+    background: linear-gradient(135deg, #FF6B6B, #FFD166);
+    color: white;
+}
+
+.admin-table th {
+    padding: 1.2rem 1rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.admin-table th::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.admin-table th:last-child::after {
+    display: none;
+}
+
+.admin-table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(255, 107, 107, 0.03);
+    transform: translateX(5px);
+}
+
+.admin-table td {
+    padding: 1.2rem 1rem;
+    color: var(--dark-color);
+    vertical-align: middle;
+}
+
+/* ID Cell */
+.id-cell {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #FF6B6B;
+}
+
+/* Image Cell */
+.image-cell {
+    text-align: center;
+}
+
+.festival-image {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.admin-table tbody tr:hover .festival-image {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Festival Name */
+.festival-name {
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 1.1rem;
+}
+
+/* Status Badges */
+.status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 90px;
+    text-align: center;
+}
+
+.status.active {
+    background: rgba(6, 214, 160, 0.15);
+    color: #1b4332;
+    border: 1px solid rgba(6, 214, 160, 0.3);
+}
+
+.status.inactive {
+    background: rgba(108, 117, 125, 0.15);
+    color: var(--gray-color);
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+/* Update Form */
+.inline-form {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.inline-select {
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--light-gray);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--dark-color);
+    background: white;
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 120px;
+}
+
+.inline-select:focus {
+    outline: none;
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.btn-secondary {
+    background: white;
+    color: #FF6B6B;
+    border: 2px solid #FF6B6B;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background: #FF6B6B;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn-secondary::before {
+    content: "🔄";
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-color);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    background: rgba(67, 97, 238, 0.08);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    background: rgba(67, 97, 238, 0.15);
+    transform: translateX(-3px);
+}
+
+.back-link::before {
+    content: "←";
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .festivals-container {
+        padding: 1rem;
+    }
+    
+    .festivals-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .admin-table {
+        min-width: 800px;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .inline-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    
+    .inline-select, .btn-secondary {
+        width: 100%;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-theme {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .festivals-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+        padding: 1.2rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animation for File Upload */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.file-uploaded {
+    animation: pulse 0.5s ease;
+}
+
+/* Active Theme Indicator */
+.active-theme-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(6, 214, 160, 0.1);
+    color: #1b4332;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.active-theme-indicator::before {
+    content: "✅";
+}
+
+
+</style>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Admin Dashboard | QuickCom{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin css/admin-dashboard.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <div class="welcome-header">
+        <h2>Welcome back, {{ admin_name }}! 👋</h2>
+        <p class="welcome-subtitle">Here's what's happening with your store today</p>
+    </div>
+
+    <!-- Quick Stats (Optional - you can add these later) -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <span class="stat-number">0</span>
+            <span class="stat-label">New Orders</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Products</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Active Festivals</span>
+        </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+        <!-- Categories Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-categories">
+                    📁
+                </div>
+                <h3 class="card-title">Categories</h3>
+            </div>
+            <p class="card-description">
+                Organize your main product categories. Add, edit, or remove categories to structure your store.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/categories" class="admin-btn">
+                    Manage Categories
+                </a>
+            </div>
+        </div>
+
+        <!-- Subcategories Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-subcategories">
+                    📂
+                </div>
+                <h3 class="card-title">Subcategories</h3>
+            </div>
+            <p class="card-description">
+                Create nested categories for better product organization and improved customer navigation.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/subcategories" class="admin-btn">
+                    Manage Subcategories
+                </a>
+            </div>
+        </div>
+
+        <!-- Festivals Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-festivals">
+                    🎉
+                </div>
+                <h3 class="card-title">Festivals</h3>
+            </div>
+            <p class="card-description">
+                Set up seasonal and festival collections to boost sales during special occasions.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/festivals" class="admin-btn">
+                    Manage Festivals
+                </a>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-products">
+                    📦
+                </div>
+                <h3 class="card-title">Products</h3>
+            </div>
+            <p class="card-description">
+                Manage your entire product catalog. Add new items, update prices, or modify product details.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/products" class="admin-btn">
+                    Manage Products
+                </a>
+            </div>
+        </div>
+
+<!-- Inventory Card -->
+<div class="dashboard-card">
+    <div class="dashboard-card-header">
+        <div class="card-icon icon-inventory">
+            🧾
+        </div>
+        <h3 class="card-title">Inventory</h3>
+    </div>
+    <p class="card-description">
+        Scan barcodes to receive stock, adjust inventory, and manage warehouse quantities.
+    </p>
+    <div class="card-actions">
+        <a href="/admin/inventory" class="admin-btn">
+            Open Inventory Scanner
+        </a>
+    </div>
+</div>
+
+
+
+<!-- Keeper Packing Card -->
+<div class="dashboard-card">
+    <div class="dashboard-card-header">
+        <div class="card-icon icon-inventory">
+            📦
+        </div>
+        <h3 class="card-title">Packing / Dispatch</h3>
+    </div>
+    <p class="card-description">
+        Scan products and mark them as packed to reduce physical stock.
+    </p>
+    <div class="card-actions">
+        <a href="/keeper/inventory" class="admin-btn">
+            Open Packing Scanner
+        </a>
+    </div>
+</div>
+
+
+
+        <!-- Orders Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-orders">
+                    📋
+                </div>
+                <h3 class="card-title">Orders</h3>
+            </div>
+            <p class="card-description">
+                View and manage customer orders, update order status, and handle order processing.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/qcom/orders" class="admin-btn">
+                    Manage Orders
+                </a>
+            </div>
+        </div>
+
+        <!-- Logout Card -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="card-icon icon-logout">
+                    👋
+                </div>
+                <h3 class="card-title">Session</h3>
+            </div>
+            <p class="card-description">
+                End your current admin session securely. Make sure to save any pending changes before logging out.
+            </p>
+            <div class="card-actions">
+                <a href="/admin/logout" class="admin-btn btn-logout">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+

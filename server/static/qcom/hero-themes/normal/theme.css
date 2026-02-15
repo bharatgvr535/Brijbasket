@@ -1,0 +1,125 @@
+/* ================= NORMAL DAY THEME (TOKENS ONLY) ================= */
+
+:root {
+    /* Brand */
+    --brand-primary: #22c55e;
+    --brand-secondary: #0ea5e9;
+    --brand-accent: #f97316;
+
+    /* Body / sections */
+    --bg-body: linear-gradient(180deg, #f8fafc, #eef2f7);
+    --bg-section: #ffffff;
+
+    /* Header / footer */
+    --header-bg: linear-gradient(135deg, #22c55e, #16a34a);
+    --header-glow: none;
+
+    --footer-bg: #0f172a;
+    --footer-text: #e5e7eb;
+
+    /* Nav */
+    --nav-bg: #ffffff;
+    --nav-active: #22c55e;
+
+     /* Search background with subtle gradient */
+    --search-bg: linear-gradient(
+        135deg,
+        #b0dba7,
+        #abe1a9
+    );
+
+    --search-text: #2a130f;
+    --search-placeholder: #64748b;
+
+    /* Stronger, cleaner shadow like Republic */
+    --search-shadow: rgba(199, 67, 37, 0.18);
+
+    /* Optional (if you use border elsewhere) */
+    --search-border: rgba(0,0,0,0.04);
+
+    /* Focus accents */
+    --search-focus-border: #22c55e;
+    --search-focus-ring: rgba(34, 197, 94, 0.25);
+
+    /* Big Sale */
+    --big-sale-bg: linear-gradient(135deg, #22c55e, #0ea5e9);
+    --big-sale-text: #ffffff;
+    --big-sale-title-bg: linear-gradient(135deg, #16a34a, #0284c7);
+    --big-sale-date-bg: rgba(255,255,255,0.2);
+
+    --big-sale-btn-text: #ffffff;
+    --big-sale-btn-border: rgba(255,255,255,0.4);
+    --big-sale-btn-bg-hover: rgba(255,255,255,0.15);
+    --big-sale-btn-text-hover: #ffffff;
+
+     --category-text-color: #151010;
+    --category-text-opacity: 0.95;
+    
+
+    /* ================= HERO TOKENS ================= */
+
+    --hero-bg: linear-gradient(
+        180deg,
+        #16a34a 0%,
+        #22c55e 40%,
+        #86efac 100%
+    );
+
+    --hero-text: #ffffff;
+    --hero-text-shadow: none;
+
+    --hero-title-color: #ffffff;
+    --hero-title-bg: none;
+    --hero-title-fill: #ffffff;
+
+    --hero-subtitle-color: rgba(255,255,255,0.9);
+
+    --hero-overlay: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.05),
+        rgba(0,0,0,0.05)
+    );
+
+    /* ================= CTA TOKENS ================= */
+
+    --cta-bg: rgba(255,255,255,0.15);
+    --cta-border: rgba(255,255,255,0.25);
+    --cta-backdrop: blur(4px);
+
+    --cta-title-color: #ffffff;
+    --cta-subtitle-color: rgba(255,255,255,0.85);
+
+    --cta-btn-bg: #ffffff;
+    --cta-btn-text: #16a34a;
+    --cta-btn-shadow-hover: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+/* ================= SEARCH BASE (STRUCTURE ONLY) ================= */
+
+/* Main search input container */
+.search-box,
+.search-input,
+.search-wrapper input {
+    background: var(--search-bg, #ffffff);
+    color: var(--search-text, #0f172a);
+    border: 1px solid var(--search-border, #e5e7eb);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--search-shadow, rgba(0,0,0,0.1));
+}
+
+/* Placeholder */
+.search-box::placeholder,
+.search-input::placeholder,
+.search-wrapper input::placeholder {
+    color: var(--search-placeholder, #64748b);
+}
+
+/* Focus state */
+.search-box:focus,
+.search-input:focus,
+.search-wrapper input:focus {
+    outline: none;
+    border-color: var(--search-focus-border, var(--brand-primary, #22c55e));
+    box-shadow: 0 0 0 2px var(--search-focus-ring, rgba(34,197,94,0.2));
+}

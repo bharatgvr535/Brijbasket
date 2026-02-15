@@ -1,0 +1,561 @@
+/* ================= INDIAN TRICOLOR THEME ================= */
+:root {
+    --flag-saffron: #FF9933;    /* Top band */
+    --flag-white: #FFFFFF;      /* Middle band */
+    --flag-green: #138808;      /* Bottom band */
+    --flag-blue: #000080;       /* Ashoka Chakra blue */
+    --flag-gold: #FFD700;       /* Chakra gold details */
+
+    --bg-body:
+        radial-gradient(circle at 20% 10%, rgba(213, 233, 243, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(192, 225, 236, 0.45), transparent 50%),
+        linear-gradient(180deg, #fffdf7, #cbe7ec);
+
+    --bg-section: rgba(255,255,255,0.9);
+
+    --header-bg: linear-gradient(135deg, #251d28, #620d52);
+    --header-glow: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(70, 106, 165, 0.25) 50%,
+        transparent 60%
+    );
+
+    --footer-bg: #451a03;
+    --footer-text: #ffedd5;
+
+    --nav-bg: #fff7ed;
+    --nav-active: #f97316;
+
+
+    --search-bg: linear-gradient(
+        135deg,
+        #fff7ed,
+        #fed7aa
+    );
+
+    --search-text: #7c2d12;
+    --search-placeholder: #9a3412;
+    --search-shadow: rgba(249,115,22,0.45);
+}
+
+/* ================= HERO BANNER ================= */
+.hero-banner {
+    position: relative;
+    min-height: 60vh;
+    margin-top: -95px;
+    padding: 20px 16px 28px;
+    background: linear-gradient(
+        180deg,
+        var(--flag-saffron) 0%,
+        var(--flag-saffron) 33%,
+        var(--flag-white) 33%,
+        var(--flag-white) 66%,
+        var(--flag-green) 66%,
+        var(--flag-green) 100%
+    );
+    color: #000080;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    overflow: hidden;
+    animation: flagColors 20s ease-in-out infinite alternate;
+}
+
+@keyframes flagColors {
+    0%, 100% {
+        background: linear-gradient(180deg,
+            var(--flag-saffron) 0%,
+            var(--flag-saffron) 33%,
+            var(--flag-white) 33%,
+            var(--flag-white) 66%,
+            var(--flag-green) 66%,
+            var(--flag-green) 100%
+        );
+    }
+    50% {
+        background: linear-gradient(180deg,
+            #FF8C00 0%,        /* Brighter saffron */
+            #FF8C00 33%,
+            #FFFFFF 33%,
+            #FFFFFF 66%,
+            #228B22 66%,       /* Brighter green */
+            #228B22 100%
+        );
+    }
+}
+
+/* Flowing flag background */
+.flag-background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        var(--flag-saffron) 0%,
+        var(--flag-saffron) 33.33%,
+        var(--flag-white) 33.33%,
+        var(--flag-white) 66.66%,
+        var(--flag-green) 66.66%,
+        var(--flag-green) 100%
+    );
+    opacity: 0.7;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cpath d='M0,300 C150,350 300,250 450,300 C600,350 750,250 900,300 C1050,350 1200,250 1200,300 L1200,600 L0,600 Z' fill='black'/%3E%3C/svg%3E");
+    mask-size: 1200px 600px;
+    mask-repeat: repeat-x;
+    animation: flagWave 30s linear infinite;
+    transform: rotate(180deg);
+}
+
+@keyframes flagWave {
+    0% {
+        mask-position: 0 0;
+        transform: rotate(180deg) translateY(0);
+    }
+    50% {
+        transform: rotate(180deg) translateY(10px);
+    }
+    100% {
+        mask-position: 1200px 0;
+        transform: rotate(180deg) translateY(0);
+    }
+}
+
+/* Ashoka Chakra in the center */
+.ashoka-chakra {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    z-index: 1;
+    opacity: 0.9;
+    animation: chakraRotate 40s linear infinite;
+}
+
+.chakra-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--flag-blue);
+    border-radius: 50%;
+    background: var(--flag-white);
+}
+
+.chakra-spokes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: spokesRotate 120s linear infinite reverse;
+}
+
+.spoke {
+    position: absolute;
+    width: 3px;
+    height: 50%;
+    background: var(--flag-blue);
+    left: 50%;
+    top: 0;
+    transform-origin: 50% 100%;
+}
+
+.spoke:nth-child(1) { transform: rotate(0deg); }
+.spoke:nth-child(2) { transform: rotate(15deg); }
+.spoke:nth-child(3) { transform: rotate(30deg); }
+.spoke:nth-child(4) { transform: rotate(45deg); }
+.spoke:nth-child(5) { transform: rotate(60deg); }
+.spoke:nth-child(6) { transform: rotate(75deg); }
+.spoke:nth-child(7) { transform: rotate(90deg); }
+.spoke:nth-child(8) { transform: rotate(105deg); }
+.spoke:nth-child(9) { transform: rotate(120deg); }
+.spoke:nth-child(10) { transform: rotate(135deg); }
+.spoke:nth-child(11) { transform: rotate(150deg); }
+.spoke:nth-child(12) { transform: rotate(165deg); }
+.spoke:nth-child(13) { transform: rotate(180deg); }
+.spoke:nth-child(14) { transform: rotate(195deg); }
+.spoke:nth-child(15) { transform: rotate(210deg); }
+.spoke:nth-child(16) { transform: rotate(225deg); }
+.spoke:nth-child(17) { transform: rotate(240deg); }
+.spoke:nth-child(18) { transform: rotate(255deg); }
+.spoke:nth-child(19) { transform: rotate(270deg); }
+.spoke:nth-child(20) { transform: rotate(285deg); }
+.spoke:nth-child(21) { transform: rotate(300deg); }
+.spoke:nth-child(22) { transform: rotate(315deg); }
+.spoke:nth-child(23) { transform: rotate(330deg); }
+.spoke:nth-child(24) { transform: rotate(345deg); }
+
+@keyframes chakraRotate {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes spokesRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Flying flags */
+.flying-flag {
+    position: absolute;
+    width: 60px;
+    height: 40px;
+    z-index: 2;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+    animation: flagFly 25s linear infinite;
+}
+
+.flag-stripes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.flag-stripe {
+    position: absolute;
+    width: 100%;
+    height: 33.33%;
+}
+
+.stripe-saffron { 
+    top: 0; 
+    background: var(--flag-saffron); 
+}
+.stripe-white { 
+    top: 33.33%; 
+    background: var(--flag-white); 
+}
+.stripe-green { 
+    top: 66.66%; 
+    background: var(--flag-green); 
+}
+
+.flag-pole {
+    position: absolute;
+    width: 3px;
+    height: 60px;
+    background: #8B4513;
+    left: -3px;
+    top: 0;
+}
+
+.mini-chakra {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--flag-blue);
+    border-radius: 50%;
+    background: var(--flag-white);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+@keyframes flagFly {
+    0% {
+        transform: translateX(-100px) translateY(100vh) rotate(-10deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(100vw) translateY(-100px) rotate(10deg);
+        opacity: 0;
+    }
+}
+
+/* Sparkling particles (like celebratory glitter) */
+.india-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--flag-gold);
+    border-radius: 50%;
+    z-index: 1;
+    animation: sparkleTwinkle 2s infinite;
+    filter: drop-shadow(0 0 4px var(--flag-gold));
+}
+
+@keyframes sparkleTwinkle {
+    0%, 100% { 
+        opacity: 0.3; 
+        transform: scale(0.8); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2); 
+    }
+}
+
+/* National emblem inspired element */
+.national-emblem {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    z-index: 1;
+    opacity: 0.7;
+    animation: emblemFloat 6s ease-in-out infinite;
+}
+
+@keyframes emblemFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Hero content with patriotic styling */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background: linear-gradient(90deg, 
+        var(--flag-saffron),
+        var(--flag-white),
+        var(--flag-green)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% 100%;
+    animation: patrioticText 8s ease infinite;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+@keyframes patrioticText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    margin: 6px 0 18px;
+    margin-top: 0;
+    margin-bottom: 0px;
+    color: var(--flag-blue);
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    animation: subtitlePulse 4s infinite alternate;
+}
+
+@keyframes subtitlePulse {
+    0% { opacity: 0.8; transform: translateY(0); }
+    100% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Patriotic CTA */
+.patriotic-cta {
+    margin-top: 16px;
+    background: linear-gradient(135deg, 
+        rgba(255, 153, 51, 0.9),
+        rgba(255, 255, 255, 0.9),
+        rgba(19, 136, 8, 0.9)
+    );
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 30px rgba(0, 0, 128, 0.3);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--flag-blue);
+    animation: ctaWave 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.patriotic-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent
+    );
+    animation: ctaShine 3s infinite;
+}
+
+@keyframes ctaShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes ctaWave {
+    0%, 100% { 
+        transform: translateY(0) scale(1);
+        box-shadow: 0 8px 30px rgba(0, 0, 128, 0.3);
+    }
+    50% { 
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(0, 0, 128, 0.4);
+    }
+}
+
+.patriotic-cta strong {
+    display: block;
+    font-size: 14px;
+    color: var(--flag-blue);
+    position: relative;
+    z-index: 2;
+    font-weight: 800;
+}
+
+.patriotic-cta span {
+    font-size: 12px;
+    color: #000;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.patriotic-cta button {
+    background: linear-gradient(135deg, var(--flag-blue), #1E40AF);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 128, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.patriotic-cta button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.patriotic-cta button:hover::before {
+    left: 100%;
+}
+
+.patriotic-cta button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 128, 0.6);
+}
+
+/* Flag pole with fluttering flag */
+.flag-pole-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2;
+    animation: poleSway 10s ease-in-out infinite;
+}
+
+@keyframes poleSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+}
+
+.main-flag-pole {
+    width: 4px;
+    height: 120px;
+    background: linear-gradient(to bottom, #8B4513, #A0522D);
+    position: relative;
+}
+
+.main-flag {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 90px;
+    height: 60px;
+    background: linear-gradient(90deg,
+        var(--flag-saffron) 0%,
+        var(--flag-saffron) 33.33%,
+        var(--flag-white) 33.33%,
+        var(--flag-white) 66.66%,
+        var(--flag-green) 66.66%,
+        var(--flag-green) 100%
+    );
+    border-radius: 0 4px 4px 0;
+    animation: flagFlutter 3s ease-in-out infinite;
+}
+
+@keyframes flagFlutter {
+    0%, 100% { 
+        transform: translateX(0) skewY(0deg);
+        clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+    }
+    50% { 
+        transform: translateX(5px) skewY(5deg);
+        clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+    }
+}
+
+/* Celebration lights */
+.celebration-light {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    z-index: 1;
+    animation: lightFloat 8s linear infinite;
+    filter: blur(1px);
+}
+
+@keyframes lightFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Patriotic text glow */
+.patriotic-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, 
+        transparent 30%,
+        rgba(255, 153, 51, 0.1) 50%,
+        transparent 70%
+    );
+    z-index: 1;
+    animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { opacity: 0.3; transform: scale(1); }
+    100% { opacity: 0.6; transform: scale(1.1); }
+}

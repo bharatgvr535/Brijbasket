@@ -1,0 +1,778 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Orders | QuickCom Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/orders.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="orders-container">
+    <!-- Page Header -->
+    <div class="orders-header">
+        <h2>QCOM Orders Management</h2>
+        <p class="orders-subtitle">Monitor and manage all customer orders in real-time</p>
+    </div>
+
+    <!-- Orders Stats -->
+    <div class="orders-stats">
+        <div class="stat-card">
+            <span class="stat-value">{{ orders|length }}</span>
+            <span class="stat-label">📦 Total Orders</span>
+        </div>
+        <div class="stat-card pending">
+            <span class="stat-value">{{ orders|selectattr('5', 'equalto', 'PENDING')|list|length }}</span>
+            <span class="stat-label">⏳ Pending</span>
+        </div>
+        <div class="stat-card processing">
+            <span class="stat-value">{{ orders|selectattr('5', 'equalto', 'PROCESSING')|list|length }}</span>
+            <span class="stat-label">🔄 Processing</span>
+        </div>
+        <div class="stat-card completed">
+            <span class="stat-value">{{ orders|selectattr('5', 'equalto', 'COMPLETED')|list|length }}</span>
+            <span class="stat-label">✅ Completed</span>
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+        <!-- Table Header with Filters -->
+        <div class="table-header">
+            <div class="table-title">Order List</div>
+            <div class="table-filters">
+                <select class="filter-select" id="status-filter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <select class="filter-select" id="payment-filter">
+                    <option value="">All Payments</option>
+                    <option value="paid">Paid</option>
+                    <option value="pending">Payment Pending</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order No</th>
+                    <th>Store ID</th>
+                    <th>Customer Email</th>
+                    <th>Total Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for o in orders %}
+                <tr data-status="{{ o[5] | lower }}" data-payment="{{ o[4] | lower }}">
+                    <td>
+                        <span class="order-number">QC{{ "%06d"|format(o[0]) }}</span>
+                    </td>
+                    <td>{{ o[1] }}</td>
+                    <td>
+                        <a href="mailto:{{ o[2] or '#' }}" class="customer-email">
+                            {{ o[2] or "-" }}
+                        </a>
+                    </td>
+                    <td class="amount">₹{{ "%.2f"|format(o[3]) }}</td>
+                    <td>
+                        <span class="payment-badge payment-{{ o[4] | lower }}">
+                            {{ o[4] }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status status-{{ o[5] | lower }}">
+                            {{ o[5] }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="order-date">
+                            <span class="date-day">{{ o[6].split(' ')[0] }}</span>
+                            <span class="date-time">{{ o[6].split(' ')[1] if o[6] and ' ' in o[6] else '' }}</span>
+                        </div>
+                    </td>
+                    <td class="action-cell">
+                        <a href="/admin/qcom/orders/{{ o[0] }}"
+                           class="btn-secondary"
+                           title="View Order Details">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <h3>No Orders Found</h3>
+                            <p>There are no orders to display at the moment.</p>
+                            <a href="/admin/dashboard" class="btn-primary">
+                                ← Back to Dashboard
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <hr style="margin:40px 0;">
+
+<h2>💳 Payment Attempts (Ops & Support)</h2>
+<p style="color:#64748b;">
+    Shows all Razorpay payment attempts including abandoned and expired checkouts.
+</p>
+
+<div class="table-container">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Attempt ID</th>
+                <th>User Name</th>
+                <th>Mobile</th>
+                <th>Store ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Razorpay Order</th>
+                <th>Razorpay Payment</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in payment_attempts %}
+<tr>
+    <td>
+        <code style="font-size:12px;">{{ p[0] }}</code>
+    </td>
+
+    <!-- USER NAME -->
+    <td>
+        <strong>{{ p[1] or 'Unknown' }}</strong>
+    </td>
+
+    <!-- MOBILE -->
+    <td>
+        {{ p[2] or '-' }}
+    </td>
+
+    <!-- STORE -->
+    <td>{{ p[3] }}</td>
+
+    <!-- AMOUNT -->
+    <td class="amount">₹{{ "%.2f"|format(p[4]) }}</td>
+
+    <!-- STATUS -->
+    <td>
+        <span class="status status-{{ p[5] | lower }}">
+            {{ p[5] }}
+        </span>
+    </td>
+
+    <!-- RAZORPAY ORDER -->
+    <td>
+        {{ p[6] or "-" }}
+    </td>
+
+    <!-- RAZORPAY PAYMENT -->
+    <td>
+        {{ p[7] or "-" }}
+    </td>
+
+    <!-- CREATED -->
+    <td>{{ p[8] }}</td>
+
+    <!-- UPDATED -->
+    <td>{{ p[9] or "-" }}</td>
+</tr>
+{% else %}
+    <tr>
+                <td colspan="9" style="text-align:center;color:#64748b;">
+                    No payment attempts found
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pay_total_pages > 1 %}
+<div class="pagination" style="margin-top:20px; text-align:center;">
+
+    {% if pay_page > 1 %}
+        <a class="btn-secondary"
+           href="?pay_page={{ pay_page - 1 }}">
+            ← Previous
+        </a>
+    {% endif %}
+
+    <span style="margin:0 12px; font-weight:600;">
+        Page {{ pay_page }} of {{ pay_total_pages }}
+    </span>
+
+    {% if pay_page < pay_total_pages %}
+        <a class="btn-secondary"
+           href="?pay_page={{ pay_page + 1 }}">
+            Next →
+        </a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+
+
+    <!-- Back Link -->
+    <a href="/admin/dashboard" class="back-link">
+        Back to Dashboard
+    </a>
+
+    <!-- Pagination (Optional - add if you have pagination) -->
+    {# {% if pagination %}
+    <div class="pagination">
+        <!-- Add pagination links here -->
+    </div>
+    {% endif %} #}
+</div>
+
+<!-- Optional JavaScript for filtering -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const statusFilter = document.getElementById('status-filter');
+    const paymentFilter = document.getElementById('payment-filter');
+    const tableRows = document.querySelectorAll('.admin-table tbody tr');
+    
+    function filterTable() {
+        const statusValue = statusFilter.value;
+        const paymentValue = paymentFilter.value;
+        
+        tableRows.forEach(row => {
+            if (row.classList.contains('empty-row')) return;
+            
+            const rowStatus = row.dataset.status;
+            const rowPayment = row.dataset.payment;
+            
+            const statusMatch = !statusValue || rowStatus.includes(statusValue);
+            const paymentMatch = !paymentValue || rowPayment.includes(paymentValue);
+            
+            if (statusMatch && paymentMatch) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    
+    if (statusFilter) statusFilter.addEventListener('change', filterTable);
+    if (paymentFilter) paymentFilter.addEventListener('change', filterTable);
+});
+</script>
+
+{% endblock %}
+
+{% block head %}
+<style>
+/* Orders Management Styles - QuickCom Admin */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --dark-color: #1a1b41;
+    --light-color: #f8f9fa;
+    --gray-color: #6c757d;
+    --light-gray: #e9ecef;
+    --border-radius: 12px;
+    --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* Orders Container */
+.orders-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* Page Header */
+.orders-header {
+    margin-bottom: 2.5rem;
+}
+
+.orders-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.orders-subtitle {
+    color: var(--gray-color);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.orders-subtitle::before {
+    content: "📋";
+    font-size: 1.2rem;
+}
+
+/* Orders Stats */
+.orders-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.pending {
+    border-left-color: var(--warning-color);
+}
+
+.stat-card.processing {
+    border-left-color: var(--success-color);
+}
+
+.stat-card.completed {
+    border-left-color: #2a9d8f;
+}
+
+.stat-card.cancelled {
+    border-left-color: var(--danger-color);
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Table Container */
+.table-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+/* Table Header */
+.table-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.table-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-title::before {
+    content: "📊";
+}
+
+/* Filters */
+.table-filters {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.filter-select {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    background: white;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* Table Styles */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.admin-table thead {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+}
+
+.admin-table th {
+    padding: 1.2rem 1.5rem;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.admin-table th::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-table th:last-child::after {
+    display: none;
+}
+
+.admin-table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.03);
+    transform: translateX(5px);
+}
+
+.admin-table td {
+    padding: 1.2rem 1.5rem;
+    color: var(--dark-color);
+    vertical-align: middle;
+}
+
+/* Order Number */
+.order-number {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1rem;
+    background: rgba(67, 97, 238, 0.08);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Customer Email */
+.customer-email {
+    color: var(--secondary-color);
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.customer-email:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Amount */
+.amount {
+    font-weight: 700;
+    color: #2a9d8f;
+    font-size: 1.1rem;
+}
+
+.amount::before {
+    content: "₹";
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Status Badges */
+.status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.status-pending {
+    background: rgba(248, 150, 30, 0.15);
+    color: #b66900;
+    border: 1px solid rgba(248, 150, 30, 0.3);
+}
+
+.status-processing {
+    background: rgba(76, 201, 240, 0.15);
+    color: #0077b6;
+    border: 1px solid rgba(76, 201, 240, 0.3);
+}
+
+.status-completed {
+    background: rgba(42, 157, 143, 0.15);
+    color: #1b4332;
+    border: 1px solid rgba(42, 157, 143, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(247, 37, 133, 0.15);
+    color: #9d174d;
+    border: 1px solid rgba(247, 37, 133, 0.3);
+}
+
+.status-shipped {
+    background: rgba(67, 97, 238, 0.15);
+    color: var(--primary-color);
+    border: 1px solid rgba(67, 97, 238, 0.3);
+}
+
+/* Date Styling */
+.order-date {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.date-day {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.date-time {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Action Buttons */
+.action-cell {
+    min-width: 120px;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+.btn-secondary::after {
+    content: "→";
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover::after {
+    transform: translateX(3px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-color);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+/* Back Link */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    background: rgba(67, 97, 238, 0.08);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    background: rgba(67, 97, 238, 0.15);
+    transform: translateX(-3px);
+}
+
+.back-link::before {
+    content: "←";
+    font-weight: 700;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+}
+
+.page-link {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.page-link:hover {
+    background: var(--light-gray);
+}
+
+.page-link.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .admin-table {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 768px) {
+    .orders-container {
+        padding: 1rem;
+    }
+    
+    .orders-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .table-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .table-filters {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .orders-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+        padding: 1.2rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+}
+</style>
+{% endblock %}

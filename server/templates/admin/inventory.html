@@ -1,0 +1,468 @@
+{% extends "admin/base.html" %}
+{% block title %}Inventory Scanner | QuickCom{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin css/admin_inventory.css">
+{% endblock %}
+
+{% block content %}
+<div class="inventory-container">
+  <h2>📦 Inventory Scanner</h2>
+
+  <!-- Scan Section -->
+  <div class="scan-box">
+    <label>Scan / Enter Barcode</label>
+    <input type="text" id="barcodeInput" placeholder="Scan barcode here" autofocus>
+
+    <button onclick="startCameraScan()">📷 Camera Scan</button>
+  </div>
+
+  <!-- Product Info -->
+  <div id="productInfo" style="display:none;">
+  <h3 id="productName"></h3>
+
+  <!-- 🔑 EDITABLE SKU -->
+  <p>
+  <strong>SKU:</strong>
+  <input type="text" id="editSku" class="edit-input" readonly>
+</p>
+
+<p>
+  <strong>Barcode:</strong>
+  <input type="text" id="editBarcode" class="edit-input" readonly>
+</p>
+
+<p>
+  <strong>Price (₹):</strong>
+  <input type="number" id="editPrice" class="edit-input" step="0.01" readonly>
+</p>
+
+
+<div style="margin-top:10px;">
+  <button class="btn-edit-id" onclick="enableIdentifierEdit()">
+    ✏️ Edit SKU / Barcode
+  </button>
+
+  <button class="btn-save-id" id="saveIdBtn"
+          onclick="saveIdentifiers()"
+          style="display:none;">
+    💾 Save Changes
+  </button>
+</div>
+
+  <hr style="margin:14px 0;">
+
+  <!-- 🔑 PHYSICAL STOCK -->
+  <p>
+    <strong>Physical Stock (SYSTEM):</strong>
+    <span id="currentStock"></span>
+  </p>
+
+  <p style="font-size:12px;color:#64748b;">
+    This updates physical warehouse stock. Sellable stock is derived separately.
+  </p>
+
+  <div class="stock-actions">
+    <input type="number" id="qtyInput" placeholder="Quantity" min="1">
+
+    <button onclick="addStock()">➕ Add Stock</button>
+    <button onclick="removeStock()">➖ Remove Stock</button>
+  </div>
+</div>
+
+  <div id="statusMsg" style="margin-top:10px;font-weight:500;"></div>
+
+  <!-- 🔑 NOT FOUND ACTIONS -->
+<div id="notFoundActions" style="display:none;margin-top:12px;">
+  <button class="btn-primary" onclick="goToAddProduct()">
+    ➕ Add New Product with this Barcode
+  </button>
+
+  <p style="font-size:12px;color:#64748b;margin-top:6px;">
+    Use this when the scanned barcode is not yet in the system.
+  </p>
+</div>
+
+
+<!-- Camera -->
+<div id="cameraBox" style="display:none;">
+  <video id="camera" autoplay muted playsinline></video>
+  <div class="scan-guide"></div>
+
+  <div style="margin-top:10px; text-align:center;">
+    <button onclick="toggleTorch()" id="torchBtn">🔦 Flash OFF</button>
+    <button onclick="stopCamera()">Stop Camera</button>
+  </div>
+</div>
+
+
+<script>
+document.getElementById("barcodeInput").addEventListener("change", function() {
+  const barcode = this.value.trim();
+  if (!barcode) return;
+  lookupBarcode(barcode);
+});
+</script>
+
+<script>
+function lookupBarcode(barcode) {
+  fetch("/admin/api/inventory/lookup", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ barcode })
+  })
+  .then(r => r.json())
+  .then(data => {
+
+    // RESET UI
+    document.getElementById("notFoundActions").style.display = "none";
+
+    if (data.error) {
+      document.getElementById("statusMsg").innerText =
+        `❌ Barcode not found: ${barcode}`;
+
+      document.getElementById("productInfo").style.display = "none";
+
+      window.lastScannedBarcode = barcode;
+      document.getElementById("notFoundActions").style.display = "block";
+      return;
+    }
+
+    // ================= FOUND PRODUCT =================
+    document.getElementById("productName").innerText = data.name;
+    document.getElementById("editSku").value = data.sku || "";
+document.getElementById("editBarcode").value = barcode;
+document.getElementById("editPrice").value = data.price ?? "";
+
+document.getElementById("currentStock").innerText = data.stock;
+
+
+    window.currentScan = data;
+
+    // 🔐 ALWAYS LOCK IDENTIFIERS ON LOAD
+    const skuField = document.getElementById("editSku");
+    const barcodeField = document.getElementById("editBarcode");
+    const saveBtn = document.getElementById("saveIdBtn");
+
+    skuField.setAttribute("readonly", true);
+    barcodeField.setAttribute("readonly", true);
+
+    skuField.style.background = "";
+    barcodeField.style.background = "";
+
+    if (saveBtn) saveBtn.style.display = "none";
+
+    document.getElementById("productInfo").style.display = "block";
+    document.getElementById("statusMsg").innerText = "";
+  });
+}
+
+</script>
+
+<script>
+function goToAddProduct() {
+  const barcode = window.lastScannedBarcode || "";
+  if (!barcode) return;
+
+  // 🔑 Pass barcode to Add Product page
+  window.location.href = `/admin/products/add?barcode=${encodeURIComponent(barcode)}`;
+}
+</script>
+
+
+<script>
+function saveIdentifiers() {
+  if (!window.currentScan) {
+    alert("No product selected");
+    return;
+  }
+
+  const sku = document.getElementById("editSku").value.trim();
+  const barcode = document.getElementById("editBarcode").value.trim();
+  const price = parseFloat(document.getElementById("editPrice").value || 0);
+
+  if (!barcode) {
+    alert("Barcode cannot be empty");
+    return;
+  }
+
+  fetch("/admin/api/inventory/update-identifiers", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      type: window.currentScan.type,
+      id: window.currentScan.id,
+      sku: sku,
+      barcode: barcode,
+      price: price
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.error) {
+      alert("Error: " + data.error);
+      return;
+    }
+
+    document.getElementById("statusMsg").innerText =
+      "✅ SKU / Barcode / Price updated successfully";
+
+    // Lock again
+    document.getElementById("editSku").setAttribute("readonly", true);
+    document.getElementById("editBarcode").setAttribute("readonly", true);
+    document.getElementById("editPrice").setAttribute("readonly", true);
+
+    document.getElementById("editSku").style.background = "";
+    document.getElementById("editBarcode").style.background = "";
+    document.getElementById("editPrice").style.background = "";
+
+    document.getElementById("saveIdBtn").style.display = "none";
+
+    // reload data
+    document.getElementById("barcodeInput").value = barcode;
+    lookupBarcode(barcode);
+  })
+  .catch(err => {
+    console.error("Update failed:", err);
+    alert("Server error while saving");
+  });
+}
+</script>
+
+
+
+<script>
+function addStock() {
+  const qty = parseInt(document.getElementById("qtyInput").value);
+  if (!qty || qty <= 0) return alert("Enter valid quantity");
+
+  fetch("/admin/api/inventory/adjust", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      type: window.currentScan.type,
+      id: window.currentScan.id,
+      qty: qty
+    })
+  })
+  .then(r => r.json())
+  .then(() => {
+    document.getElementById("statusMsg").innerText = "✅ Stock added successfully";
+    lookupBarcode(document.getElementById("barcodeInput").value);
+    document.getElementById("qtyInput").value = "";
+  });
+}
+</script>
+
+<script>
+function removeStock() {
+  const qty = parseInt(document.getElementById("qtyInput").value);
+  if (!qty || qty <= 0) return alert("Enter valid quantity");
+
+  fetch("/admin/api/inventory/adjust", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      type: window.currentScan.type,
+      id: window.currentScan.id,
+      qty: -qty   // 🔑 NEGATIVE = REMOVE
+    })
+  })
+  .then(r => r.json())
+  .then(() => {
+    document.getElementById("statusMsg").innerText = "➖ Stock removed successfully";
+    lookupBarcode(document.getElementById("barcodeInput").value);
+    document.getElementById("qtyInput").value = "";
+  });
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const input = document.getElementById("barcodeInput");
+  if (input) input.focus();
+});
+</script>
+
+
+<script>
+let cameraStream = null;
+let barcodeDetector = null;
+let scanInterval = null;
+let cameraActive = false;
+let torchOn = false;
+
+async function startCameraScan() {
+  if (cameraActive) return;
+
+  const video = document.getElementById("camera");
+  const cameraBox = document.getElementById("cameraBox");
+
+  if (!('BarcodeDetector' in window)) {
+    alert("Barcode scanning not supported. Use Chrome on Android.");
+    return;
+  }
+
+  try {
+    cameraActive = true;
+
+    barcodeDetector = new BarcodeDetector({
+      formats: [
+        'ean_13','ean_8','code_128',
+        'code_39','upc_a','upc_e','qr_code'
+      ]
+    });
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "environment",
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    });
+
+    video.srcObject = cameraStream;
+    await video.play();
+
+    cameraBox.style.display = "block";
+
+    // ✅ Auto-scroll to camera
+    cameraBox.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    scanInterval = setInterval(async () => {
+      if (!video || video.readyState !== 4) return;
+
+      try {
+        const barcodes = await barcodeDetector.detect(video);
+        if (barcodes.length > 0) {
+          const code = barcodes[0].rawValue;
+             playBeep(); 
+
+          stopCamera();
+
+          const input = document.getElementById("barcodeInput");
+          input.value = code;
+          lookupBarcode(code);
+        }
+      } catch (e) {}
+    }, 400);
+
+  } catch (err) {
+    console.error("Camera error:", err);
+    alert("Unable to access camera. Please allow permission.");
+    stopCamera();
+  }
+}
+
+async function toggleTorch() {
+  if (!cameraStream) return;
+
+  const track = cameraStream.getVideoTracks()[0];
+  const capabilities = track.getCapabilities();
+
+  if (!capabilities.torch) {
+    alert("Flash not supported on this device.");
+    return;
+  }
+
+  torchOn = !torchOn;
+
+  try {
+    await track.applyConstraints({
+      advanced: [{ torch: torchOn }]
+    });
+
+    document.getElementById("torchBtn").innerText =
+      torchOn ? "🔦 Flash ON" : "🔦 Flash OFF";
+
+  } catch (err) {
+    console.log("Torch error:", err);
+  }
+}
+
+function stopCamera() {
+  const video = document.getElementById("camera");
+  const cameraBox = document.getElementById("cameraBox");
+
+  if (scanInterval) {
+    clearInterval(scanInterval);
+    scanInterval = null;
+  }
+
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  torchOn = false;
+
+  if (video) video.srcObject = null;
+  cameraBox.style.display = "none";
+  cameraActive = false;
+
+  const btn = document.getElementById("torchBtn");
+  if (btn) btn.innerText = "🔦 Flash OFF";
+}
+
+function playBeep() {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime); // beep pitch
+    gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); // volume
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 0.15); // 150ms beep
+  } catch (e) {
+    console.log("Beep not supported");
+  }
+}
+
+
+</script>
+
+
+<script>
+function enableIdentifierEdit() {
+
+  if (!window.currentScan) {
+    alert("No product selected");
+    return;
+  }
+
+  const confirmEdit = confirm(
+    "⚠️ Do you really want to change SKU or Barcode for this product?\n\n" +
+    "Changing identifiers may affect orders, stock sync, and reporting."
+  );
+
+  if (!confirmEdit) return;
+
+  // Enable fields
+document.getElementById("editSku").removeAttribute("readonly");
+document.getElementById("editBarcode").removeAttribute("readonly");
+document.getElementById("editPrice").removeAttribute("readonly");
+
+document.getElementById("editPrice").style.background = "#fff7ed";
+
+
+  // Show save button
+  document.getElementById("saveIdBtn").style.display = "inline-block";
+
+  // Optional: highlight editable mode
+  document.getElementById("editSku").style.background = "#fff7ed";
+  document.getElementById("editBarcode").style.background = "#fff7ed";
+}
+</script>
+
+
+{% endblock %}

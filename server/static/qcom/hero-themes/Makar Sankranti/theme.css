@@ -1,0 +1,554 @@
+/* ================= LOHRI & SANKRANTI THEME ================= */
+:root {
+    --lohri-fire: #FF6B35;      /* Bonfire orange */
+    --lohri-flame: #FF8C42;     /* Flame orange */
+    --lohri-glow: #FFD166;      /* Fire glow */
+    --lohri-ember: #E63946;     /* Ember red */
+    --lohri-night: #1D3557;     /* Night sky */
+    --lohri-star: #F1FAEE;      /* Star white */
+    --lohri-grain: #A8DADC;     /* Harvest grain */
+    --lohri-brown: #8B4513;     /* Wood brown */
+    --bg-body:
+        radial-gradient(circle at 20% 10%, rgba(213, 233, 243, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(192, 225, 236, 0.45), transparent 50%),
+        linear-gradient(180deg, #fffdf7, #cbe7ec);
+
+    --bg-section: rgba(255,255,255,0.9);
+
+    --header-bg: linear-gradient(135deg, #251d28, #620d52);
+    --header-glow: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(70, 106, 165, 0.25) 50%,
+        transparent 60%
+    );
+
+    --footer-bg: #451a03;
+    --footer-text: #ffedd5;
+
+    --nav-bg: #fff7ed;
+    --nav-active: #f97316;
+
+    --search-bg: linear-gradient(
+        135deg,
+        #fff7ed,
+        #fed7aa
+    );
+
+    --search-text: #7c2d12;
+    --search-placeholder: #9a3412;
+    --search-shadow: rgba(249,115,22,0.45);
+
+
+}
+
+/* ================= HERO BANNER ================= */
+.hero-banner {
+    position: relative;
+    min-height: 60vh;
+    margin-top: -95px;
+    padding: 20px 16px 28px;
+    background: linear-gradient(
+        180deg,
+        #1D3557 0%,      /* Dark blue night */
+        #457B9D 30%,     /* Midnight blue */
+        #A8DADC 70%,     /* Early morning */
+        #F1FAEE 100%     /* Morning sky */
+    );
+    color: white;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    overflow: hidden;
+    animation: nightToDay 40s infinite alternate;
+}
+
+@keyframes nightToDay {
+    0%, 70% { /* Night time */
+        background: linear-gradient(180deg, #1D3557 0%, #457B9D 100%);
+    }
+    100% { /* Day time */
+        background: linear-gradient(180deg, #457B9D 0%, #A8DADC 50%, #F1FAEE 100%);
+    }
+}
+
+/* Night sky with stars */
+.night-sky {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(1px 1px at 20% 30%, var(--lohri-star) 1px, transparent 2px),
+        radial-gradient(1px 1px at 40% 80%, var(--lohri-star) 1px, transparent 2px),
+        radial-gradient(1px 1px at 60% 10%, var(--lohri-star) 1px, transparent 2px),
+        radial-gradient(1.5px 1.5px at 80% 50%, var(--lohri-star) 1px, transparent 2px),
+        radial-gradient(1px 1px at 10% 70%, var(--lohri-star) 1px, transparent 2px);
+    background-size: 200px 200px;
+    animation: twinkle 4s infinite;
+    opacity: 0.8;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+}
+
+/* Bonfire container */
+.bonfire-container {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 150px;
+    height: 200px;
+}
+
+/* Wood logs */
+.wood-log {
+    position: absolute;
+    background: var(--lohri-brown);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.wood-log:nth-child(1) {
+    width: 80px;
+    height: 15px;
+    bottom: 20px;
+    left: 35px;
+    transform: rotate(-30deg);
+}
+
+.wood-log:nth-child(2) {
+    width: 80px;
+    height: 15px;
+    bottom: 20px;
+    left: 35px;
+    transform: rotate(30deg);
+}
+
+.wood-log:nth-child(3) {
+    width: 80px;
+    height: 15px;
+    bottom: 40px;
+    left: 35px;
+    transform: rotate(0deg);
+}
+
+/* Fire flames */
+.fire-flame {
+    position: absolute;
+    border-radius: 50% 50% 20% 20%;
+    background: var(--lohri-fire);
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(5px);
+    animation: fireFlicker 0.8s infinite alternate;
+}
+
+.flame-large {
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(to top, transparent, var(--lohri-flame), var(--lohri-fire));
+    z-index: 2;
+}
+
+.flame-medium {
+    width: 45px;
+    height: 90px;
+    background: linear-gradient(to top, transparent, var(--lohri-glow), var(--lohri-flame));
+    bottom: 55px;
+    z-index: 3;
+    animation-delay: 0.2s;
+}
+
+.flame-small {
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(to top, transparent, var(--lohri-glow), var(--lohri-ember));
+    bottom: 65px;
+    z-index: 4;
+    animation-delay: 0.4s;
+}
+
+@keyframes fireFlicker {
+    0% { 
+        transform: translateX(-50%) scaleY(1) scaleX(1);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: translateX(-50%) scaleY(1.1) scaleX(0.9);
+        opacity: 1;
+    }
+    100% { 
+        transform: translateX(-50%) scaleY(0.9) scaleX(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Fire glow effect */
+.fire-glow {
+    position: absolute;
+    width: 200px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,107,53,0.4) 0%, rgba(255,107,53,0) 70%);
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    100% { opacity: 0.8; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Flying popcorn/sweets (traditional Lohri) */
+.lohri-treat {
+    position: absolute;
+    background: #FFD166;
+    border-radius: 50%;
+    z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    animation: treatFly 8s linear infinite;
+}
+
+@keyframes treatFly {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Traditional kite (simplified for night theme) */
+.sankranti-kite {
+    position: absolute;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.5));
+    animation: kiteFloat 25s linear infinite;
+}
+
+.kite-night {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid #FFD166;
+    position: relative;
+}
+
+.kite-night::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: -15px;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid #FF8C42;
+}
+
+@keyframes kiteFloat {
+    0% {
+        transform: translateX(-100px) translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(100vw) translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Kite string glow */
+.kite-string-glow {
+    position: absolute;
+    width: 1px;
+    height: 100vh;
+    background: linear-gradient(to bottom, transparent, #FFD166, transparent);
+    opacity: 0.5;
+    animation: stringGlow 3s infinite alternate;
+}
+
+@keyframes stringGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* Traditional lanterns */
+.lantern {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background: #FF6B35;
+    border-radius: 10px;
+    z-index: 2;
+    animation: lanternSwing 6s infinite ease-in-out;
+}
+
+.lantern::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 8px;
+    width: 4px;
+    height: 10px;
+    background: #8B4513;
+}
+
+.lantern::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    background: #FFD166;
+    border-radius: 50%;
+    animation: lanternLight 2s infinite alternate;
+}
+
+@keyframes lanternSwing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes lanternLight {
+    0%, 100% { opacity: 0.7; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Spark particles from fire */
+.spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #FFD166;
+    border-radius: 50%;
+    z-index: 4;
+    animation: sparkFly 3s linear infinite;
+}
+
+@keyframes sparkFly {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(var(--spark-x));
+        opacity: 0;
+    }
+}
+
+/* Wheat/grain stalks */
+.wheat-stalk {
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    height: 40px;
+    background: #D4A76A;
+    z-index: 1;
+}
+
+.wheat-stalk::before,
+.wheat-stalk::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    background: #D4A76A;
+    top: 10px;
+    transform: rotate(45deg);
+}
+
+.wheat-stalk::after {
+    transform: rotate(-45deg);
+    left: -13px;
+}
+
+/* Hero content with fire glow effect */
+.hero-content {
+    position: relative;
+    z-index: 5;
+    text-shadow: 0 2px 10px rgba(255, 107, 53, 0.5);
+}
+
+.hero-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background: linear-gradient(90deg, 
+        #FF6B35, #FFD166, #FF8C42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleFlicker 3s infinite alternate;
+}
+
+@keyframes titleFlicker {
+    0%, 100% { 
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.3));
+    }
+    50% { 
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 15px rgba(255, 209, 102, 0.5));
+    }
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    margin: 6px 0 18px;
+    margin-top: 0;
+    margin-bottom: 0px;
+    color: #F1FAEE;
+    font-weight: 600;
+    animation: subtitleGlow 4s infinite alternate;
+}
+
+@keyframes subtitleGlow {
+    0%, 100% { text-shadow: 0 1px 3px rgba(255, 107, 53, 0.3); }
+    50% { text-shadow: 0 1px 5px rgba(255, 209, 102, 0.5); }
+}
+
+/* ================= LOHRI & SANKRANTI CTA ================= */
+.lohri-cta {
+    margin-top: 16px;
+    background: linear-gradient(135deg, 
+        rgba(29, 53, 87, 0.9), 
+        rgba(69, 123, 157, 0.9));
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3),
+                0 0 20px rgba(255, 209, 102, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    animation: ctaFireGlow 3s infinite alternate;
+    position: relative;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.lohri-cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent, 
+        rgba(255, 209, 102, 0.1), 
+        transparent 30%
+    );
+    animation: ctaRotate 6s linear infinite;
+}
+
+@keyframes ctaRotate {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ctaFireGlow {
+    0% { 
+        box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3),
+                    0 0 20px rgba(255, 209, 102, 0.2);
+    }
+    100% { 
+        box-shadow: 0 8px 40px rgba(255, 107, 53, 0.5),
+                    0 0 30px rgba(255, 209, 102, 0.4);
+    }
+}
+
+.lohri-cta strong {
+    display: block;
+    font-size: 14px;
+    color: #FFD166;
+    position: relative;
+    z-index: 2;
+}
+
+.lohri-cta span {
+    font-size: 12px;
+    color: #F1FAEE;
+    opacity: 0.9;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.lohri-cta button {
+    background: linear-gradient(135deg, #FF6B35, #FFD166);
+    color: #1D3557;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.lohri-cta button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+    transition: left 0.5s;
+}
+
+.lohri-cta button:hover::before {
+    left: 100%;
+}
+
+.lohri-cta button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+}
+
+/* Traditional drum beats animation */
+.drum-beat {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #8B4513;
+    border-radius: 50%;
+    z-index: 1;
+    animation: beatPulse 2s infinite;
+    opacity: 0;
+}
+
+@keyframes beatPulse {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+}
