@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "979263202944",
+    "project_id": "quickcom-4fa57",
+    "storage_bucket": "quickcom-4fa57.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:979263202944:android:f7027730d4c2bf54e86865",
+        "android_client_info": {
+          "package_name": "in.brijbasket.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHxOrH1kss82VJbklfG0y754b90wxBRXo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
